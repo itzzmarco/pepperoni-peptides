@@ -1,8 +1,16 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { cssMs } from '../lib/duration';
+
+/** The user asked the OS for less motion. Read this instead of repeating the media query in components. */
+export const prefersReducedMotion = () =>
+  typeof window === 'undefined' || !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+/** How long a closing sheet or toast plays before it unmounts: read from --dur-med in styles.css (240ms when it isn't set). */
+export const exitMs = () =>
+  typeof document === 'undefined' ? 240 : cssMs(getComputedStyle(document.documentElement).getPropertyValue('--dur-med'), 240);
 
 /** Reduced motion, or a background tab where animation frames don't run: jump straight to the end. */
-const still = () =>
-  typeof window === 'undefined' || !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || document.visibilityState === 'hidden';
+const still = () => prefersReducedMotion() || document.visibilityState === 'hidden';
 
 /** Counts a number up (or down) to `target` with an ease-out, so a stat reads as "this just changed". */
 export function useCountUp(target: number, from = 0, ms = 900) {

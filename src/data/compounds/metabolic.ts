@@ -1,7 +1,7 @@
 import type { Peptide } from '../../lib/types';
 
 /**
- * Weight and metabolic compounds, plus lipotropic shots. US status as of Nov 23, 2026.
+ * Weight and metabolic compounds, plus lipotropic shots. US status as of December 7, 2026.
  * Built from research_notes/metabolic_peptides.md and regulation_and_safety.md. See AUTHORING.md.
  */
 export const METABOLIC: Peptide[] = [
@@ -22,7 +22,7 @@ export const METABOLIC: Peptide[] = [
       'FDA-approved for type 2 diabetes (Ozempic, Rybelsus) and for weight management, heart risk reduction and MASH liver disease (Wegovy). Ozempic also lowers kidney and heart risks. First US approval: 2017.',
       'STEP UP: 72 weeks, 1,407 participants. 89% on Wegovy 7.2 mg lost at least 5% of body weight vs 38% on placebo. FDA approved the 7.2 mg dose in March 2026.',
       'OASIS 4: 64 weeks, 307 participants. Wegovy tablets 25 mg gave 16.6% weight loss on treatment vs 2.7% on placebo. The tablets were approved in December 2025.',
-      'FDA had 990 adverse event reports for compounded semaglutide by May 31, 2026, some needing hospital care after dosing errors. Pharmacies do not have to report, so the true number is likely higher.',
+      'FDA had more than 1,150 adverse event reports for compounded semaglutide by Oct 31, 2026, some needing hospital care after dosing errors. Pharmacies do not have to report, so the true number is likely higher.',
       'FDA says semaglutide sodium and semaglutide acetate, salt forms used by some compounders, are different active ingredients from the approved drugs, with unknown equivalence.',
       'FDA review (Nov 2026) of 126 trials with 134,253 people: NAION, a rare sudden vision loss in one eye, occurred at 6.4 vs 3.8 cases per 100,000 person-years. Labels must now warn of it.',
     ],
@@ -92,13 +92,13 @@ export const METABOLIC: Peptide[] = [
     summary: 'A weekly injection that activates two gut-hormone receptors, GIP and GLP-1. FDA-approved for type 2 diabetes (Mounjaro) and for weight management and obstructive sleep apnea with obesity (Zepbound).',
     mechanism: 'Tirzepatide activates receptors for two gut hormones, GIP and GLP-1. This lowers appetite, improves blood sugar control, and slows how fast the stomach empties.',
     claim: "Online, 'tirz' made from grey-market powder is discussed as if it were the same as Zepbound.",
-    shows: "The approvals and trial results apply to Mounjaro and Zepbound at labeled doses. FDA has warned companies selling 'research use' tirzepatide to consumers, and by May 2026 had more than 730 adverse event reports for compounded versions.",
+    shows: "The approvals and trial results apply to Mounjaro and Zepbound at labeled doses. FDA has warned companies selling 'research use' tirzepatide to consumers, and by October 2026 had more than 900 adverse event reports for compounded versions.",
     evidence: [
       'FDA-approved for weight management and for moderate to severe obstructive sleep apnea with obesity (Zepbound), and for type 2 diabetes in adults and children 10 and older (Mounjaro).',
       'Mounjaro added a heart-risk (MACE) reduction indication for high-risk adults with type 2 diabetes in August 2026.',
       'REDEFINE 4 (reported Feb 2026): 84 weeks, 809 participants, open-label. Tirzepatide 15 mg gave 25.5% weight loss vs 23.0% on CagriSema.',
       'A 2026 preprint of voluntary lab tests on grey-market vials (not peer-reviewed) found only 13.8% of tirzepatide samples met manufacturing-style standards for amount and purity.',
-      'FDA had more than 730 adverse event reports for compounded tirzepatide by May 31, 2026. Pharmacies do not have to report, so the true number is likely higher.',
+      'FDA had more than 900 adverse event reports for compounded tirzepatide by Oct 31, 2026. Pharmacies do not have to report, so the true number is likely higher.',
       'FDA review (Nov 2026) of 126 trials with 134,253 people: NAION, a rare sudden vision loss in one eye, occurred at 6.4 vs 3.8 cases per 100,000 person-years. Labels must now warn of it.',
     ],
     halfLife: 'About 5 days (label); about 5 to 6 days in people with overweight or obesity',
@@ -162,7 +162,7 @@ export const METABOLIC: Peptide[] = [
     family: 'metabolic',
     tier: 2,
     legal: 'investigational',
-    status: 'Investigational. Not approved or submitted anywhere; Lilly plans to apply to FDA in Q1 2027. FDA says it cannot be used in compounding and has warned sellers.',
+    status: 'Investigational. Not approved anywhere; Lilly plans to apply to FDA in Q1 2027. FDA says it cannot be compounded and has reports of deaths in people using retatrutide products outside trials.',
     wada: 'Not named; likely S0',
     summary: 'An experimental weekly injection from Lilly that activates three hormone receptors to cut appetite. It is not approved anywhere. Anything sold online is not the trial product, and FDA says it cannot be used in compounding.',
     mechanism: 'Retatrutide activates receptors for three hormones: GIP, GLP-1 and glucagon. GIP and GLP-1 reduce appetite. Pharmacist commentary links the glucagon part to higher energy use and more fat burning in the liver.',
@@ -194,7 +194,7 @@ export const METABOLIC: Peptide[] = [
       'Fever, chills or feeling very unwell within hours of an injection, or redness spreading from the site (possible contamination of an unregulated product)',
     ],
     avoid: [
-      'You are not in a clinical trial. There is no approved product, and anything sold online is not the trial drug.',
+      'You are not in a clinical trial. There is no approved product, anything sold online is not the trial drug, and FDA has received reports of harm, including deaths, from such products.',
       'You have a fast or irregular heart rhythm. Pharmacists advise closer monitoring for this group.',
       'You are pregnant or planning a pregnancy. There is no label, and approved drugs in this class are stopped when pregnancy is recognized.',
       'You are a drug-tested athlete (likely banned under WADA S0)',

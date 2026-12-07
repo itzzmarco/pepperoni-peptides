@@ -43,8 +43,10 @@ jobs:
           fi
 
           for attempt in 1 2 3; do
+            rc=0
+            rm -f body.txt
             status=$(curl -sS -m 30 -o body.txt -w '%{http_code}' -X POST "$url/rest/v1/rpc/keep_alive" \
-              -H "apikey: $key" -H 'Content-Type: application/json' -d '{}') || status=000
+              -H "apikey: $key" -H 'Content-Type: application/json' -d '{}') || rc=$?
             body=$(cat body.txt 2>/dev/null || true)
 
             if [ "$status" = 200 ]; then
@@ -67,7 +69,13 @@ jobs:
             [ "$attempt" = 3 ] || sleep 30
           done
 
-          echo "::error::Supabase didn't answer. If the project is paused, restore it from the Supabase dashboard; the data is kept."
+          if [ "$rc" = 6 ] && getent hosts supabase.com > /dev/null; then
+            # Other names resolve, but not the project's. Supabase stops serving a paused (or deleted)
+            # project's address, so the name stops resolving.
+            echo "::error::${url#https://} doesn't resolve, which usually means the Supabase project is paused. Restore it from the Supabase dashboard (the data is kept), then run this workflow again."
+          else
+            echo "::error::Supabase didn't answer. If the project is paused, restore it from the Supabase dashboard (the data is kept), then run this workflow again."
+          fi
           exit 1
 
   # GitHub turns off scheduled workflows in a public repo after 60 days without commits.

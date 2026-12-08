@@ -1,25 +1,25 @@
 import type { Peptide } from '../../lib/types';
 
 /**
- * Weight and metabolic compounds, plus lipotropic shots. US status as of December 7, 2026.
+ * Weight and metabolic compounds, plus lipotropic shots. US status as of December 8, 2026.
  * Built from research_notes/metabolic_peptides.md and regulation_and_safety.md. See AUTHORING.md.
  */
 export const METABOLIC: Peptide[] = [
   {
     id: 'semaglutide',
     name: 'Semaglutide',
-    aka: ['Ozempic', 'Wegovy', 'Rybelsus', 'Wegovy pill', 'Ozempic tablets'],
+    aka: ['Ozempic', 'Wegovy', 'Rybelsus', 'Wegovy pill', 'Ozempic tablets', 'Ozempic pill'],
     family: 'metabolic',
     tier: 1,
     legal: 'approved',
     status: 'FDA-approved by prescription. The shortage ended in Feb 2025, so routine compounded copies are no longer allowed. FDA says salt forms are not the approved ingredient.',
     wada: 'Not prohibited (monitored)',
-    summary: 'A weekly injection or daily pill that mimics the gut hormone GLP-1. FDA-approved for type 2 diabetes (Ozempic, Rybelsus) and for weight management, heart risk and MASH liver disease (Wegovy).',
+    summary: 'A weekly injection or daily pill that mimics the gut hormone GLP-1. FDA-approved for type 2 diabetes (Ozempic shots and tablets) and for weight management, heart risk and MASH liver disease (Wegovy).',
     mechanism: 'Semaglutide is a synthetic version of GLP-1, a hormone the gut releases after meals. It activates GLP-1 receptors, which lowers appetite and blood sugar, and it slows how fast the stomach empties.',
     claim: "Cheap 'research' or compounded semaglutide vials are often treated online as the same thing as Ozempic or Wegovy.",
     shows: 'The trial evidence and FDA approvals apply only to the approved products at labeled doses. Compounded copies and salt forms are not FDA-approved, and FDA has reports of hospital stays linked to dosing errors with compounded semaglutide.',
     evidence: [
-      'FDA-approved for type 2 diabetes (Ozempic, Rybelsus) and for weight management, heart risk reduction and MASH liver disease (Wegovy). Ozempic also lowers kidney and heart risks. First US approval: 2017.',
+      'FDA-approved for type 2 diabetes (Ozempic shots and tablets; 25 mg tablet added Dec 2026) and for weight, heart risk and MASH liver disease (Wegovy). Ozempic also lowers kidney and heart risks.',
       'STEP UP: 72 weeks, 1,407 participants. 89% on Wegovy 7.2 mg lost at least 5% of body weight vs 38% on placebo. FDA approved the 7.2 mg dose in March 2026.',
       'OASIS 4: 64 weeks, 307 participants. Wegovy tablets 25 mg gave 16.6% weight loss on treatment vs 2.7% on placebo. The tablets were approved in December 2025.',
       'FDA had more than 1,150 adverse event reports for compounded semaglutide by Oct 31, 2026, some needing hospital care after dosing errors. Pharmacies do not have to report, so the true number is likely higher.',
@@ -27,8 +27,8 @@ export const METABOLIC: Peptide[] = [
       'FDA review (Nov 2026) of 126 trials with 134,253 people: NAION, a rare sudden vision loss in one eye, occurred at 6.4 vs 3.8 cases per 100,000 person-years. Labels must now warn of it.',
     ],
     halfLife: 'About 1 week (label). It stays in the body for about 5 to 7 weeks after the last dose.',
-    routes: 'Weekly injection under the skin (Ozempic, Wegovy) or a daily tablet (Wegovy tablets, Rybelsus, Ozempic tablets). Wegovy tablets are taken in the morning on an empty stomach with up to 4 oz of water, at least 30 minutes before food, drink or other pills. Never share pens.',
-    studied: 'Wegovy injection: 0.25 mg weekly for 4 weeks, then 0.5, 1 and 1.7 mg for 4 weeks each, then 2.4 mg (or 1.7 mg) from week 17; up to 7.2 mg for weight only. Ozempic: 0.25 mg for 4 weeks, then 0.5 mg, up to 2 mg. Wegovy tablets: 1.5 mg daily, raised every 30 days to 4, 9, then 25 mg.',
+    routes: 'Weekly injection under the skin (Ozempic, Wegovy) or a daily tablet (Wegovy tablets, or Ozempic tablets, formerly Rybelsus). Wegovy tablets are taken in the morning on an empty stomach with up to 4 oz of water, at least 30 minutes before food, drink or other pills. Never share pens.',
+    studied: 'Wegovy shots: 0.25, 0.5, 1 and 1.7 mg weekly, 4 weeks each, then 2.4 mg (or 1.7) from week 17; up to 7.2 mg for weight only. Ozempic shots: 0.25 mg for 4 weeks, then 0.5, up to 2 mg. Wegovy tablets: 1.5 mg daily, raised every 30 days to 4, 9, then 25 mg. Ozempic tablets: same; 9 and 25 mg if needed.',
     sideEffects: [
       'Nausea: 44% on Wegovy 2.4 mg vs 16% on placebo',
       'Diarrhea: 30% vs 16%',
@@ -71,7 +71,7 @@ export const METABOLIC: Peptide[] = [
     sources: [
       { t: 'Wegovy prescribing information (FDA, rev. 05/2026)', u: 'https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215256s031lbl218316s003lbl.pdf' },
       { t: 'Ozempic prescribing information (FDA, rev. 10/2025)', u: 'https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/209637s035%2C209637s037lbl.pdf' },
-      { t: 'Rybelsus and Ozempic tablets prescribing information (rev. Jan 2026)', u: 'https://www.novo-pi.com/rybelsus.pdf' },
+      { t: 'Ozempic tablets (formerly Rybelsus) prescribing information (rev. Dec 2026)', u: 'https://www.novo-pi.com/rybelsus.pdf' },
       { t: 'FDA: concerns with unapproved GLP-1 drugs', u: 'https://www.fda.gov/drugs/drug-alerts-and-statements/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss' },
       { t: 'FDA: policies as GLP-1 supply stabilizes', u: 'https://www.fda.gov/drugs/drug-alerts-and-statements/fda-clarifies-policies-compounders-national-glp-1-supply-begins-stabilize' },
       { t: 'HCPLive: Wegovy 7.2 mg approval and STEP UP trial', u: 'https://www.hcplive.com/view/fda-approves-higher-dose-semaglutide-wegovy-hd-injection-7-2-mg-for-obesity' },

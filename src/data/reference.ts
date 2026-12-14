@@ -1,6 +1,6 @@
 import type { FamilyKey, LegalKey, SafetyCard, Source, Tier, TimelineEvent } from '../lib/types';
 
-export const AS_OF = 'December 8, 2026';
+export const AS_OF = 'December 14, 2026';
 export const AS_OF_SHORT = 'Dec 2026';
 
 export const TIERS: Record<Tier, { label: string; long: string }> = {
@@ -69,6 +69,7 @@ const S = {
   wada: { t: 'WADA 2026 Prohibited List', u: 'https://www.segas.gr/wp-content/uploads/2025/11/2026list_en_final_clean_september_2025.pdf' },
   usada: { t: 'USADA on BPC-157', u: 'https://www.usada.org/spirit-of-sport/bpc-157-peptide-prohibited/' },
   wada27: { t: 'World Rugby: 2027 List published', u: 'https://www.world.rugby/keep-rugby-clean/news/1048285/wada-publishes-2027-prohibited-list' },
+  telehealthSweep: { t: 'FDA Law Blog: 28 warning letters to telehealth GLP-1 sellers (Dec 11, 2026)', u: 'https://www.thefdalawblog.com/2026/12/twenty-eight-letters-one-refrain-fdas-thanksgiving-week-telehealth-sweep-targets-fda-registered-clinically-proven-and-logos-on-the-vial/' },
   preprint: { t: 'Mendias & Awan preprint (Apr 2026)', u: 'https://www.preprints.org/manuscript/202604.1748' },
   jmir: { t: 'Ashraf et al., JMIR 2024', u: 'https://jmir.org/2024/1/e65440/PDF' },
   bacLabel: { t: 'Pfizer: Bacteriostatic Water label', u: 'https://labeling.pfizer.com/ShowLabeling.aspx?id=4666' },
@@ -102,11 +103,12 @@ export const TIMELINE: TimelineEvent[] = [
   { date: 'Oct 28, 2026', k: 'loosen', title: 'HHS lets pharmacies compound six peptides for now', body: 'In a draft policy, HHS said it will not act against licensed pharmacies or doctors who compound BPC-157, TB-500, KPV, MOTS-c, Semax or Epitalon for one patient\'s prescription. The ingredient must come from an FDA-registered maker with a test certificate, each product may contain only one of these peptides, and only listed routes are allowed (for example, KPV only as a cream or by mouth, Semax only in the nose). It is not FDA approval, does not cover "research" products sold online, and lasts until FDA decides on its 503A list. It does not bind state pharmacy boards. FDA staff had opposed all six.' },
   { date: 'Nov 9, 2026', k: 'tighten', title: 'FDA adds an eye warning to all GLP-1 drugs', body: 'Labels for semaglutide, tirzepatide and other GLP-1 drugs must now warn about NAION, a rare, sudden loss of vision in one eye. In 126 trials it occurred at 6.4 vs 3.8 cases per 100,000 person-years.' },
   { date: 'Nov 13, 2026', k: '', title: 'Comments closed on the HHS peptide policy', body: 'The public comment period on the draft policy ended two weeks after its Oct 30 Federal Register notice. HHS can still change the policy, or withdraw it at any time if a safety or quality problem appears.' },
+  { date: 'Nov 24, 2026', k: 'tighten', title: 'Warning letters to 28 telehealth GLP-1 sellers', body: 'FDA said "FDA-registered" does not mean FDA-approved, a telehealth brand logo on the vial misleads about who made the drug, and "clinically proven" claims do not carry over to compounded copies. Four of the companies were also warned for selling retatrutide.' },
   { date: 'Jan 1, 2027', k: 'next', title: 'WADA 2027 Prohibited List takes effect', body: 'Peptides stay banned at all times for tested athletes. The status of GLP-1 drugs is unchanged.' },
   { date: 'By end of Feb 2027', k: 'next', title: 'Second advisory committee meeting', body: 'Scheduled to review LL-37, injectable GHK-Cu, dihexa, Melanotan II and PEG-MGF. No date set yet.' },
 ];
 
-export const TIMELINE_SOURCES: Source[] = [S.cat2, S.reed, S.pcacOct24, S.pcacDec24, S.glp1Policy, S.greenList, S.npr, S.wlMileHigh, S.orrick, S.fedReg, S.ex503b, S.noms, S.ajmc, S.doj, S.glut, S.ca5, S.becker, S.hhsPolicy, S.hhsRoutes, S.raps, S.arnold, S.fdaNaion, S.pcacPage, S.wada27];
+export const TIMELINE_SOURCES: Source[] = [S.cat2, S.reed, S.pcacOct24, S.pcacDec24, S.glp1Policy, S.greenList, S.npr, S.wlMileHigh, S.orrick, S.fedReg, S.ex503b, S.noms, S.ajmc, S.doj, S.glut, S.ca5, S.becker, S.hhsPolicy, S.hhsRoutes, S.raps, S.arnold, S.fdaNaion, S.telehealthSweep, S.pcacPage, S.wada27];
 
 export const SAFETY: { cards: SafetyCard[]; legalIntro: string; questions: string[]; about: string } = {
   cards: [

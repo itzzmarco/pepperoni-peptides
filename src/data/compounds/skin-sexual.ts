@@ -1,6 +1,6 @@
 import type { Peptide } from '../../lib/types';
 
-// Skin, hair, tan and sexual-health compounds. US status as of November 20, 2026.
+// Skin, hair, tan and sexual-health compounds. US status as of December 15, 2026.
 // Source notes: research_notes/Trending peptides evidence and safety/skin_tan_sexual_peptides.md
 // and regulation_and_safety.md. No forum or vendor dosing.
 
@@ -485,7 +485,7 @@ export const SKIN_SEXUAL: Peptide[] = [
     family: 'sexual',
     tier: 3,
     legal: 'restricted',
-    status: 'Kisspeptin-10 is on 503A Category 2 (since Sep 29, 2023), so it cannot be compounded; PCAC voted 0-11 against it in Oct 2024. Not approved anywhere.',
+    status: 'Kisspeptin-10 is on 503A Category 2 (since Sep 29, 2023), so it cannot be compounded. PCAC voted 0-11 against it in Oct 2024, and FDA proposed keeping it off in Dec 2026. Not approved anywhere.',
     wada: 'Prohibited at all times in males (S2.2.1)',
     summary: 'A natural brain hormone that switches on the reproductive hormone chain. Studied in small lab trials for low sexual desire and as an IVF trigger; sold online as a libido and testosterone booster.',
     mechanism: 'Kisspeptin acts in the brain to release GnRH, which drives LH and FSH and then testosterone or estrogen. High doses produced an LH surge within about 4 to 6 hours. It may also change how the brain processes sexual and emotional cues. Repeated dosing can blunt the response (tachyphylaxis).',
@@ -530,8 +530,8 @@ export const SKIN_SEXUAL: Peptide[] = [
       { t: 'ISRCTN17271094, kisspeptin HSDD trial registration', u: 'https://www.isrctn.com/pdf/17271094' },
       { t: 'Marin and Labarta 2015, kisspeptin in reproduction review', u: 'https://www.elsevier.es/es-revista-medicina-reproductiva-embriologia-clinica-390-pdf-download-S234093201500033X' },
       { t: 'FDA, bulk drug substances that may present significant safety risks (Category 2 page)', u: FDA_CAT2 },
-      { t: 'FDA, 503A bulk drug substance categories list (updated May 14, 2026)', u: FDA_503A_LIST },
       { t: 'FDA PCAC final summary minutes, Oct 29, 2024', u: 'https://www.fda.gov/media/185412/download' },
+      { t: 'Federal Register: FDA proposed rule on the 503A bulks list (Dec 15, 2026)', u: 'https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound' },
       { t: 'WADA 2026 Prohibited List', u: WADA_2026 },
     ],
   },

@@ -1,7 +1,7 @@
 import type { Peptide } from '../../lib/types';
 
 /**
- * Weight and metabolic compounds, plus lipotropic shots. US status as of December 8, 2026.
+ * Weight and metabolic compounds, plus lipotropic shots. US status as of December 15, 2026.
  * Built from research_notes/metabolic_peptides.md and regulation_and_safety.md. See AUTHORING.md.
  */
 export const METABOLIC: Peptide[] = [
@@ -407,7 +407,7 @@ export const METABOLIC: Peptide[] = [
     family: 'metabolic',
     tier: 3,
     legal: 'unapproved',
-    status: 'Never FDA-approved. Off Category 2 since Sept 2024 after its nomination was withdrawn, and an FDA panel voted 0-12 against listing it in Dec 2024. Not lawful to compound.',
+    status: 'Never FDA-approved. Off Category 2 since Sept 2024; FDA advisers voted 0-12 against listing it in Dec 2024, and FDA proposed keeping it off in Dec 2026. Not lawful to compound.',
     wada: 'Prohibited at all times (S2.2)',
     seq: 'YLRIVQCRSVEGSCGF',
     seqNote: '16 amino acids: hGH 176-191 with tyrosine in place of the first phenylalanine',
@@ -448,6 +448,7 @@ export const METABOLIC: Peptide[] = [
     sources: [
       { t: 'FDA: bulk substances that may present significant safety risks', u: 'https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks' },
       { t: 'FDA PCAC minutes, Dec 4, 2024', u: 'https://fda.gov/media/185642/download' },
+      { t: 'Federal Register: FDA proposed rule on the 503A bulks list (Dec 15, 2026)', u: 'https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound' },
       { t: 'Reed Smith (Oct 2024)', u: 'https://www.reedsmith.com/de/perspectives/2024/10/fda-certain-peptide-bulk-drug-substances-category-2-503a-bulks-pcac' },
       { t: 'Heffernan et al., Endocrinology 2001', u: 'https://pubmed.ncbi.nlm.nih.gov/11713213/' },
       { t: 'Stier et al., J Endocrinol Metab 2013 (pooled safety)', u: 'https://jofem.org/index.php/jofem/article/view/157' },

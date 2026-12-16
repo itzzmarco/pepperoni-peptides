@@ -1,6 +1,6 @@
 import type { Peptide } from '../../lib/types';
 
-// Repair and immune peptides. US status as of Nov 10, 2026.
+// Repair and immune peptides. US status as of Dec 15, 2026.
 // Sources: research notes "repair_immune_peptides.md" and "regulation_and_safety.md".
 
 const WADA_LIST = {
@@ -402,7 +402,7 @@ export const REPAIR_IMMUNE: Peptide[] = [
     tier: 2,
     legal: 'abroad',
     status:
-      'Not FDA-approved or lawful to compound. Left Category 2 in Sept 2024; PCAC voted against listing it in Dec 2024. Approved abroad as Zadaxin for chronic hepatitis B and C.',
+      'Not FDA-approved or lawful to compound. PCAC voted against listing it in Dec 2024, and FDA proposed keeping it off the 503A list in Dec 2026. Approved abroad as Zadaxin for chronic hepatitis B and C.',
     wada: 'Not named; check with USADA',
     seq: [
       'Ac', 'S', 'D', 'A', 'A', 'V', 'D', 'T', 'S', 'S', 'E', 'I', 'T', 'T', 'K',
@@ -475,6 +475,10 @@ export const REPAIR_IMMUNE: Peptide[] = [
       {
         t: 'FDA PCAC final summary minutes, Dec 4, 2024',
         u: 'https://fda.gov/media/185642/download',
+      },
+      {
+        t: 'Federal Register: FDA proposed rule on the 503A bulks list (Dec 15, 2026)',
+        u: 'https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound',
       },
       {
         t: 'Reed Smith: FDA peptide Category 2 changes and PCAC (Oct 2024)',

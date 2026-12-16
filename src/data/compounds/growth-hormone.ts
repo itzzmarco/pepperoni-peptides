@@ -1,7 +1,7 @@
 import type { Peptide } from '../../lib/types';
 
 /*
- * Growth hormone axis compounds. US status as of November 25, 2026.
+ * Growth hormone axis compounds. US status as of December 15, 2026.
  * Built only from the research notes in "Trending peptides evidence and safety"
  * (growth_hormone_peptides.md, regulation_and_safety.md). See AUTHORING.md.
  * Sequences are omitted: the notes do not give them.
@@ -14,6 +14,7 @@ const PCAC_OCT_2024 = { t: 'FDA PCAC final summary minutes, Oct 29, 2024', u: 'h
 const PCAC_DEC_2024 = { t: 'FDA PCAC final summary minutes, Dec 4, 2024', u: 'https://fda.gov/media/185642/download' };
 const REED_SMITH_2024 = { t: 'Reed Smith (Oct 2024): FDA removes peptides from Category 2 after withdrawn nominations', u: 'https://www.reedsmith.com/de/perspectives/2024/10/fda-certain-peptide-bulk-drug-substances-category-2-503a-bulks-pcac' };
 const FDA_IPAMORELIN_BRIEFING = { t: 'FDA PCAC briefing document: ipamorelin (2024)', u: 'https://www.fda.gov/media/182088/download' };
+const FDA_503A_RULE_2026 = { t: 'Federal Register: FDA proposed rule on the 503A bulks list (Dec 15, 2026)', u: 'https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound' };
 const PEPTIDE_TESTING_PREPRINT = { t: 'Mendias & Awan 2026 preprint (not peer-reviewed): testing of grey-market peptides', u: 'https://www.preprints.org/manuscript/202604.1748' };
 
 /** Class-wide interaction note for unapproved GH releasers, extrapolated from the somatropin and tesamorelin labels. */
@@ -215,7 +216,7 @@ export const GROWTH_HORMONE: Peptide[] = [
     family: 'gh',
     tier: 3,
     legal: 'unapproved',
-    status: 'Off FDA Category 2 since Sept 2024 (not part of the April 2026 removals). FDA advisers voted against every form in Dec 2024. No rule is pending; not legal to compound.',
+    status: 'Off FDA Category 2 since Sept 2024. FDA advisers voted against every form in Dec 2024, and on Dec 15, 2026 FDA proposed keeping it off the 503A list. Not legal to compound.',
     wada: 'Prohibited at all times (S2.2.4)',
     summary: 'A lab-made version of the growth hormone signal GHRH, sold in two different forms: with DAC (long-acting, lasting days) and without DAC (also called Mod GRF 1-29). Neither is approved. Promoted as a GH booster.',
     mechanism: 'Both forms are a modified 29-amino-acid piece of GHRH that tells the pituitary to release growth hormone. The DAC version adds a chemical link that grabs albumin in the blood, stretching its half-life to about 6 to 8 days. The no-DAC version (Mod GRF 1-29) lacks that link. They are different molecules and are often confused.',
@@ -267,6 +268,7 @@ export const GROWTH_HORMONE: Peptide[] = [
       { t: 'Wikipedia: CJC-1295', u: 'https://en.wikipedia.org/wiki/CJC-1295' },
       FDA_CAT2,
       PCAC_DEC_2024,
+      FDA_503A_RULE_2026,
       REED_SMITH_2024,
       WADA_LIST,
       PEPTIDE_TESTING_PREPRINT,
@@ -279,7 +281,7 @@ export const GROWTH_HORMONE: Peptide[] = [
     family: 'gh',
     tier: 3,
     legal: 'unapproved',
-    status: 'FDA Category 2 for 503B outsourcing facilities. Its 503A nomination was withdrawn in Sept 2024, and FDA advisers voted 0-12 (1 abstain) against it. Not legal to compound.',
+    status: 'FDA Category 2 for 503B facilities. Its 503A nomination was withdrawn in Sept 2024, advisers voted 0-12 (1 abstain) against it, and FDA proposed keeping it off in Dec 2026. Not legal to compound.',
     wada: 'Prohibited at all times (S2.2.4)',
     summary: 'A lab-made 5-amino-acid peptide that mimics ghrelin to trigger growth hormone release. Its one efficacy trial, for gut recovery after bowel surgery, failed. Used online for body composition and anti-aging.',
     mechanism: 'Binds the ghrelin (GH secretagogue) receptor, which triggers growth hormone release from the pituitary. Studies cited by FDA (Raun 1998; Hansen 2001) found it did this without major effects on the stress hormones ACTH and cortisol. It also stimulates stomach movement.',
@@ -329,6 +331,7 @@ export const GROWTH_HORMONE: Peptide[] = [
       { t: 'Beck et al. 2014, Int J Colorectal Dis: ipamorelin after bowel resection', u: 'https://dx.doi.org/10.1007%2Fs00384-014-2030-8' },
       FDA_CAT2,
       PCAC_OCT_2024,
+      FDA_503A_RULE_2026,
       REED_SMITH_2024,
       WADA_LIST,
     ],
@@ -340,7 +343,7 @@ export const GROWTH_HORMONE: Peptide[] = [
     family: 'gh',
     tier: 5,
     legal: 'unapproved',
-    status: 'Neither part can be legally compounded: FDA advisers voted against both in 2024, and ipamorelin is 503B Category 2. Ohio\'s pharmacy board has acted against pharmacies making it.',
+    status: 'Neither part can be legally compounded: advisers voted against both in 2024, FDA proposed keeping both off the 503A list in Dec 2026, and ipamorelin is 503B Category 2. Ohio\'s board has acted on it.',
     wada: 'Prohibited at all times (S2.2.4)',
     summary: 'A popular pairing of CJC-1295 (a GHRH copy) with ipamorelin (a ghrelin mimic), taken together to raise growth hormone. The combination has never been studied in people.',
     mechanism: 'Combines two ways of raising growth hormone: CJC-1295 acts on the GHRH receptor and ipamorelin on the ghrelin receptor. The idea is that the two signals add up. No human study has tested whether they do, or what the combined side effects are.',
@@ -388,6 +391,7 @@ export const GROWTH_HORMONE: Peptide[] = [
       FDA_IPAMORELIN_BRIEFING,
       PCAC_OCT_2024,
       PCAC_DEC_2024,
+      FDA_503A_RULE_2026,
       { t: 'McDermott (law firm, 2026): PCAC backs majority of peptides', u: 'https://www.mcdermottlaw.com/insights/bulk-list-bound-pcac-backs-majority-of-peptides-in-two-day-public-meeting/' },
       FDA_CAT2,
       { t: 'Copinschi et al. 1997, Neuroendocrinology: MK-677 and sleep', u: 'https://karger.com/nen/article-abstract/66/4/278/224995/Prolonged-Oral-Treatment-with-MK-677-a-Novel' },
@@ -515,7 +519,7 @@ export const GROWTH_HORMONE: Peptide[] = [
     tier: 2,
     legal: 'restricted',
     isPeptide: false,
-    status: 'On FDA Category 2 (significant safety risk) for both 503A pharmacies and 503B facilities. FDA advisers voted 1-13 against it in Oct 2024. Not approved.',
+    status: 'On FDA Category 2 (significant safety risk) for 503A pharmacies and 503B facilities. FDA advisers voted 1-13 against it in Oct 2024, and FDA proposed keeping it off in Dec 2026. Not approved.',
     wada: 'Prohibited at all times (S2.2.4)',
     summary: 'An oral, non-peptide drug that mimics ghrelin to raise growth hormone and IGF-1. Tested in several trials but never approved. Sold online as "oral HGH" for muscle, fat loss, and sleep.',
     mechanism: 'A small molecule, not a peptide, that activates ghrelin receptors in the pituitary and hypothalamus. This triggers growth hormone release and raises IGF-1. It works by mouth. Merck developed it, and Lumos Pharma later developed it as LUM-201 for children with GH deficiency.',
@@ -568,6 +572,7 @@ export const GROWTH_HORMONE: Peptide[] = [
       FDA_CAT2,
       FDA_503A_LIST,
       PCAC_OCT_2024,
+      FDA_503A_RULE_2026,
       WADA_LIST,
     ],
   },

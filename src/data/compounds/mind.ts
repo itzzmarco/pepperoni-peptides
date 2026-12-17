@@ -26,6 +26,7 @@ const SRC = {
   bes1992: { t: 'Bes et al. 1992, Neuropsychobiology', u: 'https://karger.com/nps/article-abstract/26/4/193/231036' },
   dick1983: { t: 'Dick et al. 1983, Neuropsychobiology', u: 'https://karger.com/nps/article-abstract/10/4/205/230313/Successful-Treatment-of-Withdrawal-Symptoms-with' },
   sh1987: { t: 'Schneider-Helmert 1987, European Neurology', u: 'https://karger.com/ene/article/27/2/120/121697' },
+  cortexinVci: { t: 'Shirmanova et al. 2026, Cortexin in vascular cognitive impairment, Zh Nevrol Psikhiatr Im S S Korsakova (PubMed)', u: 'https://pubmed.ncbi.nlm.nih.gov/43147178/' },
   cochraneAis: { t: 'Cochrane 2023: Cerebrolysin for acute ischaemic stroke', u: 'https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD007026.pub7/media/CDSR/CD007026/CD007026.pdf' },
   cochraneAisPls: { t: 'Cochrane plain-language summary: acute ischaemic stroke', u: 'https://www.cochrane.org/CD007026/STROKE_cerebrolysin-acute-ischaemic-stroke' },
   cochraneVad: { t: 'Cochrane 2019: Cerebrolysin for vascular dementia', u: 'https://www.cochrane.org/evidence/CD008900_cerebrolysin-vascular-dementia' },
@@ -367,12 +368,13 @@ export const MIND: Peptide[] = [
     status: 'Not FDA-approved and not on any FDA compounding list. Used in Russian trials; foreign registration was not verified.',
     summary: 'A peptide mixture made from animal brain tissue, similar to Cerebrolysin, and marketed as a cheaper Russian alternative. Little reliable information about it was found.',
     claim: 'Marketed as a cheaper Russian version of Cerebrolysin for brain repair, focus, and mood.',
-    shows: 'One randomized trial (272 people with acute stroke) was pooled with Cerebrolysin trials in a 2023 Cochrane review: no fewer deaths and a possible rise in non-fatal serious adverse events. No trials of nootropic or mood use were found.',
+    shows: 'One randomized trial (272 people with acute stroke) was pooled with Cerebrolysin trials in a 2023 Cochrane review: no fewer deaths and a possible rise in non-fatal serious adverse events. A 2026 Russian trial in vascular memory problems reported better test scores. No trials in healthy people were found.',
     evidence: [
       'One RCT of 272 people with acute ischemic stroke, added to the Cochrane review in 2023.',
       'Its risk of bias was low for missing outcome data and unclear in every other area.',
       'Pooled with Cerebrolysin trials: no effect on death and a possible increase in non-fatal serious adverse events.',
-      'No trials of nootropic or mood use were found.',
+      'Russian double-blind RCT (201 adults with mild vascular cognitive impairment or dementia, 10 days of shots, followed 60 days, 2026): memory scores (MoCA, MMSE) beat placebo at 20 mg/day. No effect sizes reported.',
+      'No trials in healthy people (nootropic use) were found.',
     ],
     sideEffects: [
       'Its labeled side effects were not found in this research',
@@ -390,12 +392,12 @@ export const MIND: Peptide[] = [
     unknowns: [
       'Its registration status, labeled dose, and contraindications',
       'How it is given and how long it lasts in the body',
-      'Whether it helps focus or mood',
+      'Whether it helps focus or mood in healthy people',
     ],
     goals: ['brain injury', 'stroke', 'focus', 'cognition'],
     defaultRoute: 'Other',
     defaultUnit: 'mg',
-    sources: [SRC.cochraneAis, SRC.cochraneAisPls, SRC.cat2],
+    sources: [SRC.cochraneAis, SRC.cochraneAisPls, SRC.cortexinVci, SRC.cat2],
   },
   {
     id: 'p21',

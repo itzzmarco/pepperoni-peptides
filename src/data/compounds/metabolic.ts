@@ -1,7 +1,7 @@
 import type { Peptide } from '../../lib/types';
 
 /**
- * Weight and metabolic compounds, plus lipotropic shots. US status as of December 15, 2026.
+ * Weight and metabolic compounds, plus lipotropic shots. US status as of December 17, 2026.
  * Built from research_notes/metabolic_peptides.md and regulation_and_safety.md. See AUTHORING.md.
  */
 export const METABOLIC: Peptide[] = [
@@ -172,9 +172,9 @@ export const METABOLIC: Peptide[] = [
       'Phase 2 (NEJM 2023): 338 adults with obesity, 48 weeks. 12 mg gave 24.2% weight loss vs 2.1% on placebo.',
       'TRIUMPH-1 (company topline, May 2026): 2,339 adults without diabetes, 80 weeks. 12 mg: 28.3% vs 2.2% on placebo assuming people stayed on treatment; 25.0% vs 3.9% regardless of stopping.',
       'TRIUMPH-4 and TRIUMPH-1-OA (NEJM, Nov 2026): 1,019 adults with obesity and knee arthritis, 68 to 80 weeks. 12 mg: 23.7 to 24.8% weight loss vs 4 to 5% and less knee pain. Serious side effects were more common.',
-      'TRIUMPH-2 and 3 (company toplines, Jul 2026): 1,152 adults with type 2 diabetes and 1,949 with heart disease. Up to 20.8% and 22.6% weight loss. Heart-event differences were not significant.',
+      'TRIUMPH-2 (Lancet, 2026): 1,152 adults with type 2 diabetes, 80 weeks. 12 mg: 18.8% weight loss vs 5.1%; 3 confirmed pancreatitis cases on retatrutide. TRIUMPH-3 (topline, heart disease): up to 22.6%.',
       'TRIUMPH-1-OSA and 2-OSA (NEJM, Oct 2026): 691 adults with moderate to severe sleep apnea, 80 weeks. 9 mg cut breathing events by 25 to 34 an hour vs about 10 on placebo. Weight loss: up to 22% vs 5 to 6%.',
-      'Phase 2: heart rate rose with dose, peaking at 24 weeks. Heart rhythm events: 11% on 12 mg vs 3% on placebo.',
+      'Outside trials (Australia, 2026): a hospital series of 16 poisonings from retatrutide bought online, mostly dosing errors, with one severe allergic reaction, and a separate series of liver injuries in Victoria.',
     ],
     routes: "Weekly injection under the skin in trials. Vials sold online as 'research' peptides are not the trial product.",
     studied: 'Phase 3 trials only: started at 2 mg weekly and raised every 4 weeks. 4 mg target: 2 then 4 mg. 9 mg target: 2, 4, 6, then 9 mg. 12 mg target: 2, 4, 6, 9, then 12 mg. Phase 2 also tested a 4 mg start, which caused more nausea.',
@@ -182,16 +182,17 @@ export const METABOLIC: Peptide[] = [
       'Nausea: 42.4% on 12 mg vs 14.8% on placebo (TRIUMPH-1)',
       'Vomiting: 25.3% vs 4.8%',
       'Abnormal skin sensation or sensitivity (dysesthesia): up to 20.9% on 12 mg vs 0.7% on placebo, mostly mild',
-      'Faster heart rate that rose with dose (Phase 2)',
+      'Faster heart rate that rose with dose, peaking at 24 weeks (Phase 2)',
       'Heart rhythm events: 11 to 14% at higher doses vs 3% on placebo (Phase 2)',
       'Up to 18.2% stopped because of side effects (TRIUMPH-4, 12 mg)',
     ],
     redFlags: [
       'A racing or irregular heartbeat (heart rate and rhythm effects were seen in trials)',
       'Vomiting or diarrhea so bad you cannot keep fluids down, or urinating much less than usual (dehydration can injure the kidneys, a warning for this drug class)',
-      'Severe belly pain that will not go away, sometimes spreading to your back (pancreatitis is a warning for approved drugs in this class)',
+      'Severe belly pain that will not go away, sometimes spreading to your back (pancreatitis occurred in 3 people on retatrutide in one trial and is a warning for approved drugs in this class)',
       'Swelling of the face, lips or throat, or trouble breathing (serious allergic reaction)',
       'Fever, chills or feeling very unwell within hours of an injection, or redness spreading from the site (possible contamination of an unregulated product)',
+      'Yellow skin or eyes, dark urine or unusual tiredness (liver injury has been reported in people who used products sold online as retatrutide)',
     ],
     avoid: [
       'You are not in a clinical trial. There is no approved product, anything sold online is not the trial drug, and FDA has received reports of harm, including deaths, from such products.',
@@ -219,9 +220,12 @@ export const METABOLIC: Peptide[] = [
       { t: 'Jastreboff et al., NEJM 2023 (Phase 2)', u: 'https://www.nejm.org/doi/full/10.1056/NEJMoa2301972' },
       { t: 'Lilly: TRIUMPH-1 topline (May 21, 2026)', u: 'https://investor.lilly.com/news-releases/news-release-details/lillys-triple-agonist-retatrutide-delivered-powerful-weight-loss' },
       { t: 'Schnitzer et al., retatrutide for knee osteoarthritis pain and obesity (TRIUMPH-4, TRIUMPH-1-OA), NEJM 2026', u: 'https://www.nejm.org/doi/full/10.1056/NEJMoa2610676' },
+      { t: 'Retatrutide in adults with obesity and type 2 diabetes (TRIUMPH-2), Lancet 2026', u: 'https://doi.org/10.1016/S0140-6736(26)01861-1' },
       { t: 'Lilly: TRIUMPH-2 and TRIUMPH-3 toplines (Jul 23, 2026)', u: 'https://www.prnewswire.com/news-releases/lillys-triple-agonist-retatrutide-successful-in-two-additional-phase-3-obesity-trials-delivering-significant-improvements-in-weight-and-a1c-302832674.html' },
       { t: 'FDA: concerns with unapproved GLP-1 drugs', u: 'https://www.fda.gov/drugs/drug-alerts-and-statements/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss' },
       { t: 'Grunstein et al., retatrutide for obstructive sleep apnea, NEJM 2026', u: 'https://www.nejm.org/doi/full/10.1056/NEJMoa2611477' },
+      { t: 'Giles et al., retatrutide toxicity from online purchases (16 cases), Clin Toxicol 2026', u: 'https://doi.org/10.1080/15563650.2026.2766523' },
+      { t: 'Lucas et al., liver injury after grey-market retatrutide in Victoria, Australia, J Hepatol 2026', u: 'https://doi.org/10.1016/j.jhep.2026.12.005' },
       { t: 'Pharmacy Times: retatrutide TRIUMPH-1 results', u: 'https://www.pharmacytimes.com/view/what-pharmacists-need-to-know-about-retatrutide-s-triumph-1-phase-3-results' },
       { t: 'WADA 2026 Prohibited List', u: 'https://www.segas.gr/wp-content/uploads/2025/11/2026list_en_final_clean_september_2025.pdf' },
     ],

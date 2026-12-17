@@ -1,6 +1,6 @@
 import type { Peptide } from '../../lib/types';
 
-// Repair and immune peptides. US status as of Dec 15, 2026.
+// Repair and immune peptides. US status as of Dec 17, 2026.
 // Sources: research notes "repair_immune_peptides.md" and "regulation_and_safety.md".
 
 const WADA_LIST = {
@@ -71,7 +71,7 @@ export const REPAIR_IMMUNE: Peptide[] = [
       'Bladder pain pilot (12 women, one dose into the bladder, no control group, 2024): 10 of 12 reported full symptom relief. Follow-up length was not reported.',
       'IV report (2 healthy adults, 1 to 20 mg): no side effects reported. A 2003 Phase I study in healthy men was reported as safe, but its details are scarce.',
       'Over 80% of BPC-157 papers are linked to one research group (Sikiric). Independent labs have added only a few lab or short rodent studies.',
-      'A registered Phase 1 trial in Mexico (NCT02637284) has had unknown status since 2016 and no posted results. One review describes it as cancelled.',
+      'Health-record study (2026, no control group): 1,039 documented US users, about 33 times more in 2026 than in 2020. 79% of the 354 with a recorded response improved; side effects were a common reason for stopping.',
     ],
     halfLife: 'Under 30 minutes in rats and dogs; unknown in humans',
     routes:
@@ -126,6 +126,10 @@ export const REPAIR_IMMUNE: Peptide[] = [
       HHS_POLICY,
       HOLLAND_KNIGHT,
       WADA_LIST,
+      {
+        t: 'Rising documented use of unapproved BPC-157 in clinical notes, Biol Methods Protoc 2026 (PubMed)',
+        u: 'https://pubmed.ncbi.nlm.nih.gov/43122278/',
+      },
       {
         t: 'DoD OPSS: BPC-157 prohibited peptide and unapproved drug',
         u: 'https://www.opss.org/article/bpc-157-prohibited-peptide-and-unapproved-drug-found-health-and-wellness-products',

@@ -37,7 +37,7 @@ ordinary people deciding whether something is safe, so accuracy beats completene
 | `defaultRoute` | One of: "Subcutaneous injection", "Intramuscular injection", "Nasal spray", "Oral", "Sublingual", "Topical", "IV (in clinic)", "Other". |
 | `defaultUnit` | "mg" or "mcg": the unit the amount is usually written in. It is used to show the drug amount when a dose is logged in syringe units. |
 | `popularity` | Only the numbers you are given. Otherwise omit. |
-| `sources` | 3 to 8 `{ t, u }` with real URLs taken from the notes. Prefer FDA, labels, journals, PubMed, ClinicalTrials.gov, WADA, regulators. No vendor sales pages. |
+| `sources` | 3 to 8 `{ t, u }` with real URLs taken from the notes. Go past 8 only when a new trial result or safety report needs its own source and no cited source can be dropped. Prefer FDA, labels, journals, PubMed, ClinicalTrials.gov, WADA, regulators. No vendor sales pages. |
 
 ## Usual units
 

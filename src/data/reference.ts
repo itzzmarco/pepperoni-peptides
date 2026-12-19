@@ -1,6 +1,6 @@
 import type { FamilyKey, LegalKey, SafetyCard, Source, Tier, TimelineEvent } from '../lib/types';
 
-export const AS_OF = 'December 17, 2026';
+export const AS_OF = 'December 19, 2026';
 export const AS_OF_SHORT = 'Dec 2026';
 
 export const TIERS: Record<Tier, { label: string; long: string }> = {
@@ -70,6 +70,7 @@ const S = {
   usada: { t: 'USADA on BPC-157', u: 'https://www.usada.org/spirit-of-sport/bpc-157-peptide-prohibited/' },
   wada27: { t: 'World Rugby: 2027 List published', u: 'https://www.world.rugby/keep-rugby-clean/news/1048285/wada-publishes-2027-prohibited-list' },
   bulksRule26: { t: 'Federal Register: FDA proposed rule on the 503A bulks list (Dec 15, 2026)', u: 'https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound' },
+  glemway: { t: 'Novo Nordisk: FDA approves Glemway for obesity (Dec 17, 2026)', u: 'https://www.novonordisk-us.com/media/press-releases/fda-approves-glemway-obesity.html' },
   telehealthSweep: { t: 'FDA Law Blog: 28 warning letters to telehealth GLP-1 sellers (Dec 11, 2026)', u: 'https://www.thefdalawblog.com/2026/12/twenty-eight-letters-one-refrain-fdas-thanksgiving-week-telehealth-sweep-targets-fda-registered-clinically-proven-and-logos-on-the-vial/' },
   preprint: { t: 'Mendias & Awan preprint (Apr 2026)', u: 'https://www.preprints.org/manuscript/202604.1748' },
   jmir: { t: 'Ashraf et al., JMIR 2024', u: 'https://jmir.org/2024/1/e65440/PDF' },
@@ -106,11 +107,12 @@ export const TIMELINE: TimelineEvent[] = [
   { date: 'Nov 13, 2026', k: '', title: 'Comments closed on the HHS peptide policy', body: 'The public comment period on the draft policy ended two weeks after its Oct 30 Federal Register notice. HHS can still change the policy, or withdraw it at any time if a safety or quality problem appears.' },
   { date: 'Nov 24, 2026', k: 'tighten', title: 'Warning letters to 28 telehealth GLP-1 sellers', body: 'FDA said "FDA-registered" does not mean FDA-approved, a telehealth brand logo on the vial misleads about who made the drug, and "clinically proven" claims do not carry over to compounded copies. Four of the companies were also warned for selling retatrutide.' },
   { date: 'Dec 15, 2026', k: 'tighten', title: 'FDA proposes to formally keep six off the compounding list', body: 'Following its advisers\' 2024 votes, FDA proposed not adding AOD-9604, CJC-1295, ipamorelin, MK-677, kisspeptin-10 or thymosin alpha-1 to the list of ingredients pharmacies may use. None of them could be legally compounded before this either. Comments close Feb 16, 2027. The proposal does not cover the six peptides in the HHS interim policy.' },
+  { date: 'Dec 17, 2026', k: '', title: 'FDA approves Glemway, the first amylin combination for weight', body: 'Glemway pairs cagrilintide with semaglutide in one weekly pen (it was called CagriSema in trials). It carries the same boxed thyroid warning as other semaglutide products. Cagrilintide by itself is still not an approved drug, and vials sold online are not Glemway.' },
   { date: 'Jan 1, 2027', k: 'next', title: 'WADA 2027 Prohibited List takes effect', body: 'Peptides stay banned at all times for tested athletes. The status of GLP-1 drugs is unchanged.' },
   { date: 'By end of Feb 2027', k: 'next', title: 'Second advisory committee meeting', body: 'Scheduled to review LL-37, injectable GHK-Cu, dihexa, Melanotan II and PEG-MGF. No date set yet.' },
 ];
 
-export const TIMELINE_SOURCES: Source[] = [S.cat2, S.reed, S.pcacOct24, S.pcacDec24, S.glp1Policy, S.greenList, S.npr, S.wlMileHigh, S.orrick, S.fedReg, S.ex503b, S.noms, S.ajmc, S.doj, S.glut, S.ca5, S.becker, S.hhsPolicy, S.hhsRoutes, S.raps, S.arnold, S.fdaNaion, S.telehealthSweep, S.bulksRule26, S.pcacPage, S.wada27];
+export const TIMELINE_SOURCES: Source[] = [S.cat2, S.reed, S.pcacOct24, S.pcacDec24, S.glp1Policy, S.greenList, S.npr, S.wlMileHigh, S.orrick, S.fedReg, S.ex503b, S.noms, S.ajmc, S.doj, S.glut, S.ca5, S.becker, S.hhsPolicy, S.hhsRoutes, S.raps, S.arnold, S.fdaNaion, S.telehealthSweep, S.bulksRule26, S.glemway, S.pcacPage, S.wada27];
 
 export const SAFETY: { cards: SafetyCard[]; legalIntro: string; questions: string[]; about: string } = {
   cards: [

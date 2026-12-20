@@ -1,6 +1,6 @@
 import type { FamilyKey, LegalKey, SafetyCard, Source, Tier, TimelineEvent } from '../lib/types';
 
-export const AS_OF = 'December 19, 2026';
+export const AS_OF = 'December 20, 2026';
 export const AS_OF_SHORT = 'Dec 2026';
 
 export const TIERS: Record<Tier, { label: string; long: string }> = {
@@ -70,6 +70,7 @@ const S = {
   usada: { t: 'USADA on BPC-157', u: 'https://www.usada.org/spirit-of-sport/bpc-157-peptide-prohibited/' },
   wada27: { t: 'World Rugby: 2027 List published', u: 'https://www.world.rugby/keep-rugby-clean/news/1048285/wada-publishes-2027-prohibited-list' },
   bulksRule26: { t: 'Federal Register: FDA proposed rule on the 503A bulks list (Dec 15, 2026)', u: 'https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound' },
+  telehealthLetter: { t: 'FDA warning letter to Harbor (Nov 24, 2026), one of the 28 telehealth letters', u: 'https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/harbor-736498-11242026' },
   glemway: { t: 'Novo Nordisk: FDA approves Glemway for obesity (Dec 17, 2026)', u: 'https://www.novonordisk-us.com/media/press-releases/fda-approves-glemway-obesity.html' },
   telehealthSweep: { t: 'FDA Law Blog: 28 warning letters to telehealth GLP-1 sellers (Dec 11, 2026)', u: 'https://www.thefdalawblog.com/2026/12/twenty-eight-letters-one-refrain-fdas-thanksgiving-week-telehealth-sweep-targets-fda-registered-clinically-proven-and-logos-on-the-vial/' },
   preprint: { t: 'Mendias & Awan preprint (Apr 2026)', u: 'https://www.preprints.org/manuscript/202604.1748' },
@@ -112,7 +113,7 @@ export const TIMELINE: TimelineEvent[] = [
   { date: 'By end of Feb 2027', k: 'next', title: 'Second advisory committee meeting', body: 'Scheduled to review LL-37, injectable GHK-Cu, dihexa, Melanotan II and PEG-MGF. No date set yet.' },
 ];
 
-export const TIMELINE_SOURCES: Source[] = [S.cat2, S.reed, S.pcacOct24, S.pcacDec24, S.glp1Policy, S.greenList, S.npr, S.wlMileHigh, S.orrick, S.fedReg, S.ex503b, S.noms, S.ajmc, S.doj, S.glut, S.ca5, S.becker, S.hhsPolicy, S.hhsRoutes, S.raps, S.arnold, S.fdaNaion, S.telehealthSweep, S.bulksRule26, S.glemway, S.pcacPage, S.wada27];
+export const TIMELINE_SOURCES: Source[] = [S.cat2, S.reed, S.pcacOct24, S.pcacDec24, S.glp1Policy, S.greenList, S.npr, S.wlMileHigh, S.orrick, S.fedReg, S.ex503b, S.noms, S.ajmc, S.doj, S.glut, S.ca5, S.becker, S.hhsPolicy, S.hhsRoutes, S.raps, S.arnold, S.fdaNaion, S.telehealthSweep, S.telehealthLetter, S.bulksRule26, S.glemway, S.pcacPage, S.wada27];
 
 export const SAFETY: { cards: SafetyCard[]; legalIntro: string; questions: string[]; about: string } = {
   cards: [

@@ -44,7 +44,7 @@ export const MEASURES: Record<string, Measure[]> = {
   semaglutide: [UNITS_VIAL, amount('mg', 'pens (Ozempic, Wegovy) or tablets')],
   tirzepatide: [UNITS_VIAL, amount('mg', 'pens (Zepbound, Mounjaro)')],
   retatrutide: vial('mg'),
-  cagrilintide: vial('mg'),
+  cagrilintide: [UNITS_VIAL, amount('mg', 'pens (Glemway)')],
   eloralintide: vial('mg'),
   at7687: vial('mg'),
   'aod-9604': vial('mcg'),

@@ -1,6 +1,6 @@
 import type { FamilyKey, LegalKey, SafetyCard, Source, Tier, TimelineEvent } from '../lib/types';
 
-export const AS_OF = 'December 20, 2026';
+export const AS_OF = 'December 21, 2026';
 export const AS_OF_SHORT = 'Dec 2026';
 
 export const TIERS: Record<Tier, { label: string; long: string }> = {

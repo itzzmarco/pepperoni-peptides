@@ -1,7 +1,7 @@
 import type { Peptide } from '../../lib/types';
 
 /**
- * Weight and metabolic compounds, plus lipotropic shots. US status as of December 19, 2026.
+ * Weight and metabolic compounds, plus lipotropic shots. US status as of December 21, 2026.
  * Built from research_notes/metabolic_peptides.md and regulation_and_safety.md. See AUTHORING.md.
  */
 export const METABOLIC: Peptide[] = [
@@ -96,7 +96,7 @@ export const METABOLIC: Peptide[] = [
     evidence: [
       'FDA-approved for weight management and for moderate to severe obstructive sleep apnea with obesity (Zepbound), and for type 2 diabetes in adults and children 10 and older (Mounjaro).',
       'Mounjaro added a heart-risk (MACE) reduction indication for high-risk adults with type 2 diabetes in August 2026.',
-      'REDEFINE 4 (reported Feb 2026): 84 weeks, 809 participants, open-label. Tirzepatide 15 mg gave 25.5% weight loss vs 23.0% on CagriSema.',
+      'Head-to-head trials: tirzepatide 15 mg gave 25.5% weight loss vs 23.0% on Glemway (CagriSema) over 84 weeks (809 people). Retatrutide, not yet approved, gave 25.7% vs 20.3% on tirzepatide over 80 weeks (863 people).',
       'A 2026 preprint of voluntary lab tests on grey-market vials (not peer-reviewed) found only 13.8% of tirzepatide samples met manufacturing-style standards for amount and purity.',
       'FDA had more than 900 adverse event reports for compounded tirzepatide by Oct 31, 2026. Pharmacies do not have to report, so the true number is likely higher.',
       'FDA review (Nov 2026) of 126 trials with 134,253 people: NAION, a rare sudden vision loss in one eye, occurred at 6.4 vs 3.8 cases per 100,000 person-years. Labels must now warn of it.',
@@ -151,6 +151,7 @@ export const METABOLIC: Peptide[] = [
       { t: 'FDA Drug Safety Communication: NAION warning for GLP-1 drugs (Nov 9, 2026)', u: 'https://www.fda.gov/drugs/drug-safety-communications/fda-requires-safety-labeling-changes-glucagon-peptide-1-receptor-agonists-glp-1-ras-due-potential' },
       { t: 'Fifth Circuit, No. 25-10600 (Aug 27, 2026)', u: 'https://www.ca5.uscourts.gov/opinions/unpub/25/25-10600.0.pdf' },
       { t: 'Clinical Trials Arena: REDEFINE 4 results', u: 'https://www.clinicaltrialsarena.com/news/novo-nordisks-cagrisema-bested-by-lillys-zepbound-in-head-to-head-trial/' },
+      { t: 'Lilly: TRIUMPH-5, retatrutide vs Zepbound topline (Dec 7, 2026)', u: 'https://investor.lilly.com/news-releases/news-release-details/lillys-retatrutide-first-therapy-deliver-superior-weight-loss-vs' },
       { t: 'Mendias & Awan preprint (Apr 2026)', u: 'https://www.preprints.org/manuscript/202604.1748' },
       { t: 'WADA 2026 Monitoring Program', u: 'https://www.tennisireland.ie/wp-content/uploads/2025/11/2026-Monitoring-Programme.pdf' },
     ],
@@ -167,9 +168,9 @@ export const METABOLIC: Peptide[] = [
     summary: 'An experimental weekly injection from Lilly that activates three hormone receptors to cut appetite. It is not approved anywhere. Anything sold online is not the trial product, and FDA says it cannot be used in compounding.',
     mechanism: 'Retatrutide activates receptors for three hormones: GIP, GLP-1 and glucagon. GIP and GLP-1 reduce appetite. Pharmacist commentary links the glucagon part to higher energy use and more fat burning in the liver.',
     claim: "Called 'Godzilla' online, with claims of extreme weight loss and an end to 'food noise'.",
-    shows: 'Company Phase 3 toplines: about 28% average weight loss on 12 mg in people without diabetes if they stayed on treatment, and 20 to 23% in people with diabetes or heart disease. Up to 1 in 5 had skin sensitivity, and up to 18% stopped for side effects.',
+    shows: 'Company Phase 3 toplines: about 28% average weight loss on 12 mg in people without diabetes if they stayed on treatment, 20 to 23% with diabetes or heart disease, and more than tirzepatide head-to-head (25.7% vs 20.3%). Up to 1 in 5 had skin sensitivity, and up to 18% stopped for side effects.',
     evidence: [
-      'Phase 2 (NEJM 2023): 338 adults with obesity, 48 weeks. 12 mg gave 24.2% weight loss vs 2.1% on placebo.',
+      'TRIUMPH-5 (company topline, Dec 2026): 863 adults with BMI 35 or more, 80 weeks, double-blind. Retatrutide up to 12 mg gave 25.7% weight loss vs 20.3% on tirzepatide up to 15 mg. 7.9% vs 3.9% stopped for side effects.',
       'TRIUMPH-1 (company topline, May 2026): 2,339 adults without diabetes, 80 weeks. 12 mg: 28.3% vs 2.2% on placebo assuming people stayed on treatment; 25.0% vs 3.9% regardless of stopping.',
       'TRIUMPH-4 and TRIUMPH-1-OA (NEJM, Nov 2026): 1,019 adults with obesity and knee arthritis, 68 to 80 weeks. 12 mg: 23.7 to 24.8% weight loss vs 4 to 5% and less knee pain. Serious side effects were more common.',
       'TRIUMPH-2 (Lancet, 2026): 1,152 adults with type 2 diabetes, 80 weeks. 12 mg: 18.8% weight loss vs 5.1%; 3 confirmed pancreatitis cases on retatrutide. TRIUMPH-3 (topline, heart disease): up to 22.6%.',
@@ -218,6 +219,7 @@ export const METABOLIC: Peptide[] = [
     defaultUnit: 'mg',
     sources: [
       { t: 'Jastreboff et al., NEJM 2023 (Phase 2)', u: 'https://www.nejm.org/doi/full/10.1056/NEJMoa2301972' },
+      { t: 'Lilly: TRIUMPH-5, retatrutide vs Zepbound topline (Dec 7, 2026)', u: 'https://investor.lilly.com/news-releases/news-release-details/lillys-retatrutide-first-therapy-deliver-superior-weight-loss-vs' },
       { t: 'Lilly: TRIUMPH-1 topline (May 21, 2026)', u: 'https://investor.lilly.com/news-releases/news-release-details/lillys-triple-agonist-retatrutide-delivered-powerful-weight-loss' },
       { t: 'Schnitzer et al., retatrutide for knee osteoarthritis pain and obesity (TRIUMPH-4, TRIUMPH-1-OA), NEJM 2026', u: 'https://www.nejm.org/doi/full/10.1056/NEJMoa2610676' },
       { t: 'Retatrutide in adults with obesity and type 2 diabetes (TRIUMPH-2), Lancet 2026', u: 'https://doi.org/10.1016/S0140-6736(26)01861-1' },

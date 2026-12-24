@@ -97,7 +97,7 @@ The library and safety content were built from a research pass over the original
 
 ### Keeping it current
 
-US peptide rules are moving quickly. Since October 28, 2026, an HHS interim policy lets licensed pharmacies compound BPC-157, TB-500, KPV, MOTS-c, Semax and Epitalon for a prescription, by listed routes only (these entries use the `interim` legal bucket). FDA's advisory committee is due to review LL-37, injectable GHK-Cu, dihexa, Melanotan II and PEG-MGF by the end of February 2027.
+US peptide rules are moving quickly. An HHS policy (a draft from October 28, 2026, final since December 23, 2026) lets state-licensed pharmacies compound BPC-157, TB-500, KPV, MOTS-c, Semax and Epitalon for a prescription, by listed routes only (these entries use the `interim` legal bucket). FDA's advisory committee is due to review LL-37, injectable GHK-Cu, dihexa, Melanotan II and PEG-MGF by the end of February 2027.
 
 A scheduled Claude check runs every morning: it looks at FDA, HHS, the Federal Register, WADA, PubMed and trial news, and when something has changed it opens (or adds to) a pull request with the edits and their sources. Nothing reaches the live site until that PR is merged. To make an update by hand, or to check what the scheduled run did:
 

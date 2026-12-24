@@ -1,6 +1,6 @@
 import type { Peptide } from '../../lib/types';
 
-// Repair and immune peptides. US status as of Dec 17, 2026.
+// Repair and immune peptides. US status as of December 24, 2026.
 // Sources: research notes "repair_immune_peptides.md" and "regulation_and_safety.md".
 
 const WADA_LIST = {
@@ -32,8 +32,8 @@ const MCGUIRE_REVIEW = {
   u: 'https://www.preprints.org/manuscript/202605.1124/v1',
 };
 const HHS_POLICY = {
-  t: 'HHS: interim peptide compounding policy and route limits (Oct 28, 2026)',
-  u: 'https://www.hhs.gov/sites/default/files/hhs-503a-peptide-enforcement-discretion-policy-appendix-b.pdf',
+  t: 'HHS: final peptide compounding policy and route limits (Dec 23, 2026)',
+  u: 'https://www.hhs.gov/sites/default/files/hhs-enforcement-discretion-policy-regarding-503a-compounding-pharmacies-peptide-drug-substances.pdf',
 };
 const AJMC_VOTES = {
   t: 'AJMC: FDA panel backs 6 peptides for compounding (Jul 2026)',
@@ -54,7 +54,7 @@ export const REPAIR_IMMUNE: Peptide[] = [
     tier: 3,
     legal: 'interim',
     status:
-      'Pharmacies may compound it with an Rx under an HHS interim policy since Oct 28, 2026, as an injection or an oral or topical form. Not approved in any country.',
+      'Pharmacies may compound it with an Rx under an HHS policy made final Dec 23, 2026, as an injection or an oral or topical form. Not approved in any country.',
     wada: 'Prohibited at all times (S0)',
     seq: 'GEPPPGKPADDAGLV',
     seqNote: '15 amino acids',
@@ -75,7 +75,7 @@ export const REPAIR_IMMUNE: Peptide[] = [
     ],
     halfLife: 'Under 30 minutes in rats and dogs; unknown in humans',
     routes:
-      'Human studies gave it by enema, into the knee joint, into the bladder, or into a vein. Most people inject it under the skin, a route never tested in humans. The HHS interim policy allows compounded injections under the skin or into muscle, oral forms and topical forms, but not nasal sprays.',
+      'Human studies gave it by enema, into the knee joint, into the bladder, or into a vein. Most people inject it under the skin, a route never tested in humans. The HHS policy allows compounded injections under the skin or into muscle, oral forms and topical forms, but not nasal sprays.',
     studied:
       'No trial has tested injection under the skin. Ulcerative colitis RCT abstract (53 adults): 80 mg enema or placebo for 2 weeks. Healthy-volunteer study (24 adults): enema up to 2 mg/kg once daily for 8 days.',
     sideEffects: [
@@ -106,7 +106,7 @@ export const REPAIR_IMMUNE: Peptide[] = [
       'Whether it helps any tendon, ligament or muscle injury in people',
       'Its safety when injected under the skin, the way most people use it',
       'Whether long-term use changes cancer risk',
-      'Whether FDA will add it to the 503A list, or HHS will withdraw its interim policy',
+      'Whether FDA will add it to the 503A list, or HHS will withdraw its policy',
     ],
     popularity: 899,
     goals: ['tendon', 'injury recovery', 'gut', 'joint pain'],
@@ -144,7 +144,7 @@ export const REPAIR_IMMUNE: Peptide[] = [
     tier: 4,
     legal: 'interim',
     status:
-      'Pharmacies may compound it with an Rx as an injection under the skin or into muscle, under an HHS interim policy since Oct 28, 2026. Not FDA-approved. PCAC backed it 8-6-1 in Jul 2026.',
+      'Pharmacies may compound it with an Rx as an injection under the skin or into muscle, under an HHS policy made final Dec 23, 2026. Not FDA-approved. PCAC backed it 8-6-1 in Jul 2026.',
     wada: 'Prohibited at all times (S2.3)',
     seq: ['Ac', 'L', 'K', 'K', 'T', 'E', 'T', 'Q'],
     seqNote: '7 amino acids, N-acetylated; residues 17 to 23 of thymosin beta-4',
@@ -164,7 +164,7 @@ export const REPAIR_IMMUNE: Peptide[] = [
     ],
     halfLife: 'Unknown; no human data and no published half-life',
     routes:
-      'Never tested in people by any route. The HHS interim policy allows compounding only as an injection under the skin or into muscle.',
+      'Never tested in people by any route. The HHS policy allows compounding only as an injection under the skin or into muscle.',
     sideEffects: [
       'No human side-effect data exist; FDA found no adverse event reports for TB-500 alone',
       'Possible immune reaction to the injected peptide (FDA concern, which clumping may raise)',
@@ -182,7 +182,7 @@ export const REPAIR_IMMUNE: Peptide[] = [
       'Whether it does anything in people',
       'Its half-life, safe dose range and long-term safety',
       'Whether any effect comes from its breakdown products rather than TB-500 itself',
-      'Whether FDA will add it to the 503A list, or HHS will withdraw its interim policy',
+      'Whether FDA will add it to the 503A list, or HHS will withdraw its policy',
     ],
     goals: ['tendon', 'injury recovery', 'wound healing', 'muscle'],
     defaultRoute: 'Subcutaneous injection',
@@ -209,7 +209,7 @@ export const REPAIR_IMMUNE: Peptide[] = [
     tier: 5,
     legal: 'unapproved',
     status:
-      'The blend cannot be compounded: the Oct 28, 2026 HHS interim policy allows only one of its listed peptides per product. BPC-157 and TB-500 can each be compounded alone with an Rx.',
+      'The blend cannot be compounded: the HHS policy (final Dec 23, 2026) allows only one of its listed peptides per product. BPC-157 and TB-500 can each be compounded alone with an Rx.',
     wada: 'Prohibited at all times (S0 and S2.3)',
     summary:
       'A blend of BPC-157 and TB-500, injected separately or premixed in one vial, sold online for injury recovery. The combination has never been studied in any way.',
@@ -334,7 +334,7 @@ export const REPAIR_IMMUNE: Peptide[] = [
     tier: 4,
     legal: 'interim',
     status:
-      'Pharmacies may compound it with an Rx in topical or oral forms only, not injections, under an HHS interim policy since Oct 28, 2026. Not FDA-approved. PCAC backed it 8-6-1.',
+      'Pharmacies may compound it with an Rx in topical or oral forms only, not injections, under an HHS policy made final Dec 23, 2026. Not FDA-approved. PCAC backed it 8-6-1.',
     wada: 'Not named; likely S0',
     seq: 'KPV',
     seqNote: '3 amino acids (positions 11 to 13 of alpha-MSH)',
@@ -353,7 +353,7 @@ export const REPAIR_IMMUNE: Peptide[] = [
     ],
     halfLife: 'Unknown; no studies in people or animals',
     routes:
-      'Proposed for compounding as a 0.1% cream or gel for the skin. The HHS interim policy allows only topical and oral forms. Injectable forms are sold online. No route has been tested in people.',
+      'Proposed for compounding as a 0.1% cream or gel for the skin. The HHS policy allows only topical and oral forms. Injectable forms are sold online. No route has been tested in people.',
     sideEffects: [
       'No side-effect reports exist, but FDA found no documented human use, so this does not mean it is safe',
       'Possible immune reaction (FDA could not rule it out)',
@@ -373,7 +373,7 @@ export const REPAIR_IMMUNE: Peptide[] = [
       'Whether it does anything in people',
       'Its safety in people by any route',
       'Whether it reaches the gut or skin in useful amounts',
-      'Whether FDA will add it to the 503A list, or HHS will withdraw its interim policy',
+      'Whether FDA will add it to the 503A list, or HHS will withdraw its policy',
     ],
     goals: ['gut', 'inflammation', 'eczema', 'skin'],
     defaultRoute: 'Topical',

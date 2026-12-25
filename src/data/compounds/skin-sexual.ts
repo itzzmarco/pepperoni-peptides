@@ -1,12 +1,12 @@
 import type { Peptide } from '../../lib/types';
 
-// Skin, hair, tan and sexual-health compounds. US status as of December 24, 2026.
+// Skin, hair, tan and sexual-health compounds. US status as of December 25, 2026.
 // Source notes: research_notes/Trending peptides evidence and safety/skin_tan_sexual_peptides.md
 // and regulation_and_safety.md. No forum or vendor dosing.
 
 const FDA_CAT2 = 'https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks';
 const FDA_503A_LIST = 'https://www.fda.gov/media/94155/download';
-const FDA_PCAC_PAGE = 'https://www.fda.gov/advisory-committees/pharmacy-compounding-advisory-committee/meeting-pharmacy-compounding-advisory-committee';
+const FDA_PCAC_NOTICE = 'https://www.federalregister.gov/documents/2026/12/28/2026-26316/pharmacy-compounding-advisory-committee-notice-of-meeting-establishment-of-a-public-docket-request';
 const WADA_2026 = 'https://www.segas.gr/wp-content/uploads/2025/11/2026list_en_final_clean_september_2025.pdf';
 const HOLT_LAW = 'https://djholtlaw.com/regulatory-alert-fdas-april-2026-update-on-bpc-157-and-ghk-cu/';
 const FRIER_LEVITT_APR = 'https://www.frierlevitt.com/articles/fda-peptides-do-not-compound-list-update-2026/';
@@ -87,7 +87,7 @@ export const SKIN_SEXUAL: Peptide[] = [
     family: 'skin',
     tier: 4,
     legal: 'pending',
-    status: 'Removed from 503A Category 2 effective Apr 22, 2026; now in no category, so not lawful to compound. On the PCAC slate for a meeting due by end of Feb 2027.',
+    status: 'Removed from 503A Category 2 effective Apr 22, 2026; now in no category, so not lawful to compound. On the PCAC agenda for Feb 17, 2027.',
     wada: 'Not named; likely S0',
     seq: ['G', 'H', 'K', 'Cu'],
     seqNote: '3 amino acids (Gly-His-Lys) bound to a copper ion',
@@ -118,7 +118,7 @@ export const SKIN_SEXUAL: Peptide[] = [
       'Whether injected GHK-Cu does anything useful in people.',
       'Its half-life, a safe dose range, and long-term effects.',
       'Whether repeated injections trigger immune reactions.',
-      'Whether FDA will allow compounding after the PCAC review due by Feb 2027.',
+      'Whether FDA will allow compounding after the PCAC review on Feb 17, 2027.',
     ],
     goals: ['skin', 'hair', 'healing', 'anti-aging'],
     defaultRoute: 'Subcutaneous injection',
@@ -126,7 +126,7 @@ export const SKIN_SEXUAL: Peptide[] = [
     sources: [
       { t: 'FDA, bulk drug substances that may present significant safety risks (Category 2 page)', u: FDA_CAT2 },
       { t: 'FDA, 503A bulk drug substance categories list (updated May 14, 2026)', u: FDA_503A_LIST },
-      { t: 'FDA, Pharmacy Compounding Advisory Committee meeting page', u: FDA_PCAC_PAGE },
+      { t: 'FDA: PCAC meeting notice for Feb 17 to 18, 2027 (Federal Register, Dec 28, 2026)', u: FDA_PCAC_NOTICE },
       { t: 'Frier Levitt, FDA removes 12 peptides from Category 2 (Apr 16, 2026)', u: FRIER_LEVITT_APR },
       { t: 'Holt Law, FDA April 2026 update on BPC-157 and GHK-Cu', u: HOLT_LAW },
       { t: 'Holland & Knight, peptides at a crossroads (Oct 2026)', u: HK_OCT_2026 },
@@ -241,7 +241,7 @@ export const SKIN_SEXUAL: Peptide[] = [
     family: 'skin',
     tier: 3,
     legal: 'pending',
-    status: 'Not approved in the US or anywhere else. Off 503A Category 2 since Apr 2026 but not lawful to compound; on the PCAC slate for a meeting due by Feb 2027.',
+    status: 'Not approved in the US or anywhere else. Off 503A Category 2 since Apr 2026 but not lawful to compound; on the PCAC agenda for Feb 18, 2027.',
     wada: 'Not named; likely S0',
     summary: 'An unapproved copy of the skin-darkening hormone alpha-MSH, sold online as tanning injections and nasal sprays. Case reports link it to mole changes, priapism and kidney injury.',
     mechanism: 'A lab-made version of alpha-MSH, the hormone that darkens skin. It acts on several melanocortin receptors at once: MC1R in pigment cells (tanning), MC3R and MC4R in the brain, and MC5R in glands. That broad action is why it also affects appetite, sex drive and blood pressure.',
@@ -294,7 +294,7 @@ export const SKIN_SEXUAL: Peptide[] = [
     defaultUnit: 'mg',
     sources: [
       { t: 'FDA, bulk drug substances that may present significant safety risks (Category 2 page)', u: FDA_CAT2 },
-      { t: 'FDA, Pharmacy Compounding Advisory Committee meeting page', u: FDA_PCAC_PAGE },
+      { t: 'FDA: PCAC meeting notice for Feb 17 to 18, 2027 (Federal Register, Dec 28, 2026)', u: FDA_PCAC_NOTICE },
       { t: 'Hueso-Gabriel et al. 2012, eruptive dysplastic nevi after Melanotan (Actas Dermo-Sifiliograficas)', u: HUESO_2012 },
       { t: 'Peters et al. 2020, renal infarction after Melanotan II (CEN Case Reports, PMC)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7148395/' },
       { t: 'BestBETs, Melanotan II harms for emergency physicians', u: 'https://www.bestbets.org/?p=6703' },

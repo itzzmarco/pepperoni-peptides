@@ -1,6 +1,6 @@
 import type { FamilyKey, LegalKey, SafetyCard, Source, Tier, TimelineEvent } from '../lib/types';
 
-export const AS_OF = 'December 24, 2026';
+export const AS_OF = 'December 25, 2026';
 export const AS_OF_SHORT = 'Dec 2026';
 
 export const TIERS: Record<Tier, { label: string; long: string }> = {
@@ -27,7 +27,7 @@ export const LEGAL: Record<LegalKey, { label: string; long: string }> = {
   approved: { label: 'FDA-approved', long: 'An FDA-approved prescription drug for a specific condition. Other uses are off-label, and compounded copies are generally not allowed.' },
   compoundable: { label: 'Compoundable with Rx', long: 'A licensed pharmacy may compound it for an individual prescription while FDA evaluates it (503A Category 1). Compounded drugs are not FDA-approved or checked for safety and effectiveness.' },
   interim: { label: 'Rx compounding, interim', long: 'Under an HHS policy (a draft from Oct 28, 2026, final since Dec 23, 2026), HHS won\'t act against state-licensed pharmacies that compound it for one patient\'s prescription, only by the routes HHS lists, from an FDA-registered maker, with no other peptide in the product. Doctors who compound it themselves are not covered. State pharmacy rules still apply. It is not FDA approval, it lasts only until FDA rules on each peptide, HHS can revisit it if a safety or quality problem appears, and "research" products sold online are not covered.' },
-  pending: { label: 'Under FDA review', long: "Taken off FDA's safety-risk list in April 2026 and due before FDA's advisory committee by February 2027. Pharmacies can't legally compound it yet: that needs an FDA rule or an HHS policy that names it, and neither exists." },
+  pending: { label: 'Under FDA review', long: "Taken off FDA's safety-risk list in April 2026 and due before FDA's advisory committee on February 17 and 18, 2027. Pharmacies can't legally compound it yet: that needs an FDA rule or an HHS policy that names it, and neither exists." },
   restricted: { label: 'FDA restricted', long: "On FDA's Category 2 list of compounding ingredients with significant safety risks. Pharmacies may not compound it, even with a prescription." },
   investigational: { label: 'In clinical trials', long: "An investigational drug still in company-run trials. It isn't approved, and anything sold online is not the trial product." },
   unapproved: { label: 'Unapproved', long: 'Not approved for any human use in the US and not legally compoundable. Sold online as a "research chemical."' },
@@ -69,6 +69,7 @@ const S = {
   raps: { t: 'RAPS (Oct 29, 2026)', u: 'https://www.raps.org/resource/hhs-will-permit-compounding-of-six-peptides-ahead-of-formal-rulemaking.html' },
   fdaNaion: { t: 'FDA Drug Safety Communication: NAION warning for GLP-1 drugs (Nov 9, 2026)', u: 'https://www.fda.gov/drugs/drug-safety-communications/fda-requires-safety-labeling-changes-glucagon-peptide-1-receptor-agonists-glp-1-ras-due-potential' },
   arnold: { t: 'Arnold & Porter: HHS draft peptide policy (Nov 2, 2026)', u: 'https://www.arnoldporter.com/en/perspectives/advisories/2026/11/hhs-announces-draft-enforcement-discretion-policy-paving-way-for-pharmacies' },
+  pcacNotice27: { t: 'FDA: PCAC meeting notice for Feb 17 to 18, 2027 (Federal Register, Dec 28, 2026)', u: 'https://www.federalregister.gov/documents/2026/12/28/2026-26316/pharmacy-compounding-advisory-committee-notice-of-meeting-establishment-of-a-public-docket-request' },
   pcacPage: { t: 'FDA PCAC meeting page', u: 'https://www.fda.gov/advisory-committees/pharmacy-compounding-advisory-committee/meeting-pharmacy-compounding-advisory-committee' },
   wada: { t: 'WADA 2026 Prohibited List', u: 'https://www.segas.gr/wp-content/uploads/2025/11/2026list_en_final_clean_september_2025.pdf' },
   usada: { t: 'USADA on BPC-157', u: 'https://www.usada.org/spirit-of-sport/bpc-157-peptide-prohibited/' },
@@ -115,10 +116,10 @@ export const TIMELINE: TimelineEvent[] = [
   { date: 'Dec 17, 2026', k: '', title: 'FDA approves Glemway, the first amylin combination for weight', body: 'Glemway pairs cagrilintide with semaglutide in one weekly pen (it was called CagriSema in trials). It carries the same boxed thyroid warning as other semaglutide products. Cagrilintide by itself is still not an approved drug, and vials sold online are not Glemway.' },
   { date: 'Dec 23, 2026', k: '', title: 'HHS makes its six-peptide policy final, for pharmacies only', body: 'The same six peptides and routes stay covered: BPC-157, TB-500, KPV, MOTS-c, Semax and Epitalon. Only state-licensed pharmacies are covered now, not doctors who compound in their own practice. Pharmacies must report serious side effects and quality problems to FDA within 15 days, report what they make twice a year (naming any telehealth seller), and label each product with its maker, lot number and the words "This is a compounded drug product. Not for resale." It is still not FDA approval, and it lasts until FDA rules on each peptide. State rules still apply: Kentucky\'s pharmacy board said in November 2026 that it will not follow the policy, so these six cannot be compounded in or shipped into Kentucky.' },
   { date: 'Jan 1, 2027', k: 'next', title: 'WADA 2027 Prohibited List takes effect', body: 'Peptides stay banned at all times for tested athletes. The status of GLP-1 drugs is unchanged.' },
-  { date: 'By end of Feb 2027', k: 'next', title: 'Second advisory committee meeting', body: 'Scheduled to review LL-37, injectable GHK-Cu, dihexa, Melanotan II and PEG-MGF. No date set yet.' },
+  { date: 'Feb 17–18, 2027', k: 'next', title: 'Second advisory committee meeting', body: 'FDA\'s compounding advisers will review PEG-MGF, GHK-Cu and dihexa on Feb 17, and Melanotan II and LL-37 (listed as ropocamptide) on Feb 18. The notice does not say which forms of GHK-Cu; the injectable form is the one not yet allowed. Public comments are open until Feb 10, 2027. The votes are not binding.' },
 ];
 
-export const TIMELINE_SOURCES: Source[] = [S.cat2, S.reed, S.pcacOct24, S.pcacDec24, S.glp1Policy, S.greenList, S.npr, S.wlMileHigh, S.orrick, S.fedReg, S.ex503b, S.noms, S.ajmc, S.doj, S.glut, S.ca5, S.becker, S.hhsPolicy, S.hhsRoutes, S.raps, S.arnold, S.fdaNaion, S.telehealthSweep, S.telehealthLetter, S.bulksRule26, S.glemway, S.hhsFinal, S.hhsFinalFr, S.fdaLawFinal, S.kyPeptides, S.pcacPage, S.wada27];
+export const TIMELINE_SOURCES: Source[] = [S.cat2, S.reed, S.pcacOct24, S.pcacDec24, S.glp1Policy, S.greenList, S.npr, S.wlMileHigh, S.orrick, S.fedReg, S.ex503b, S.noms, S.ajmc, S.doj, S.glut, S.ca5, S.becker, S.hhsPolicy, S.hhsRoutes, S.raps, S.arnold, S.fdaNaion, S.telehealthSweep, S.telehealthLetter, S.bulksRule26, S.glemway, S.hhsFinal, S.hhsFinalFr, S.fdaLawFinal, S.kyPeptides, S.pcacNotice27, S.pcacPage, S.wada27];
 
 export const SAFETY: { cards: SafetyCard[]; legalIntro: string; questions: string[]; about: string } = {
   cards: [
@@ -210,5 +211,5 @@ export const SAFETY: { cards: SafetyCard[]; legalIntro: string; questions: strin
     'Does the clinic sell this product, and what are my other options?',
     "I'm a drug-tested athlete or in the military. Is this banned for me?",
   ],
-  about: `Peptidal is an education and record-keeping tool, not medical advice. Each library entry summarizes published studies, FDA documents, product labels, court records and news reports checked as of ${AS_OF}, with links to its sources. Evidence tiers describe how good the human evidence is, not whether something is safe. US rules are changing quickly: an HHS policy opened compounding for six peptides in October 2026 and was made final that December, and another advisory meeting is due by February 2027, so check the linked sources for anything newer. The app never suggests doses. Where doses appear, they are from an approved label or a published trial. Your log stays in this browser on this device unless you sign in, which syncs it to your own private account.`,
+  about: `Peptidal is an education and record-keeping tool, not medical advice. Each library entry summarizes published studies, FDA documents, product labels, court records and news reports checked as of ${AS_OF}, with links to its sources. Evidence tiers describe how good the human evidence is, not whether something is safe. US rules are changing quickly: an HHS policy opened compounding for six peptides in October 2026 and was made final that December, and another advisory meeting is set for February 17 and 18, 2027, so check the linked sources for anything newer. The app never suggests doses. Where doses appear, they are from an approved label or a published trial. Your log stays in this browser on this device unless you sign in, which syncs it to your own private account.`,
 };

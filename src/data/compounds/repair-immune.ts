@@ -1,6 +1,6 @@
 import type { Peptide } from '../../lib/types';
 
-// Repair and immune peptides. US status as of December 24, 2026.
+// Repair and immune peptides. US status as of December 25, 2026.
 // Sources: research notes "repair_immune_peptides.md" and "regulation_and_safety.md".
 
 const WADA_LIST = {
@@ -644,7 +644,7 @@ export const REPAIR_IMMUNE: Peptide[] = [
     tier: 2,
     legal: 'pending',
     status:
-      'Off FDA Category 2 since Apr 2026. Slated for the PCAC meeting due by end of Feb 2027; no date set. Not lawful to compound now. No approved product.',
+      'Off FDA Category 2 since Apr 2026. Goes before FDA\'s advisers (PCAC) on Feb 18, 2027. Not lawful to compound now. No approved product.',
     wada: 'Not named; likely S0',
     summary:
       'An antimicrobial peptide the body makes naturally (a cathelicidin). Trending after a 2026 sleep apnea study of natural blood levels. The only drug trial found tested it on leg ulcers.',
@@ -681,7 +681,7 @@ export const REPAIR_IMMUNE: Peptide[] = [
       'Whether taking LL-37 does anything for immunity or sleep',
       'Its safety when injected or sprayed in the nose',
       'Whether low blood LL-37 contributes to sleep apnea or simply goes along with it',
-      'What the PCAC will recommend at its meeting due by Feb 2027',
+      'What the PCAC will recommend at its Feb 18, 2027 meeting',
     ],
     goals: ['immune', 'infection', 'sleep apnea', 'wound healing'],
     defaultRoute: 'Topical',
@@ -701,8 +701,8 @@ export const REPAIR_IMMUNE: Peptide[] = [
         u: 'https://ssrpinstitute.org/news/fda-announces-change-in-status-of-12-peptides/',
       },
       {
-        t: 'FDA Pharmacy Compounding Advisory Committee meetings page',
-        u: 'https://www.fda.gov/advisory-committees/pharmacy-compounding-advisory-committee/meeting-pharmacy-compounding-advisory-committee',
+        t: 'FDA: PCAC meeting notice for Feb 17 to 18, 2027 (Federal Register, Dec 28, 2026)',
+        u: 'https://www.federalregister.gov/documents/2026/12/28/2026-26316/pharmacy-compounding-advisory-committee-notice-of-meeting-establishment-of-a-public-docket-request',
       },
       HOLLAND_KNIGHT,
       WADA_LIST,

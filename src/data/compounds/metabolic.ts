@@ -1,7 +1,7 @@
 import type { Peptide } from '../../lib/types';
 
 /**
- * Weight and metabolic compounds, plus lipotropic shots. US status as of December 21, 2026.
+ * Weight and metabolic compounds, plus lipotropic shots. US status as of December 28, 2026.
  * Built from research_notes/metabolic_peptides.md and regulation_and_safety.md. See AUTHORING.md.
  */
 export const METABOLIC: Peptide[] = [
@@ -298,7 +298,7 @@ export const METABOLIC: Peptide[] = [
     defaultRoute: 'Subcutaneous injection',
     defaultUnit: 'mg',
     sources: [
-      { t: 'Glemway prescribing information (Novo Nordisk, rev. 12/2026)', u: 'https://www.novo-pi.com/glemway.pdf' },
+      { t: 'FDA: Glemway prescribing information (rev. 12/2026)', u: 'https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/220573s000lbl.pdf' },
       { t: 'Novo Nordisk: FDA approves Glemway for obesity (Dec 17, 2026)', u: 'https://www.novonordisk-us.com/media/press-releases/fda-approves-glemway-obesity.html' },
       { t: 'Clinical Trials Arena: REDEFINE 4 results', u: 'https://www.clinicaltrialsarena.com/news/novo-nordisks-cagrisema-bested-by-lillys-zepbound-in-head-to-head-trial/' },
       { t: 'Healio: lower-dose CagriSema in REDEFINE 9 (Nov 17, 2026)', u: 'https://www.healio.com/news/endocrinology/20261117/lowerdose-cagrisema-reduces-body-weight-vs-placebo' },

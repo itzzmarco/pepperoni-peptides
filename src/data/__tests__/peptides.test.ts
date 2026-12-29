@@ -48,7 +48,7 @@ describe('peptide library', () => {
   });
 
   it('uses the interim bucket only for the peptides the HHS policy lists', () => {
-    // HHS interim 503A policy, Oct 28, 2026, Appendix A. Change this list only when HHS changes it.
+    // HHS 503A peptide policy (draft Oct 28, 2026; final Dec 23, 2026), Appendix A. Change this list only when HHS changes it.
     const HHS_INTERIM = ['bpc-157', 'epitalon', 'kpv', 'mots-c', 'semax', 'tb-500'];
     const interim = PEPTIDES.filter(p => p.legal === 'interim');
     expect(interim.map(p => p.id).sort()).toEqual(HHS_INTERIM);

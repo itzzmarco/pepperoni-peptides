@@ -167,10 +167,12 @@ export function DoseSheet({ r: initial, edit, onClose, onFix }: { r: Regimen; ed
             </p>
           )}
           <div className="grid-2">
-            <label className="field"><span>When</span><input type="datetime-local" id="d-at" {...invalid('d-at')} value={d.at} max={toLocalInput(new Date())} onChange={set('at')} /></label>
+            <div className="stack" style={{ gap: 6 }}>
+              <label className="field"><span>When</span><input type="datetime-local" id="d-at" {...invalid('d-at')} value={d.at} max={toLocalInput(new Date())} onChange={set('at')} /></label>
+              {errFor('d-at')}
+            </div>
             <label className="field"><span>How it was taken</span><select id="d-route" value={d.route} onChange={setRoute}>{ROUTES.map(x => <option key={x}>{x}</option>)}</select></label>
           </div>
-          {errFor('d-at')}
         </section>
 
         {injectable && plan && (

@@ -25,7 +25,7 @@ export class ErrorScreen extends Component<{ children: ReactNode }, { failed: bo
               <button type="button" className="btn" onClick={() => { window.location.hash = 'today'; window.location.reload(); }}>Reload</button>
               {log && <button type="button" className="btn ghost" onClick={() => download(`peptidal-log-${dayKey(new Date())}.json`, log, 'application/json')}>Download my log</button>}
             </div>
-            <p className="sub">In an emergency, call 911. Poison Control is 1-800-222-1222.</p>
+            <p className="sub">In an emergency, call 911. Poison Control is <span style={{ whiteSpace: 'nowrap' }}>1-800-222-1222</span>.</p>
           </section>
         </div>
       </main>

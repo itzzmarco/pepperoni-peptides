@@ -1,7 +1,7 @@
 import type { DoseEntry, Regimen } from '../lib/types';
 import { regimenStatus } from '../lib/schedule';
 import { checkRegimen } from '../lib/vial';
-import { SYRINGE_UNITS } from '../lib/doseMath';
+import { SYRINGE_UNITS, tinyDraw } from '../lib/doseMath';
 import { fmtNum } from '../lib/format';
 import { SITES, nextSite, siteLabel, type NextSite } from '../lib/sites';
 import { MiniClock } from './BellyClock';
@@ -43,7 +43,7 @@ export function whenNext(r: Regimen, doses: DoseEntry[], now = new Date()) {
 export function doseText(r: Regimen) {
   const { math } = checkRegimen(r);
   const amount = `${fmtNum(Number(r.dose), 3)} ${r.unit}`;
-  return math && r.unit !== SYRINGE_UNITS && r.unit !== 'mL' ? `${amount} · draw ${fmtNum(math.units, 1)} units` : amount;
+  return math && r.unit !== SYRINGE_UNITS && r.unit !== 'mL' ? `${amount} · draw ${fmtNum(math.units, 1)} units${tinyDraw(math) ? ', hard to measure' : ''}` : amount;
 }
 
 /**

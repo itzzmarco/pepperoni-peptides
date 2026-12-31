@@ -31,18 +31,29 @@ describe('rrule', () => {
 describe('firstReminder', () => {
   const now = new Date(2026, 10, 1, 20, 0); // Sun Nov 1, 8 pm
   it('starts on the next due day at the chosen time', () => {
-    const d = firstReminder({ freq: 'weekly' }, new Date(2026, 10, 6, 18, 30), '19:15', now);
+    const d = firstReminder(sched('weekly'), new Date(2026, 10, 6, 18, 30), '19:15', now);
     expect([d.getDate(), d.getHours(), d.getMinutes()]).toEqual([6, 19, 15]);
   });
   it('never starts in the past', () => {
-    const d = firstReminder({ freq: 'daily' }, new Date(2026, 9, 30), '09:00', now);
+    const d = firstReminder(sched('daily'), new Date(2026, 9, 30), '09:00', now);
     expect([d.getMonth(), d.getDate(), d.getHours()]).toEqual([10, 2, 9]);
-    const today = firstReminder({ freq: 'daily' }, undefined, '21:00', now);
+    const today = firstReminder(sched('daily'), undefined, '21:00', now);
     expect([today.getDate(), today.getHours()]).toEqual([1, 21]);
   });
   it('starts set weekdays on a chosen day', () => {
-    const d = firstReminder({ freq: 'days', weekdays: [3] }, undefined, '08:00', now);
+    const d = firstReminder(sched('days', { weekdays: [3] }), undefined, '08:00', now);
     expect([d.getDay(), d.getDate()]).toEqual([3, 4]);
+  });
+  it('waits a whole interval when the time has already passed on the due day', () => {
+    // Due today (Sunday), 9 am has gone: a weekly reminder belongs on Sundays, not Mondays.
+    const start = (s: ReturnType<typeof sched>) => { const d = firstReminder(s, undefined, '09:00', now); return [d.getMonth(), d.getDate(), d.getHours()]; };
+    expect(start(sched('weekly'))).toEqual([10, 8, 9]);
+    expect(start(sched('eod'))).toEqual([10, 3, 9]);
+    expect(start(sched('biweekly'))).toEqual([10, 15, 9]);
+    expect(start(sched('monthly'))).toEqual([11, 1, 9]);
+    expect(start(sched('custom', { everyDays: '10' }))).toEqual([10, 11, 9]);
+    expect(start(sched('bid'))).toEqual([10, 2, 9]);
+    expect(start(sched('days', { weekdays: [0, 3] }))).toEqual([10, 4, 9]);
   });
 });
 

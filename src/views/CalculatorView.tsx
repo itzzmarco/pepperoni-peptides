@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { calcAlerts, doseMath, mgInUnits } from '../lib/doseMath';
+import { calcAlerts, checkDraw, doseMath, mgInUnits } from '../lib/doseMath';
 import { fmtNum } from '../lib/format';
 import { Syringe } from '../components/Syringe';
 import { useCountUp } from '../components/Motion';
@@ -83,12 +83,11 @@ export function CalculatorView() {
           </label>
           {drawn > 0 && (() => {
             const mg = mgInUnits(drawn, m.conc);
-            const ratio = mg / m.doseMg;
-            const ok = Math.abs(ratio - 1) <= 0.1;
+            const { tone, text } = checkDraw(drawn, m);
             return (
-              <div className={`alert ${ok ? 'good' : 'caution'}`}>
+              <div className={`alert ${tone}`}>
                 <b>{fmtNum(drawn, 1)} units contains {mg < 1 ? `${fmtNum(mg * 1000, 1)} mcg` : `${fmtNum(mg, 3)} mg`}.</b>
-                <span>{ok ? 'That matches your prescribed dose.' : `That's ${fmtNum(ratio, 2)}× your prescribed dose. Stop and recheck before injecting.`}</span>
+                <span>{text}</span>
               </div>
             );
           })()}

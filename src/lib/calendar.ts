@@ -1,5 +1,5 @@
 import type { Regimen } from './types';
-import { weekdaysOf } from './schedule';
+import { intervalDays, weekdaysOf } from './schedule';
 
 /**
  * Reminders through the person's own calendar: a repeating event for a regimen's schedule,
@@ -34,12 +34,17 @@ export function rrule(r: Pick<Regimen, 'freq' | 'everyDays' | 'weekdays'>): stri
 /** How many reminders a day the schedule needs: two for twice a day. */
 export const timesPerDay = (r: Pick<Regimen, 'freq'>) => (r.freq === 'bid' ? 2 : 1);
 
-/** The first reminder: on the next due day at `time` (HH:MM), never in the past. Set weekdays start on the next chosen day. */
-export function firstReminder(r: Pick<Regimen, 'freq' | 'weekdays'>, nextDue: Date | undefined, time: string, now = new Date()): Date {
+/**
+ * The first reminder: on the next due day at `time` (HH:MM), never in the past. When that time has already gone by
+ * on the due day, the first one is the dose after it, so a weekly reminder stays on its own weekday. Set weekdays
+ * start on the next chosen day.
+ */
+export function firstReminder(r: Pick<Regimen, 'freq' | 'everyDays' | 'weekdays'>, nextDue: Date | undefined, time: string, now = new Date()): Date {
   const [h, m] = time.split(':').map(Number);
   const at = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate(), h || 0, m || 0);
   let d = at(nextDue && nextDue > now ? nextDue : now);
-  if (d < now) d = at(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1));
+  const step = r.freq === 'days' ? 1 : Math.max(1, Math.round(intervalDays(r) ?? 1));
+  if (d < now) d = at(new Date(d.getFullYear(), d.getMonth(), d.getDate() + step));
   if (r.freq === 'days') {
     const days = weekdaysOf(r);
     for (let i = 0; i < 7 && days.length && !days.includes(d.getDay()); i++) d = at(new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1));

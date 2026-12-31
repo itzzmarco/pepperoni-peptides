@@ -182,8 +182,8 @@ export function RegimenSheet({ initial, isNew, onClose, onSaved, onLog, onSignIn
         {/* The form comes in labelled tiles, like the dose sheet: what it is, the prescribed dose, the schedule, where it comes from. */}
         <section className="tile" aria-labelledby="r-what-h">
           <h3 id="r-what-h" className="eyebrow">Peptide</h3>
-          <CompoundPicker pick={pick} onPick={choose} field={invalid('r-compound')} />
-          {errFor('r-compound')}
+          <CompoundPicker pick={pick} onPick={choose} field={pick ? {} : invalid('r-compound')} />
+          {!pick && errFor('r-compound')}
           {pick === OTHER && <label className="field"><span>Name</span><input type="text" id="r-name" {...invalid('r-name')} value={r.name} onChange={set('name')} maxLength={80} /></label>}
           {errFor('r-name')}
           {already && (

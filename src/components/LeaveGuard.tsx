@@ -1,5 +1,5 @@
 import { flushSync } from 'react-dom';
-import { useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Fragment, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { SheetClosing } from './Sheet';
 
 /** The open guarded form, so App can put the same question in front of browser Back or a link outside the sheet
@@ -64,11 +64,12 @@ export function LeaveFoot({ guard: g, children }: { guard: ReturnType<typeof use
     <div className="sheet-foot">
       <p className="sr-only" role="status">{g.leaving ? 'Leave without saving? Your changes to this form will be lost.' : ''}</p>
       {g.leaving ? (
-        <>
+        // The key keeps React from reusing the form's Save button here: Keep editing would turn back into it mid-tap and save.
+        <Fragment key="ask">
           <p className="small ask" aria-hidden="true"><b>Leave without saving?</b> Your changes to this form will be lost.</p>
           <button ref={g.keep} type="button" className="btn ghost" onClick={g.stay}>Keep editing</button>
           <button type="button" className="btn danger" onClick={g.leave}>Discard and leave</button>
-        </>
+        </Fragment>
       ) : children}
     </div>
   );

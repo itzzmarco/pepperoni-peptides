@@ -2,9 +2,9 @@ import { useMemo, useState } from 'react';
 import type { DoseEntry, Regimen } from '../lib/types';
 import { store, useLedger } from '../lib/store';
 import { freqText } from '../lib/schedule';
-import { drugAmount, isVolumeUnit } from '../lib/doseMath';
+import { drugAmount, isVolumeUnit, tinyDraw } from '../lib/doseMath';
 import { checkDose } from '../lib/vial';
-import { DAY, fmtNum, fmtTime, newId, toLocalInput } from '../lib/format';
+import { DAY, SOON, fmtNum, fmtTime, newId, toLocalInput } from '../lib/format';
 import { BELLY, bellyHour, lastUsedBySite, nextBellyHour, nextSite, siteLabel, sitePlan } from '../lib/sites';
 import { INJECTABLE, ROUTES } from '../data/options';
 import { PEP } from '../data/peptides';
@@ -14,6 +14,8 @@ import { Sheet } from '../components/Sheet';
 import { Syringe } from '../components/Syringe';
 import { UnitOptions } from '../components/UnitPicker';
 import { useToast } from '../components/Toast';
+import { useFieldError } from '../components/FieldError';
+import { LeaveFoot, useLeaveGuard } from '../components/LeaveGuard';
 import { regName } from '../views/PeptidesView';
 
 const blank = (r: Regimen, site = '') => ({ amount: r.dose, unit: r.unit, at: toLocalInput(new Date()), route: r.route, site, notes: '' });
@@ -25,6 +27,7 @@ const ago = (t: Date) => {
 /** `onFix` opens the regimen's settings, for vial details that don't add up. With `edit`, the sheet changes that logged dose instead of adding one. */
 export function DoseSheet({ r: initial, edit, onClose, onFix }: { r: Regimen; edit?: DoseEntry; onClose: () => void; onFix?: (r: Regimen) => void }) {
   const toast = useToast();
+  const { fail, errFor, invalid } = useFieldError('d-err');
   const { doses, regimens } = useLedger();
   const active = regimens.filter(x => !x.paused);
   const [r, setR] = useState(initial);
@@ -38,6 +41,12 @@ export function DoseSheet({ r: initial, edit, onClose, onFix }: { r: Regimen; ed
   const recent = bellyDoses.map(x => bellyHour(x.site)!);
   const [view, setView] = useState<'clock' | 'body'>((edit ? bellyHour(edit.site) : first?.hour) ? 'clock' : 'body');
   const next = nextBellyHour(recent[0] ?? null, last);
+  // Closing a changed form asks first (LeaveGuard). A suggested spot isn't a change until the person taps one, and
+  // picking another peptide starts a new form.
+  const form = JSON.stringify({ ...d, site: auto ? '' : d.site });
+  const [base, setBase] = useState(form);
+  const guard = useLeaveGuard(form === base ? '' : form, onClose);
+  const { close } = guard;
 
   const set = (k: keyof typeof d) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setD({ ...d, [k]: e.target.value });
   /** Picks the suggested spot for `x` given this way, and the view it's shown in. */
@@ -65,18 +74,25 @@ export function DoseSheet({ r: initial, edit, onClose, onFix }: { r: Regimen; ed
   const clock = view === 'clock' && !!plan?.belly;
   const siteFits = !d.site || !plan || plan.sites.includes(d.site) || (plan.belly && !!bellyHour(d.site));
   const { math, checks } = checkDose(r, d.amount, d.unit);
+  const tiny = tinyDraw(math);
+  // A logged dose can outlive the regimen it belonged to; then there is no prescribed dose to show.
+  const tracked = !edit || regimens.some(x => x.id === r.id);
   const hour = bellyHour(d.site);
 
   const switchTo = (x: Regimen) => {
+    const fresh = blank(x, suggest(x, x.route));
     setR(x);
-    setD(blank(x, suggest(x, x.route)));
+    setD(fresh);
+    setBase(JSON.stringify({ ...fresh, site: '' }));
   };
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     const at = new Date(d.at || Date.now());
-    if (isNaN(at.getTime())) { toast('Enter a valid date and time.'); return; }
-    if (!(amt > 0)) { toast('Enter the amount you took.'); return; }
+    if (!(amt > 0)) { fail('d-amount', 'Enter the amount you took.'); return; }
+    if (isNaN(at.getTime())) { fail('d-at', 'Enter a valid date and time.'); return; }
+    // A dose dated ahead would count as the latest one and hide the doses really due.
+    if (at.getTime() > Date.now() + SOON) { fail('d-at', "That's in the future. Pick now or an earlier time."); return; }
     // Saving under the same id replaces the dose being edited.
     store.applyBatch({ doses: [{ id: edit?.id ?? newId(), rid: r.id, name: regName(r), at: at.toISOString(), amount: d.amount, unit: d.unit, route: d.route, site: injectable && siteFits ? d.site : '', notes: d.notes.trim() }] });
     toast(edit ? 'Dose updated.' : `Logged ${regName(r)} at ${fmtTime(at)}.`);
@@ -97,14 +113,14 @@ export function DoseSheet({ r: initial, edit, onClose, onFix }: { r: Regimen; ed
   }
 
   return (
-    <Sheet onClose={onClose} label={`${edit ? 'Edit' : 'Log'} ${regName(r)}`}>
+    <Sheet onClose={close} label={`${edit ? 'Edit' : 'Log'} ${regName(r)}`}>
       <form className="stack" style={{ gap: 14 }} onSubmit={submit} noValidate>
         <div className="sheet-head">
           <div className="stack" style={{ gap: 4 }}>
             <span className="eyebrow">{edit ? 'Edit this dose' : 'Log a dose'}</span>
             <h2 style={{ fontSize: '1.75rem' }}>{regName(r)}</h2>
           </div>
-          <button type="button" className="icon-btn" onClick={onClose} aria-label="Close">
+          <button type="button" className="icon-btn" onClick={close} aria-label="Close">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
           </button>
         </div>
@@ -115,7 +131,7 @@ export function DoseSheet({ r: initial, edit, onClose, onFix }: { r: Regimen; ed
           </div>
         )}
 
-        <section className="tile lilac" aria-label="Prescribed dose">
+        {tracked && <section className="tile lilac" aria-label="Prescribed dose">
           <div className="spread"><span className="label">Prescribed</span><span className="sub">{freqText(r)}</span></div>
           <span className="mid">{fmtNum(Number(r.dose), 3)}<small> {r.unit}</small></span>
           {math && injectable && (
@@ -124,6 +140,7 @@ export function DoseSheet({ r: initial, edit, onClose, onFix }: { r: Regimen; ed
                 ? <p className="small">That's <b className="mono" style={{ color: 'var(--lilac-ink)' }}>{drugAmount(math.doseMg, PEP[r.compoundId]?.defaultUnit)}</b> ({fmtNum(math.vol, 2)} mL) from a vial with {fmtNum(Number(r.vialMg))} mg in {fmtNum(Number(r.diluentMl))} mL.</p>
                 : <p className="small">Draw to <b className="mono" style={{ color: 'var(--lilac-ink)' }}>{fmtNum(math.units, 1)} units</b> ({fmtNum(math.vol, 2)} mL) on a U-100 syringe. {fmtNum(Number(r.vialMg))} mg vial + {fmtNum(Number(r.diluentMl))} mL water.</p>}
               <div className="syringe-wrap"><Syringe units={math.units} cap={math.units > 50 ? 100 : 50} /></div>
+              {tiny && <div className="alert warn"><b>{tiny.title}</b><span>{tiny.body}</span></div>}
               <a className="small" href="#calculator">How this is calculated</a>
             </div>
           )}
@@ -131,16 +148,17 @@ export function DoseSheet({ r: initial, edit, onClose, onFix }: { r: Regimen; ed
             <div className="alert danger" role="alert">
               <b>These numbers don't add up, so there's no draw to show.</b>
               {checks.map(c => <span key={c.title}>{c.title} {c.body}</span>)}
-              {onFix && <div style={{ marginTop: 6 }}><button type="button" className="btn sm" onClick={() => onFix(r)}>Fix {regName(r)}'s details</button></div>}
+              {onFix && <div style={{ marginTop: 6 }}><button type="button" className="btn sm" onClick={() => guard.ask(() => onFix(r))}>Fix {regName(r)}'s details</button></div>}
             </div>
           )}
-        </section>
+        </section>}
 
         <section className="tile" aria-label="What you took">
           <div className="grid-3">
-            <label className="field"><span>Amount</span><input type="number" id="d-amount" step="any" min="0" inputMode="decimal" value={d.amount} onChange={set('amount')} /></label>
+            <label className="field"><span>Amount</span><input type="number" id="d-amount" {...invalid('d-amount')} step="any" min="0" inputMode="decimal" value={d.amount} onChange={set('amount')} /></label>
             <label className="field"><span>Unit</span><select id="d-unit" value={d.unit} onChange={set('unit')}><UnitOptions compoundId={r.compoundId} /></select></label>
           </div>
+          {errFor('d-amount')}
           {(amountDiffers || unitDiffers) && (
             <p className="alert warn" role="status">
               {unitDiffers
@@ -149,9 +167,10 @@ export function DoseSheet({ r: initial, edit, onClose, onFix }: { r: Regimen; ed
             </p>
           )}
           <div className="grid-2">
-            <label className="field"><span>When</span><input type="datetime-local" id="d-at" value={d.at} onChange={set('at')} /></label>
+            <label className="field"><span>When</span><input type="datetime-local" id="d-at" {...invalid('d-at')} value={d.at} max={toLocalInput(new Date())} onChange={set('at')} /></label>
             <label className="field"><span>How it was taken</span><select id="d-route" value={d.route} onChange={setRoute}>{ROUTES.map(x => <option key={x}>{x}</option>)}</select></label>
           </div>
+          {errFor('d-at')}
         </section>
 
         {injectable && plan && (
@@ -193,10 +212,10 @@ export function DoseSheet({ r: initial, edit, onClose, onFix }: { r: Regimen; ed
         )}
 
         <label className="field tile" style={{ gap: 8 }}><span>Notes <small>(optional)</small></span><input type="text" id="d-notes" maxLength={200} placeholder="e.g. new vial, mild sting" value={d.notes} onChange={set('notes')} /></label>
-        <div className="sheet-foot">
-          <button type="button" className="btn ghost" onClick={onClose}>Cancel</button>
+        <LeaveFoot guard={guard}>
+          <button type="button" className="btn ghost" onClick={close}>Cancel</button>
           <button type="submit" className="btn">{edit ? 'Save changes' : 'Save dose'}</button>
-        </div>
+        </LeaveFoot>
       </form>
     </Sheet>
   );

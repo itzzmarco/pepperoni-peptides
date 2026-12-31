@@ -165,6 +165,48 @@ describe('Sync', () => {
     expect(phone.sync.status).toBe('synced');
   });
 
+  it('two tabs share one queue, so closing one loses nothing', async () => {
+    const server = new FakeServer();
+    const kv = new MemoryKV();
+    const a = device(server, kv);
+    const b = device(server, kv);
+    a.store.addDose(dose('d1', '2026-10-30T08:00:00Z'));
+    b.store.reload(); // the browser's storage event
+    b.store.addDose(dose('d2', '2026-10-30T09:00:00Z'));
+    // Tab b closes before it syncs, and tab a hasn't heard about d2 yet.
+    expect(a.sync.pendingCount).toBe(2);
+    await a.sync.run();
+    expect(server.rows.get('dose:d1')).toMatchObject({ deleted: false });
+    expect(server.rows.get('dose:d2')).toMatchObject({ deleted: false, data: { id: 'd2' } });
+    expect(a.store.get().doses.map(d => d.id)).toEqual(['d2', 'd1']);
+    expect(a.sync.pendingCount).toBe(0);
+  });
+
+  it('keeps an edit another tab makes while this one is sending', async () => {
+    const server = new FakeServer();
+    const kv = new MemoryKV();
+    const a = device(server, kv);
+    a.store.saveRegimen(reg('r1'));
+    const b = device(server, kv);
+    const remote = server.remote();
+    const slow = new Sync(a.store, kv, { ...remote, push: async items => { if (!server.pushes) b.store.saveRegimen({ ...reg('r1'), dose: '9' }); await remote.push(items); } }, 'u1');
+    await slow.run();
+    // Tab b is closed; whichever tab opens next finds the edit still queued, if it hasn't been sent already.
+    await device(server, kv).sync.run();
+    expect(server.rows.get('regimen:r1')?.data).toMatchObject({ dose: '9' });
+  });
+
+  it('keeps unsaved entries in memory when the browser refuses to store them', async () => {
+    const server = new FakeServer();
+    const phone = device(server);
+    phone.store.addDose(dose('d1', '2026-10-30T08:00:00Z'));
+    phone.kv.fail = true;
+    phone.store.addDose(dose('d2', '2026-10-30T09:00:00Z'));
+    await phone.sync.run();
+    expect(server.rows.get('dose:d2')).toMatchObject({ deleted: false });
+    expect(phone.store.get().doses).toHaveLength(2);
+  });
+
   it('stops touching the store after sign-out', async () => {
     const server = new FakeServer();
     const phone = device(server);

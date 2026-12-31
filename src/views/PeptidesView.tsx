@@ -7,7 +7,7 @@ import { adherenceDays, freqText, intervalDays, regimenStatus, type RegimenStatu
 import { tideOf, tideText } from '../lib/tide';
 import { firstReminder, googleLink, icsFile, rrule, timesPerDay, type Reminder } from '../lib/calendar';
 import { download } from '../lib/download';
-import { drugAmount, isVolumeUnit } from '../lib/doseMath';
+import { drugAmount, isVolumeUnit, tinyDraw } from '../lib/doseMath';
 import { checkRegimen } from '../lib/vial';
 import { fmtDay, fmtNum } from '../lib/format';
 import { glp1Overlap, usualMinutes } from '../lib/insights';
@@ -51,11 +51,13 @@ export function Strip({ rid, doses }: { rid: string; doses: DoseEntry[] }) {
 export function Glp1Alert({ regimens }: { regimens: Regimen[] }) {
   const hits = glp1Overlap(regimens);
   if (!hits.length) return null;
-  const names = [...new Set(hits.map(regName))];
+  const names = [...new Set(hits.filter(r => r.compoundId !== 'cagrilintide').map(regName))];
+  // Glemway is cagrilintide and semaglutide in one pen. Cagrilintide on its own isn't a GLP-1 medicine, so it's worded as an "if".
+  const glemway = hits.some(r => r.compoundId === 'cagrilintide');
   return (
     <div className="alert caution" role="note">
-      <b>{names.join(' and ')} are both GLP-1 medicines.</b>
-      <span>The FDA labels for approved GLP-1 medicines don't recommend using one together with another GLP-1 medicine. If you're switching, pause the old one here. Ask your prescriber which one to continue.</span>
+      <b>{names.length > 1 ? `${names.join(' and ')} are ${names.length > 2 ? 'all' : 'both'} GLP-1 medicines.` : 'Glemway contains semaglutide, a GLP-1 medicine.'}</b>
+      <span>{glemway && `If your cagrilintide is Glemway, it ${names.length > 1 ? 'contains semaglutide, another one' : `overlaps with ${names[0]}`}. `}The FDA labels for approved GLP-1 medicines don't recommend using one together with another GLP-1 medicine. If you're switching, pause the old one here. Ask your prescriber which one to continue.</span>
     </div>
   );
 }
@@ -86,7 +88,7 @@ function Reminders({ r, doses }: { r: Regimen; doses: DoseEntry[] }) {
   };
   const label = (i: number) => (times.length > 1 ? (i === 0 ? 'First dose' : 'Second dose') : 'Remind me at');
   return (
-    <div className="inset stack reminders" style={{ gap: 10 }}>
+    <div className="inset stack" style={{ gap: 10 }}>
       <div className="row-wrap">
         {times.map((t, i) => (
           <label key={i} className="field" style={{ minWidth: 140 }}><span>{label(i)}</span>
@@ -118,6 +120,7 @@ function RegimenCard({ r, doses, actions, example, i = 0 }: { r: Regimen; doses:
   const p = PEP[r.compoundId];
   const st: RegimenStatus = example ? { s: 'due', text: 'Due today' } : regimenStatus(r, doses);
   const { math, checks } = checkRegimen(r);
+  const tiny = tinyDraw(math);
   // Scheduled regimens show their tide; as-needed ones keep the row of days.
   const every = intervalDays(r);
   const mine = doses.filter(d => d.rid === r.id).map(d => new Date(d.at).getTime());
@@ -137,6 +140,7 @@ function RegimenCard({ r, doses, actions, example, i = 0 }: { r: Regimen; doses:
           </p>
         )}
       </div>
+      {tiny && <div className="alert warn"><b>{tiny.title}</b><span>{tiny.body}</span></div>}
       {checks.length > 0 && (
         <div className="alert danger"><b>The dose and vial numbers don't add up.</b><span>{checks[0].title} Tap Edit to check them.</span></div>
       )}

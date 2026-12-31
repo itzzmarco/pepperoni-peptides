@@ -186,7 +186,7 @@ export function BackfillSheet({ onClose }: { onClose: () => void }) {
       )}
 
       <section ref={tile} className={`tile ${tint} bf`} aria-label={r ? `${regName(r)} doses, ${title}` : `Weights, ${title}`}>
-        <div className="spread mid">
+        <div className="spread mid-y">
           <button type="button" className="icon-btn" onClick={() => step(-1)} aria-label="Previous month"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg></button>
           <h3 className="bf-title" aria-live="polite">{title}</h3>
           <button type="button" className="icon-btn" onClick={() => step(1)} disabled={isThisMonth} aria-label="Next month"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
@@ -252,7 +252,7 @@ export function BackfillSheet({ onClose }: { onClose: () => void }) {
             )}
           </>
         ) : (
-          <div className="spread mid gap-2">
+          <div className="spread mid-y gap-2">
             <div className="legend tone-ink">
               <span><i className="bf-key saved" />Saved</span>
               <span><i className="bf-key changed" />New or changed</span>

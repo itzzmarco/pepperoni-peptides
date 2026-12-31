@@ -1,5 +1,5 @@
 import type { DoseEntry, Regimen } from './types';
-import { DAY, daysBetween, dayKey, fmtDay, fmtShort, fmtTime, startOfDay } from './format';
+import { DAY, SOON, daysBetween, dayKey, fmtDay, fmtShort, fmtTime, startOfDay } from './format';
 
 export const FREQS = [
   { k: 'daily', label: 'Once a day', days: 1 },
@@ -51,6 +51,40 @@ const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), 
 /** The same clock time as `like` (or midnight) on day `d`. */
 const sameTime = (d: Date, like?: Date) => (like ? new Date(d.getFullYear(), d.getMonth(), d.getDate(), like.getHours(), like.getMinutes()) : d);
 
+/** The regimen's start date at midnight, or undefined when there is none or it can't be read. */
+function startDay(r: Pick<Regimen, 'start'>): Date | undefined {
+  const [y, m, d] = (r.start ?? '').split('-').map(Number);
+  const t = new Date(y, m - 1, d);
+  return isNaN(t.getTime()) ? undefined : t;
+}
+function startsOn(due: Date, last: Date | undefined, today: Date): RegimenStatus {
+  const day = daysBetween(today, due) === 1 ? 'tomorrow' : fmtDay(due) + (due.getFullYear() === today.getFullYear() ? '' : `, ${due.getFullYear()}`);
+  return { s: 'ok', text: `Starts ${day}`, last, due };
+}
+
+/** Doses a week for schedules that give a count but no set days. */
+const PER_WEEK: Record<string, number> = { '2w': 2, '3w': 3 };
+
+/**
+ * When the next dose is due, counted in calendar days so it keeps its clock time when the clocks change.
+ * "Twice a week" is 3.5 days on average; counting that out would move the dose half a day later each time. It is due
+ * 3 days on, or a week after the dose before last if that is later: Mon and Thu stay Mon and Thu, and no 7 days
+ * hold more than 2. The same goes for 3 times a week. `mine` is this regimen's doses, in any order.
+ */
+function nextDue(r: Sched, iv: number, last: Date, mine: Date[]): Date {
+  const n = PER_WEEK[r.freq];
+  // Under a day, or an odd length like 2.5 days, really is a number of hours.
+  if (!n && !Number.isInteger(iv)) return new Date(last.getTime() + iv * DAY);
+  let day = addDays(last, Math.floor(iv));
+  // The days dosed, latest first: a week after the nth of them is the first day that leaves n in any 7.
+  const days = [...new Set(mine.map(d => startOfDay(d).getTime()))].sort((a, b) => b - a);
+  if (n && days.length >= n) {
+    const week = addDays(new Date(days[n - 1]), 7);
+    if (week > day) day = week;
+  }
+  return sameTime(day, last);
+}
+
 /**
  * Set weekdays follow the calendar, not the last dose: a late Monday shot doesn't move Wednesday's.
  * A scheduled day that passed with no dose since shows as late until the next scheduled day arrives.
@@ -58,13 +92,17 @@ const sameTime = (d: Date, like?: Date) => (like ? new Date(d.getFullYear(), d.g
 function weekdayStatus(r: Regimen, last: Date | undefined, now: Date): RegimenStatus {
   const set = weekdaysOf(r);
   if (!set.length) return { s: 'prn', text: last ? `Last ${fmtShort(last)}` : 'Choose the days', last };
-  if (!last) return { s: 'due', text: 'Not logged yet' };
   const today = startOfDay(now);
+  const start = startDay(r);
+  let first = start;
+  while (first && !set.includes(first.getDay())) first = addDays(first, 1);
+  if (first && start && first > today && (!last || start > today)) return startsOn(first, last, today);
+  if (!last) return { s: 'due', text: 'Not logged yet' };
   let prev = today;
   while (!set.includes(prev.getDay())) prev = addDays(prev, -1);
   let next = addDays(today, 1);
   while (!set.includes(next.getDay())) next = addDays(next, 1);
-  if (startOfDay(last) < prev) {
+  if (startOfDay(last) < prev && !(first && prev < first)) {
     if (prev.getTime() === today.getTime()) return { s: 'due', text: 'Due today', last, due: sameTime(today, last) };
     const ago = daysBetween(prev, today);
     return { s: 'late', text: `Due ${ago} day${ago === 1 ? '' : 's'} ago`, last, due: sameTime(prev, last) };
@@ -83,20 +121,31 @@ export interface RegimenStatus {
   due?: Date;
 }
 
-/** Where a regimen stands relative to its schedule, from its most recent logged dose. */
+/**
+ * Where a regimen stands relative to its schedule, from its most recent logged dose. Nothing is due before the start
+ * date, and a dose dated in the future (a mistyped year) is left out, since counting it would hide the ones really due.
+ */
 export function regimenStatus(r: Regimen, doses: DoseEntry[], now = new Date()): RegimenStatus {
   if (r.paused) return { s: 'paused', text: 'Paused' };
   const iv = intervalDays(r);
+  const mine: Date[] = [];
   let last: Date | undefined;
   for (const d of doses) {
     if (d.rid !== r.id) continue;
     const t = new Date(d.at);
+    if (t.getTime() > now.getTime() + SOON) continue;
+    mine.push(t);
     if (!last || t > last) last = t;
   }
   if (r.freq === 'days') return weekdayStatus(r, last, now);
   if (!iv) return { s: 'prn', text: last ? `Last ${fmtShort(last)}` : 'As needed', last };
-  if (!last) return { s: 'due', text: 'Not logged yet' };
-  const due = new Date(last.getTime() + iv * DAY);
+  const start = startDay(r), today = startOfDay(now);
+  let due = last && nextDue(r, iv, last, mine);
+  if (start && (!due || due < start)) {
+    if (start > today) return startsOn(start, last, today);
+    if (due) due = start;
+  }
+  if (!last || !due) return { s: 'due', text: 'Not logged yet' };
   if (iv < 1) {
     return now >= due ? { s: 'due', text: 'Due now', last, due } : { s: 'ok', text: `Next ${fmtTime(due)}`, last, due };
   }
@@ -117,22 +166,27 @@ export function upcoming(regimens: Regimen[], doses: DoseEntry[], now = new Date
 }
 
 /**
- * Doses still to take today across `upcoming()` rows. A due or overdue dose counts once, and so does every later dose
- * whose time still falls today, so a twice-daily regimen logged this morning still has its evening dose left.
+ * When the doses a regimen still has today are due. A due or overdue dose counts once (now, if it was due before today),
+ * and so does every later dose whose time still falls today, so a twice-daily regimen logged this morning still has its
+ * evening dose left.
  */
-export function leftToday(list: { r: Regimen; st: RegimenStatus }[], now = new Date()): number {
+export function timesToday(r: Regimen, st: RegimenStatus, now = new Date()): Date[] {
   const today = dayKey(now);
-  let n = 0;
-  for (const { r, st } of list) {
-    const iv = intervalDays(r);
-    let t: number;
-    if (st.s === 'due' || st.s === 'late') { n++; t = Math.max(st.due?.getTime() ?? 0, now.getTime()) + (iv ?? Infinity) * DAY; }
-    else if (st.s === 'ok' && st.due) t = st.due.getTime();
-    else continue;
-    for (; Number.isFinite(t) && iv && dayKey(new Date(t)) === today; t += iv * DAY) n++;
-  }
-  return n;
+  const iv = intervalDays(r);
+  const out: Date[] = [];
+  let t: number;
+  if (st.s === 'due' || st.s === 'late') {
+    out.push(st.due && dayKey(st.due) === today ? st.due : now);
+    t = Math.max(st.due?.getTime() ?? 0, now.getTime()) + (iv ?? Infinity) * DAY;
+  } else if (st.s === 'ok' && st.due) t = st.due.getTime();
+  else return out;
+  for (; Number.isFinite(t) && iv && dayKey(new Date(t)) === today; t += iv * DAY) out.push(new Date(t));
+  return out;
 }
+
+/** Doses still to take today across `upcoming()` rows. */
+export const leftToday = (list: { r: Regimen; st: RegimenStatus }[], now = new Date()) =>
+  list.reduce((n, { r, st }) => n + timesToday(r, st, now).length, 0);
 
 /** The last `n` days (oldest first) with whether a dose of this regimen was logged that day. */
 export function adherenceDays(rid: string, doses: DoseEntry[], n = 28, now = new Date()) {

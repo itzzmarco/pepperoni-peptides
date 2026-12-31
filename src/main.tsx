@@ -6,12 +6,15 @@ import '@fontsource/ibm-plex-mono/500.css';
 import './styles.css';
 import { App } from './App';
 import { ToastProvider } from './components/Toast';
+import { ErrorScreen } from './components/ErrorScreen';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <ToastProvider>
-      <App />
-    </ToastProvider>
+    <ErrorScreen>
+      <ToastProvider>
+        <App />
+      </ToastProvider>
+    </ErrorScreen>
   </StrictMode>,
 );
 

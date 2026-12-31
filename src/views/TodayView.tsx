@@ -2,18 +2,18 @@ import { Icon } from '../components/Icon';
 import { useRef, useState } from 'react';
 import type { DoseEntry, Regimen } from '../lib/types';
 import { store, useLedger } from '../lib/store';
-import { upcoming, type RegimenStatus } from '../lib/schedule';
+import { intervalDays, leftToday, timesToday, upcoming, type RegimenStatus } from '../lib/schedule';
 import { tideOf } from '../lib/tide';
-import { drugAmount, isVolumeUnit } from '../lib/doseMath';
+import { drugAmount, isVolumeUnit, tinyDraw } from '../lib/doseMath';
 import { checkRegimen } from '../lib/vial';
-import { DAY, dayKey, daysBetween, fmtDay, fmtNum, fmtShort, fmtTime, newId, startOfDay } from '../lib/format';
+import { DAY, SOON, dayKey, daysBetween, fmtDay, fmtNum, fmtShort, fmtTime, newId, startOfDay } from '../lib/format';
 import { adherence, doseDays, topEffects, usualMinutes } from '../lib/insights';
 import { nextSite, siteLabel, type NextSite } from '../lib/sites';
 import { PEP } from '../data/peptides';
 import { TIERS } from '../data/reference';
 import { INJECTABLE } from '../data/options';
 import { configured, useAccount } from '../lib/account';
-import { firstName, usePartners, weightChange } from '../lib/partner';
+import { firstName, usePartners, weighIns, weightChange } from '../lib/partner';
 import { DeviceLogPrompt } from '../sheets/AccountSheet';
 import { SiteFigure, doseText, whenNext } from '../components/NextShot';
 import { useCountUp } from '../components/Motion';
@@ -53,13 +53,13 @@ function DayBar({ done, todo, now }: { done: Date[]; todo: Date[]; now: Date }) 
 }
 
 /** `logged` is this regimen's dose that was just logged with one tap: the button then offers to undo it or open it in the form. */
-function NextUp({ r, st, actions, doneToday, dueToday, todo, done, now, site, onLog, logged, onUndo }: {
-  r: Regimen; st: RegimenStatus; actions: Actions; doneToday: number; dueToday: number; todo: Date[]; done: Date[]; now: Date; site: NextSite | null;
+function NextUp({ r, st, actions, doneToday, left, usual, todo, done, now, site, onLog, logged, onUndo }: {
+  r: Regimen; st: RegimenStatus; actions: Actions; doneToday: number; left: number; usual: Date | null; todo: Date[]; done: Date[]; now: Date; site: NextSite | null;
   onLog: () => void; logged?: DoseEntry; onUndo: () => void;
 }) {
   const { math, checks } = checkRegimen(r);
-  const usual = todo[0];
-  const total = doneToday + dueToday;
+  const tiny = tinyDraw(math, r.dose, r.unit);
+  const total = doneToday + left;
   return (
     <section className="nextup rise" aria-label="Next dose" style={rise(3)}>
       <div className="spread">
@@ -71,6 +71,7 @@ function NextUp({ r, st, actions, doneToday, dueToday, todo, done, now, site, on
         <span className="sub" style={{ fontSize: '.9375rem' }}>
           {[usual && st.s !== 'ok' ? `Usually around ${fmtTime(usual)}` : '', math ? (isVolumeUnit(r.unit) ? `about ${drugAmount(math.doseMg, PEP[r.compoundId]?.defaultUnit)}` : `draw ${fmtNum(math.units, 1)} units`) : checks.length ? 'check the vial details' : '', site ? siteLabel(site.site, r.route) : r.route].filter(Boolean).join(' · ')}
         </span>
+        {tiny && <span className="sub" style={{ fontSize: '.9375rem' }}><b>{tiny.title}</b> {tiny.body}</span>}
       </div>
       {(done.length > 0 || todo.length > 0) && <DayBar done={done} todo={todo} now={now} />}
       <div className="spread" style={{ alignItems: 'center' }}>
@@ -107,11 +108,16 @@ export function TodayView(actions: Actions) {
   // The dose just logged with one tap, while it is still in the log.
   const [quickId, setQuickId] = useState<string | null>(null);
   const quick = quickId ? doses.find(d => d.id === quickId) : undefined;
+  // A tap changes what the button does: "Log now" becomes the next medicine's, or "Tap to undo". The second half of a
+  // double tap would land on that, so taps within a second of the last one are let go.
+  const tapped = useRef(-Infinity);
+  const twice = () => { const t = performance.now(), soon = t - tapped.current < 1000; if (!soon) tapped.current = t; return soon; };
   /**
    * One tap logs the planned dose, at the spot the card shows, when it is due and its numbers add up.
    * A dose that isn't due yet, or whose vial details don't add up, goes through the form instead.
    */
   const logNow = (r: Regimen, st: RegimenStatus, site: NextSite | null) => {
+    if (twice()) return;
     if ((st.s !== 'due' && st.s !== 'late') || !(Number(r.dose) > 0) || checkRegimen(r).checks.length) return actions.logDose(r);
     const id = newId(), at = new Date();
     store.addDose({ id, rid: r.id, name: regName(r), at: at.toISOString(), amount: r.dose, unit: r.unit, route: r.route, site: INJECTABLE.has(r.route) ? site?.site ?? '' : '', notes: '' });
@@ -119,6 +125,7 @@ export function TodayView(actions: Actions) {
     toast(`Logged ${regName(r)} at ${fmtTime(at)}.`);
   };
   const undo = () => {
+    if (twice()) return;
     if (quickId) store.deleteDose(quickId);
     setQuickId(null);
     toast('Dose removed.');
@@ -131,19 +138,27 @@ export function TodayView(actions: Actions) {
   const list = upcoming(regimens, doses, now);
   const next = list[0];
   const late = list.filter(x => x.st.s === 'late').length;
-  const dueNow = list.filter(x => x.st.s === 'due');
-  const loggedToday = doses.filter(d => dayKey(new Date(d.at)) === today);
+  // Every dose still to take today, the evening one of a twice-a-day regimen included.
+  const left = leftToday(list, now);
+  // A dose dated later than now hasn't been taken yet, so it doesn't count (the schedule leaves it out too).
+  const taken = doses.filter(d => Date.parse(d.at) <= now.getTime() + SOON);
+  const loggedToday = taken.filter(d => dayKey(new Date(d.at)) === today);
   const usualToday = (r: Regimen) => {
     const m = usualMinutes(r.id, doses);
     return m == null ? null : new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, m);
   };
-  const todo = [...list.filter(x => x.st.s === 'due' || x.st.s === 'late').map(x => usualToday(x.r))].filter((d): d is Date => !!d && dayKey(d) === today);
+  // Rings on the day bar. More than one dose a day goes by when each is due; the last dose's time says little about the next.
+  const often = (r: Regimen) => (intervalDays(r) ?? 1) < 1;
+  const todo = list.flatMap(({ r, st }) => {
+    const times = timesToday(r, st, now), u = usualToday(r);
+    return !times.length || !u ? [] : often(r) ? times : [u];
+  });
   const done = loggedToday.map(d => new Date(d.at));
 
   const adh = adherence(regimens, doses, now);
   const pct = useCountUp(adh.pct == null ? 0 : Math.round(adh.pct * 100));
   // The last 28 days, oldest first: four rows of a week each in the field.
-  const logged = doseDays(doses);
+  const logged = doseDays(taken);
   const chain = Array.from({ length: 28 }, (_, i) => {
     const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 27 + i);
     return { d, on: logged.has(dayKey(d)), today: i === 27 };
@@ -162,10 +177,12 @@ export function TodayView(actions: Actions) {
   const tide = lastToday ? { day: 0, of: 1, ebb: 0 } : next ? tideOf(next.r, next.st, now) : null;
   const dueDay = next?.st.due && (daysBetween(now, next.st.due) === 1 ? 'tomorrow' : next.st.due.toLocaleDateString(undefined, { weekday: 'long' }));
 
-  const weights = checkins.filter(c => c.weight && new Date(c.at).getTime() >= now.getTime() - 90 * DAY).slice().reverse();
+  // Every weigh-in in the latest one's unit, so a switch between lb and kg never shows up as a jump.
+  const wUnit = checkins.find(c => c.weight)?.weightUnit ?? 'lb';
+  const weights = weighIns(checkins, wUnit, now.getTime() - 90 * DAY);
   const wNow = weights[weights.length - 1], wFirst = weights[0];
-  const wShown = useCountUp(wNow?.weight ?? 0, wFirst?.weight ?? 0, 1100);
-  const wChange = wNow && wFirst && wNow !== wFirst ? wNow.weight! - wFirst.weight! : null;
+  const wShown = useCountUp(wNow?.w ?? 0, wFirst?.w ?? 0, 1100);
+  const wChange = wNow && wFirst && wNow !== wFirst ? wNow.w - wFirst.w : null;
 
   const effects = topEffects(checkins, startOfDay(now).getTime() - 6 * DAY);
   const checkedIn = checkins.find(c => dayKey(new Date(c.at)) === today);
@@ -180,7 +197,7 @@ export function TodayView(actions: Actions) {
   const { partners, logs } = usePartners();
   const partner = partners[0];
   const pLog = partner ? logs[partner.id] : undefined;
-  const pUnit = wNow?.weightUnit ?? pLog?.checkins.find(c => c.weightUnit)?.weightUnit ?? 'lb';
+  const pUnit = (wNow && wUnit) ?? pLog?.checkins.find(c => c.weightUnit)?.weightUnit ?? 'lb';
   const pW = pLog ? weightChange(pLog.checkins, pUnit, now.getTime() - 90 * DAY) : null;
   const pNext = pLog ? upcoming(pLog.regimens, pLog.doses, now)[0] : undefined;
 
@@ -195,7 +212,7 @@ export function TodayView(actions: Actions) {
   if (!regimens.length && offerSignIn && seenHere) { line1 = "You're signed out."; line2 = 'Sign in to see your log.'; }
   else if (!regimens.length) { line1 = hasLog ? 'Nothing to take yet.' : 'Welcome.'; line2 = 'Add what you were prescribed to start.'; }
   else if (late) { line1 = `${plural(late, 'dose')} overdue.`; line2 = 'Log it when you take it.'; }
-  else if (dueNow.length) { line1 = adh.pct == null || adh.pct >= 0.8 ? "You're on track." : "Here's today."; line2 = `${plural(dueNow.length, 'dose')} left today.`; }
+  else if (left) { line1 = adh.pct == null || adh.pct >= 0.8 ? "You're on track." : "Here's today."; line2 = `${plural(left, 'dose')} left today.`; }
   else { line1 = "You're all set today."; line2 = next?.st.due ? `Next: ${regName(next.r)}, ${fmtShort(next.st.due)}.` : 'Nothing scheduled.'; }
 
   return (
@@ -214,7 +231,7 @@ export function TodayView(actions: Actions) {
         {next ? (
           <NextUp r={next.r} st={next.st} actions={actions} now={now} done={done} todo={todo} site={shots.find(x => x.r === next.r)?.s ?? null}
             onLog={() => logNow(next.r, next.st, shots.find(x => x.r === next.r)?.s ?? null)} logged={quick?.rid === next.r.id ? quick : undefined} onUndo={undo}
-            doneToday={loggedToday.length} dueToday={list.filter(x => x.st.s === 'due' || x.st.s === 'late').length} />
+            doneToday={loggedToday.length} left={left} usual={often(next.r) ? null : usualToday(next.r)} />
         ) : offerSignIn && seenHere ? (
           <section className="nextup rise" style={rise(3)}>
             <span className="lead">Sign in and your peptides, shots and weights come back.</span>
@@ -298,9 +315,9 @@ export function TodayView(actions: Actions) {
             <span className="label">Weight</span>
             {wNow ? (
               <>
-                <span className="mid">{wShown.toFixed(1)}<small> {wNow.weightUnit}</small></span>
-                {weights.length > 1 && <Spark values={weights.slice(-12).map(w => w.weight!)} />}
-                <span className="sub">{wChange != null ? `${wChange > 0 ? '+' : '−'}${Math.abs(wChange).toFixed(1)} since ${fmtShort(new Date(wFirst.at))}` : 'Add more check-ins for a trend.'}</span>
+                <span className="mid">{wShown.toFixed(1)}<small> {wUnit}</small></span>
+                {weights.length > 1 && <Spark values={weights.slice(-12).map(w => w.w)} />}
+                <span className="sub">{wChange != null ? `${wChange > 0 ? '+' : '−'}${Math.abs(wChange).toFixed(1)} since ${fmtShort(wFirst.at)}` : 'Add more check-ins for a trend.'}</span>
               </>
             ) : <span className="sub">Add your weight in a daily check-in.</span>}
           </a>

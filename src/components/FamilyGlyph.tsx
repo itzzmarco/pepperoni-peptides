@@ -6,7 +6,7 @@ import type { FamilyKey } from '../lib/types';
  */
 const GLYPH: Record<FamilyKey, { tone: string; d: string; f: string }> = {
   // Gauge: weight and metabolism
-  metabolic: { tone: 'lime', d: 'M3 17a9 9 0 0 1 18 0M12 17l4-5M3 21h18', f: 'M3 17a9 9 0 0 1 18 0z' },
+  metabolic: { tone: 'lilac', d: 'M3 17a9 9 0 0 1 18 0M12 17l4-5M3 21h18', f: 'M3 17a9 9 0 0 1 18 0z' },
   // Plus: repair and recovery
   repair: { tone: 'peach', d: 'M12 6v12M6 12h12', f: 'M9 4h6v5h5v6h-5v5H9v-5H4V9h5z' },
   // Rising bars: growth hormone
@@ -20,9 +20,9 @@ const GLYPH: Record<FamilyKey, { tone: string; d: string; f: string }> = {
   // Shield: immune and gut
   immune: { tone: 'mint', d: 'M12 21s7-3.5 7-9V5.5L12 3 5 5.5V12c0 5.5 7 9 7 9zM9 12l2 2 4-4', f: 'M12 21s7-3.5 7-9V5.5L12 3 5 5.5V12c0 5.5 7 9 7 9z' },
   // Heart: sexual health and hormones
-  sexual: { tone: 'rose', d: 'M12 20s-8-4.6-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.4 12 20 12 20z', f: 'M12 20s-8-4.6-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.4 12 20 12 20z' },
+  sexual: { tone: 'peach', d: 'M12 20s-8-4.6-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.4 12 20 12 20z', f: 'M12 20s-8-4.6-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.4 12 20 12 20z' },
   // Droplet: lipotropics and nutrients
-  lipo: { tone: 'lemon', d: 'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11zM9.5 14.5a2.5 2.5 0 0 0 2.5 2.5', f: 'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z' },
+  lipo: { tone: 'sand', d: 'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11zM9.5 14.5a2.5 2.5 0 0 0 2.5 2.5', f: 'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z' },
 };
 
 /**

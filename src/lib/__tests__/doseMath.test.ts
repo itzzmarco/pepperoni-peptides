@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { calcAlerts, doseMath, drugAmount, isVolumeUnit, mgInUnits, SYRINGE_UNITS, toMg, vialChecks } from '../doseMath';
+import { calcAlerts, checkDraw, doseMath, drugAmount, isVolumeUnit, mgInUnits, SYRINGE_UNITS, tinyDraw, toMg, vialChecks } from '../doseMath';
 import { checkDose, vialHints } from '../vial';
 
 describe('toMg', () => {
@@ -47,6 +47,29 @@ describe('mgInUnits', () => {
     // The classic 10x error: 50 units drawn instead of 5
     expect(mgInUnits(50, 5) / mgInUnits(5, 5)).toBeCloseTo(10);
   });
+});
+
+describe('checkDraw', () => {
+  const m = doseMath(500, 'mcg', 10, 2)!; // 10 units
+  it('only calls a draw a match when it is one', () => {
+    expect(checkDraw(10, m)).toMatchObject({ tone: 'good' });
+    expect(checkDraw(10.05, m)).toMatchObject({ tone: 'good' });
+    expect(checkDraw(9.2, m)).toMatchObject({ tone: 'warn', text: expect.stringContaining('8% less') });
+    expect(checkDraw(10.9, m)).toMatchObject({ tone: 'warn', text: expect.stringContaining('9% more') });
+    expect(checkDraw(20, m)).toMatchObject({ tone: 'caution', text: expect.stringContaining('2× your prescribed dose. Stop') });
+    expect(checkDraw(1, m).tone).toBe('caution');
+  });
+});
+
+it('cautions about a draw under 2 units wherever one is shown', () => {
+  expect(tinyDraw(doseMath(10, 'mcg', 10, 2))?.title).toMatch(/Under 2 units/);
+  expect(tinyDraw(doseMath(500, 'mcg', 10, 2))).toBeNull();
+  expect(tinyDraw(null)).toBeNull();
+  // A dose given in syringe units is the draw, vial details or not.
+  expect(tinyDraw(null, '1', 'units (syringe)')?.title).toMatch(/Under 2 units/);
+  expect(tinyDraw(null, '5', 'units (syringe)')).toBeNull();
+  expect(tinyDraw(null, '1', 'mg')).toBeNull();
+  expect(tinyDraw(null, '', 'units (syringe)')).toBeNull();
 });
 
 describe('calcAlerts', () => {

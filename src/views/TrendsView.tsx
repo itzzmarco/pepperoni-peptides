@@ -1,6 +1,6 @@
 import { Icon } from '../components/Icon';
 import { useRef, useState } from 'react';
-import type { Checkin, DoseEntry, Ledger } from '../lib/types';
+import type { Checkin, DoseEntry, Ledger, Regimen } from '../lib/types';
 import { store, useLedger } from '../lib/store';
 import { useAccount } from '../lib/account';
 import { intervalDays } from '../lib/schedule';
@@ -10,6 +10,8 @@ import { adherence, doseDays, effectDays, effectsNearDoses, patternWeeks, siteCo
 import { SITE_LABEL } from '../lib/sites';
 import { ledgerToCsv } from '../lib/csv';
 import { PEP } from '../data/peptides';
+import { blankRegimen } from '../sheets/RegimenSheet';
+import { weighIns } from '../lib/partner';
 import { LineChart } from '../components/LineChart';
 import { useCountUp } from '../components/Motion';
 import { Kinetic, Mast } from '../components/Mast';
@@ -88,17 +90,23 @@ function ExportPanel({ ledger }: { ledger: Ledger }) {
   );
 }
 
-/** How many timeline entries show before "Show all". */
-const RECENT = 12;
+/** How many timeline entries show at first, and how many more each tap brings. */
+const RECENT = 12, MORE = 60;
 
-function History({ doses, checkins, onBackfill }: { doses: DoseEntry[]; checkins: Checkin[]; onBackfill: () => void }) {
+type EditDose = (r: Regimen, e: DoseEntry) => void;
+
+function History({ doses, checkins, onBackfill, onEditDose }: { doses: DoseEntry[]; checkins: Checkin[]; onBackfill: () => void; onEditDose: EditDose }) {
   const toast = useToast();
-  const [showAll, setShowAll] = useState(false);
+  const { regimens } = useLedger();
+  const [shown, setShown] = useState(RECENT);
+  // A dose outlives the regimen it came from. The dose sheet needs one, so a deleted regimen gets a stand-in made from the entry.
+  const regimenOf = (e: DoseEntry): Regimen => regimens.find(r => r.id === e.rid)
+    ?? { ...blankRegimen(Object.values(PEP).find(p => p.name === e.name)?.id), id: e.rid, name: e.name, dose: e.amount, unit: e.unit, route: e.route, freq: 'prn' };
   type Item = { kind: 'dose'; at: string; e: DoseEntry } | { kind: 'check'; at: string; e: Checkin };
   const items: Item[] = [
-    ...doses.slice(0, 80).map(e => ({ kind: 'dose' as const, at: e.at, e })),
-    ...checkins.slice(0, 80).map(e => ({ kind: 'check' as const, at: e.at, e })),
-  ].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 60);
+    ...doses.map(e => ({ kind: 'dose' as const, at: e.at, e })),
+    ...checkins.map(e => ({ kind: 'check' as const, at: e.at, e })),
+  ].sort((a, b) => b.at.localeCompare(a.at));
   let lastDay = '';
   return (
     <section className="tile span-2" aria-labelledby="hist-h">
@@ -108,7 +116,7 @@ function History({ doses, checkins, onBackfill }: { doses: DoseEntry[]; checkins
       </div>
       {items.length ? (
         <div className="timeline">
-          {(showAll ? items : items.slice(0, RECENT)).map(it => {
+          {items.slice(0, shown).map(it => {
             const d = new Date(it.at), k = dayKey(d);
             const head = k !== lastDay ? <div className="tl-day">{fmtDay(d)}</div> : null;
             lastDay = k;
@@ -129,15 +137,20 @@ function History({ doses, checkins, onBackfill }: { doses: DoseEntry[]; checkins
                       {it.e.flags.length > 0 && <small className="flag-text">Emergency symptom: {it.e.flags.join('; ')}</small>}
                     </div>
                   )}
-                  <DeleteButton onConfirm={() => { if (it.kind === 'dose') store.deleteDose(it.e.id); else store.deleteCheckin(it.e.id); toast('Entry deleted.'); }} />
+                  <div className="acts">
+                    {it.kind === 'dose' && <button type="button" className="btn quiet sm" aria-label={`Edit ${it.e.name}, ${fmtDay(d)} at ${fmtTime(d)}`} onClick={() => onEditDose(regimenOf(it.e), it.e)}>Edit</button>}
+                    <DeleteButton onConfirm={() => { if (it.kind === 'dose') store.deleteDose(it.e.id); else store.deleteCheckin(it.e.id); toast('Entry deleted.'); }} />
+                  </div>
                 </div>
               </div>
             );
           })}
           {items.length > RECENT && (
-            <button className="btn quiet sm" style={{ justifySelf: 'start', marginTop: 8 }} onClick={() => setShowAll(!showAll)}>
-              {showAll ? 'Show fewer' : `Show all ${items.length} entries`}
-            </button>
+            <div className="row-wrap" style={{ marginTop: 8 }}>
+              {items.length > shown && <button type="button" className="btn quiet sm" onClick={() => setShown(shown + MORE)}>Show {Math.min(MORE, items.length - shown)} more</button>}
+              {shown > RECENT && <button type="button" className="btn quiet sm" onClick={() => setShown(RECENT)}>Show fewer</button>}
+              <span className="sub num">{Math.min(shown, items.length)} of {items.length}</span>
+            </div>
           )}
         </div>
       ) : (
@@ -197,7 +210,7 @@ function Pattern({ doses, checkins, now }: { doses: DoseEntry[]; checkins: Check
   );
 }
 
-export function TrendsView({ onBackfill }: { onBackfill: () => void }) {
+export function TrendsView({ onBackfill, onEditDose }: { onBackfill: () => void; onEditDose: EditDose }) {
   const ledger = useLedger();
   const { regimens, doses, checkins } = ledger;
   const [days, setDays] = useState<7 | 30 | 90>(30);
@@ -207,12 +220,12 @@ export function TrendsView({ onBackfill }: { onBackfill: () => void }) {
   const pct = useCountUp(adh.pct == null ? 0 : Math.round(adh.pct * 100));
 
   const inRange = checkins.filter(c => new Date(c.at).getTime() >= since);
-  const weights = inRange.filter(c => c.weight).map(c => ({ x: new Date(c.at), y: c.weight!, tip: `${fmtDay(new Date(c.at))}: ${fmtNum(c.weight!, 1)} ${c.weightUnit ?? ''}` }));
-  const wUnit = checkins.find(c => c.weight)?.weightUnit ?? '';
-  const wSorted = weights.slice().sort((a, b) => a.x.getTime() - b.x.getTime());
-  const wFirst = wSorted[0], wLast = wSorted[wSorted.length - 1];
-  const change = wSorted.length > 1 ? wLast.y - wFirst.y : null;
-  const weeksSpan = wSorted.length > 1 ? (wLast.x.getTime() - wFirst.x.getTime()) / (7 * DAY) : 0;
+  // Oldest first, in the latest weigh-in's unit, so a switch between lb and kg never shows up as a jump.
+  const wUnit = checkins.find(c => c.weight)?.weightUnit ?? 'lb';
+  const weights = weighIns(checkins, wUnit, since).map(({ at, w }) => ({ x: at, y: w, tip: `${fmtDay(at)}: ${fmtNum(w, 1)} ${wUnit}` }));
+  const wFirst = weights[0], wLast = weights[weights.length - 1];
+  const change = weights.length > 1 ? wLast.y - wFirst.y : null;
+  const weeksSpan = weights.length > 1 ? (wLast.x.getTime() - wFirst.x.getTime()) / (7 * DAY) : 0;
   const changeShown = useCountUp(change ?? 0);
   // Feeling scores in the range, oldest first.
   const feel = inRange.filter(c => c.overall).map(c => c.overall!).reverse();
@@ -342,7 +355,7 @@ export function TrendsView({ onBackfill }: { onBackfill: () => void }) {
         </section>
 
         <ExportPanel ledger={ledger} />
-        <History doses={doses} checkins={checkins} onBackfill={onBackfill} />
+        <History doses={doses} checkins={checkins} onBackfill={onBackfill} onEditDose={onEditDose} />
       </div>
     </section>
   );

@@ -107,10 +107,13 @@ export function usualMinutes(rid: string, doses: DoseEntry[]): number | null {
   return t.getHours() * 60 + t.getMinutes();
 }
 
-/** GLP-1 receptor agonists in the library. Approved GLP-1 labels (Wegovy, Zepbound) don't recommend combining them. */
-export const GLP1 = new Set(['semaglutide', 'tirzepatide', 'retatrutide']);
+/**
+ * GLP-1 receptor agonists in the library. Approved GLP-1 labels (Wegovy, Zepbound) don't recommend combining them.
+ * Cagrilintide isn't one, but its only approved product, Glemway, has semaglutide in the same pen.
+ */
+export const GLP1 = new Set(['semaglutide', 'tirzepatide', 'retatrutide', 'cagrilintide']);
 
-/** Active regimens that are GLP-1 agonists, when more than one distinct compound is being tracked. */
+/** Active regimens that are or may contain a GLP-1 agonist, when more than one distinct compound is being tracked. */
 export function glp1Overlap(regimens: Regimen[]) {
   const hits = regimens.filter(r => !r.paused && GLP1.has(r.compoundId));
   return new Set(hits.map(r => r.compoundId)).size > 1 ? hits : [];

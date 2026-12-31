@@ -52,13 +52,33 @@ export const mgInUnits = (units: number, conc: number) => (units / 100) * conc;
 
 export type CalcAlert = { tone: 'danger' | 'warn' | 'info'; title: string; body: string };
 
+/**
+ * The caution for a draw too small to read well on a syringe, or null. Shown wherever a draw is.
+ * A dose given in syringe units is its own draw, so pass `dose` and `unit` to cover one with no vial details.
+ */
+export function tinyDraw(m: DoseMath | null, dose?: string, unit?: string): CalcAlert | null {
+  const units = m?.units ?? (unit === SYRINGE_UNITS ? Number(dose) : 0);
+  if (!(units > 0 && units < 2)) return null;
+  return { tone: 'warn', title: 'Under 2 units is hard to measure accurately.', body: 'Small reading errors become big dose errors. A pharmacist can suggest adding more water.' };
+}
+
+/** What a draw of `drawn` units means next to the prescribed dose. Only one within 1% is called a match. */
+export function checkDraw(drawn: number, m: DoseMath): { tone: 'good' | 'warn' | 'caution'; text: string } {
+  const ratio = mgInUnits(drawn, m.conc) / m.doseMg;
+  const off = Math.abs(ratio - 1);
+  if (off <= 0.01) return { tone: 'good', text: 'That matches your prescribed dose.' };
+  if (off <= 0.1) return { tone: 'warn', text: `Close, but about ${Math.round(off * 100)}% ${ratio < 1 ? 'less' : 'more'} than your prescribed dose, which is ${fmtNum(m.units, 2)} units. Check the syringe again before injecting.` };
+  return { tone: 'caution', text: `That's ${fmtNum(ratio, 2)}× your prescribed dose. Stop and recheck before injecting.` };
+}
+
 /** Plain-language checks on a calculation, ordered most serious first. */
 export function calcAlerts(m: DoseMath, vialMg: number, diluentMl: number, syringeUnits: number): CalcAlert[] {
   const out: CalcAlert[] = [];
   if (diluentMl > VIAL_ML_LIMIT) out.push({ tone: 'danger', title: `${fmtNum(diluentMl)} mL is more water than a vial holds.`, body: `If you measured it with an insulin syringe, ${fmtNum(diluentMl)} units is ${fmtNum(diluentMl / 100)} mL. Enter mL here.` });
   if (m.doseMg > vialMg) out.push({ tone: 'danger', title: 'The dose is larger than the whole vial.', body: 'Check the units on your prescription (mcg vs mg).' });
   if (m.units > syringeUnits) out.push({ tone: 'danger', title: `That's more than this syringe holds (${syringeUnits} units).`, body: "Use a larger syringe or ask your pharmacist about a different dilution. Don't split doses without guidance." });
-  if (m.units < 2) out.push({ tone: 'warn', title: 'Under 2 units is hard to measure accurately.', body: 'Small reading errors become big dose errors. A pharmacist can suggest adding more water.' });
+  const tiny = tinyDraw(m);
+  if (tiny) out.push(tiny);
   if (diluentMl > 0 && vialMg / diluentMl > 20) out.push({ tone: 'warn', title: 'Very concentrated solution.', body: 'Each unit holds a lot of drug, so small mistakes matter more.' });
   if (m.units >= 2 && Math.abs(m.units - Math.round(m.units)) > 0.05) {
     const r = Math.round(m.units);

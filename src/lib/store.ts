@@ -32,7 +32,36 @@ const empty = (): Ledger => ({ version: 1, regimens: [], doses: [], checkins: []
 
 const byNewest = <T extends { at: string }>(a: T, b: T) => b.at.localeCompare(a.at);
 
-/** Accepts anything parsed from storage or a backup file and returns a well-formed ledger, or null. */
+const text = (v: unknown) => (typeof v === 'string' ? v : typeof v === 'number' ? String(v) : '');
+const words = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []);
+const list = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
+/** `x` with every one of `keys` as text, whatever a hand-edited or damaged file had there. */
+const asText = <T extends object>(x: T, keys: string[]): T => ({ ...x, ...Object.fromEntries(keys.map(k => [k, text((x as Record<string, unknown>)[k])])) });
+const REGIMEN_TEXT = ['compoundId', 'name', 'dose', 'unit', 'freq', 'everyDays', 'route', 'prescriber', 'source', 'start', 'vialMg', 'diluentMl', 'notes'];
+const DOSE_TEXT = ['rid', 'name', 'amount', 'unit', 'route', 'site', 'notes'];
+
+function cleanRegimen(x: { id: string }): Regimen {
+  const r = asText(x, REGIMEN_TEXT) as Regimen;
+  if ('weekdays' in r && !Array.isArray(r.weekdays)) delete r.weekdays;
+  if ('paused' in r) r.paused = r.paused === true;
+  return r;
+}
+function cleanCheckin(x: { id: string; at: string }): Checkin {
+  const c = { ...asText(x, ['notes']), effects: words((x as Partial<Checkin>).effects), flags: words((x as Partial<Checkin>).flags) } as Checkin;
+  for (const k of ['overall', 'sleep', 'energy', 'mood', 'appetite', 'weight'] as const) {
+    if (!(k in c)) continue;
+    const n = Number(text(c[k]) || NaN);
+    if (n > 0 && n < Infinity) c[k] = n;
+    else delete c[k];
+  }
+  if ('weightUnit' in c && typeof c.weightUnit !== 'string') delete c.weightUnit;
+  return c;
+}
+
+/**
+ * Accepts anything parsed from storage or a backup file and returns a well-formed ledger, or null. Every field comes
+ * out as the type the screens expect, because one that isn't stops the whole app from drawing.
+ */
 export function normalize(raw: unknown): Ledger | null {
   if (!raw || typeof raw !== 'object') return null;
   const o = raw as Partial<Ledger>;
@@ -45,11 +74,9 @@ export function normalize(raw: unknown): Ledger | null {
   };
   return {
     version: 1,
-    regimens: (o.regimens ?? []).filter(okId) as Regimen[],
-    doses: ((o.doses ?? []).filter(okEntry) as DoseEntry[]).sort(byNewest),
-    checkins: ((o.checkins ?? []).filter(okEntry) as Checkin[])
-      .map(c => ({ ...c, effects: c.effects ?? [], flags: c.flags ?? [] }))
-      .sort(byNewest),
+    regimens: list(o.regimens).filter(okId).map(cleanRegimen),
+    doses: list(o.doses).filter(okEntry).map(x => asText(x, DOSE_TEXT) as DoseEntry).sort(byNewest),
+    checkins: list(o.checkins).filter(okEntry).map(cleanCheckin).sort(byNewest),
   };
 }
 
@@ -149,11 +176,20 @@ export class LedgerStore {
     if (changed.length) this.onLocalChange?.(changed);
   }
 
-  /** Re-read storage, used when another tab changed it. */
+  /**
+   * Every change starts from what is stored, not from memory. The whole log is saved as one piece, so a tab that missed
+   * another tab's change (one restored by the Back button gets no storage events) would otherwise write over it.
+   * After a failed save only memory has everything, so that stays the starting point.
+   */
+  private catchUp() {
+    if (this.persistent) this.state = this.read() ?? this.state;
+  }
+
+  /** Re-read storage, used when another tab changed it. Entries this tab couldn't save are kept alongside. */
   reload() {
     const fresh = this.read();
     if (fresh) {
-      this.state = fresh;
+      this.state = this.persistent ? fresh : merge(this.state, fresh).ledger;
       this.listeners.forEach(l => l());
     }
   }
@@ -176,6 +212,7 @@ export class LedgerStore {
   /** Applies items that came from the account, except the ones `skip` says have unsent changes here. */
   applyRemote(items: RemoteItem[], skip: (key: string) => boolean = () => false) {
     if (!items.length) return;
+    this.catchUp();
     const lists = { regimens: this.state.regimens.slice(), doses: this.state.doses.slice(), checkins: this.state.checkins.slice() };
     for (const it of items) {
       if (!LIST[it.kind] || skip(itemKey(it.kind, it.id))) continue;
@@ -198,6 +235,7 @@ export class LedgerStore {
   get = () => this.state;
 
   saveRegimen(r: Regimen) {
+    this.catchUp();
     const list = this.state.regimens.slice();
     const i = list.findIndex(x => x.id === r.id);
     if (i >= 0) list[i] = r;
@@ -205,18 +243,23 @@ export class LedgerStore {
     this.commit({ ...this.state, regimens: list }, [itemKey('regimen', r.id)]);
   }
   deleteRegimen(id: string) {
+    this.catchUp();
     this.commit({ ...this.state, regimens: this.state.regimens.filter(r => r.id !== id) }, [itemKey('regimen', id)]);
   }
   addDose(d: DoseEntry) {
+    this.catchUp();
     this.commit({ ...this.state, doses: [d, ...this.state.doses].sort(byNewest) }, [itemKey('dose', d.id)]);
   }
   deleteDose(id: string) {
+    this.catchUp();
     this.commit({ ...this.state, doses: this.state.doses.filter(d => d.id !== id) }, [itemKey('dose', id)]);
   }
   addCheckin(c: Checkin) {
+    this.catchUp();
     this.commit({ ...this.state, checkins: [c, ...this.state.checkins].sort(byNewest) }, [itemKey('checkin', c.id)]);
   }
   deleteCheckin(id: string) {
+    this.catchUp();
     this.commit({ ...this.state, checkins: this.state.checkins.filter(c => c.id !== id) }, [itemKey('checkin', id)]);
   }
   /** Saves several check-ins and doses (new or changed) and deletes check-ins, as one change. */
@@ -233,6 +276,7 @@ export class LedgerStore {
       ...deleteCheckins.map(id => itemKey('checkin', id)),
     ];
     if (!changed.length) return;
+    this.catchUp();
     this.commit({
       ...this.state,
       checkins: upsert(this.state.checkins, checkins).filter(c => !gone.has(c.id)).sort(byNewest),
@@ -243,12 +287,14 @@ export class LedgerStore {
   importBackup(raw: unknown): number | null {
     const incoming = normalize(raw);
     if (!incoming) return null;
+    this.catchUp();
     const before = new Set(keysOf(this.state));
     const { ledger, added } = merge(this.state, incoming);
     this.commit(ledger, keysOf(ledger).filter(k => !before.has(k)));
     return added;
   }
   clearAll() {
+    this.catchUp();
     this.commit(empty(), keysOf(this.state));
   }
 }

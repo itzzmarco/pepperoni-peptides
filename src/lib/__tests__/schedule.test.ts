@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { DoseEntry, Regimen } from '../types';
-import { adherenceDays, freqText, intervalDays, leftToday, regimenStatus, upcoming } from '../schedule';
+import { adherenceDays, freqText, intervalDays, leftToday, regimenStatus, timesToday, upcoming } from '../schedule';
+import { fmtDay } from '../format';
 
 const reg = (over: Partial<Regimen> = {}): Regimen => ({
   id: 'r1', compoundId: 'tirzepatide', name: '', dose: '2.5', unit: 'mg', freq: 'weekly', everyDays: '',
@@ -115,10 +116,99 @@ describe('leftToday', () => {
     // Morning dose not logged yet: both of today's doses are left.
     expect(left([bid], [dose(at(2026, 10, 25, 20))], at(2026, 10, 26, 9))).toBe(2);
   });
+  it('gives the clock time of each dose still to come today', () => {
+    const bid = reg({ freq: 'bid' });
+    const times = (doses: DoseEntry[], now: Date) => timesToday(bid, regimenStatus(bid, doses, now), now).map(d => d.getHours());
+    expect(times([dose(at(2026, 10, 26, 8))], NOW)).toEqual([20]);
+    expect(times([dose(at(2026, 10, 25, 20))], at(2026, 10, 26, 9))).toEqual([8, 21]);
+    expect(times([dose(at(2026, 10, 23, 8))], at(2026, 10, 26, 13))).toEqual([13]);
+  });
   it('counts a due or overdue daily or weekly dose once and nothing once it is logged', () => {
     expect(left([reg({ freq: 'daily' })], [dose(at(2026, 10, 25, 9))])).toBe(1);
     expect(left([reg({ freq: 'daily' })], [dose(at(2026, 10, 26, 9))])).toBe(0);
     expect(left([reg()], [dose(at(2026, 10, 12))])).toBe(1);
     expect(left([reg({ freq: 'prn' }), reg({ id: 'p', paused: true })], [])).toBe(0);
+  });
+});
+
+describe('start date', () => {
+  it('is not due before the day it starts', () => {
+    const s = regimenStatus(reg({ start: '2026-10-30' }), [], NOW);
+    expect(s).toMatchObject({ s: 'ok', text: `Starts ${fmtDay(at(2026, 10, 30))}` });
+    expect(s.due?.getDate()).toBe(30);
+    expect(regimenStatus(reg({ start: '2026-10-27' }), [], NOW).text).toBe('Starts tomorrow');
+    expect(regimenStatus(reg({ freq: 'bid', start: '2026-10-27' }), [], NOW).s).toBe('ok');
+    expect(regimenStatus(reg({ start: '2026-10-26' }), [], NOW)).toMatchObject({ s: 'due', text: 'Not logged yet' });
+    expect(regimenStatus(reg({ start: '' }), [], NOW).s).toBe('due');
+    expect(regimenStatus(reg({ start: 'soon' }), [], NOW).s).toBe('due');
+  });
+
+  it('starts set weekdays on the first chosen day from the start date', () => {
+    const s = regimenStatus(reg({ freq: 'days', weekdays: [1, 3, 5], start: '2026-10-31' }), [], NOW);
+    expect(s.s).toBe('ok');
+    expect([s.due?.getMonth(), s.due?.getDate()]).toEqual([10, 2]);
+  });
+
+  it('counts a restart from its new start date, not from the last dose before the break', () => {
+    for (const r of [reg({ start: '2026-10-30' }), reg({ freq: 'days', weekdays: [5], start: '2026-10-30' })]) {
+      const old = [dose(at(2026, 9, 1))];
+      expect(regimenStatus(r, old, NOW).text).toBe(`Starts ${fmtDay(at(2026, 10, 30))}`);
+      expect(regimenStatus(r, old, at(2026, 10, 30, 12)).text).toBe('Due today');
+      expect(regimenStatus(r, old, at(2026, 11, 1, 12)).text).toBe('Due 2 days ago');
+    }
+  });
+
+  it('keeps saying "Next" for set weekdays already under way when they were added here', () => {
+    // Added on Tuesday (so it "starts" then) with Monday's dose filled in from paper.
+    const r = reg({ freq: 'days', weekdays: [1, 3, 5], start: '2026-10-27' });
+    expect(regimenStatus(r, [dose(at(2026, 10, 26))], at(2026, 10, 27, 12)).text).toBe('Next: tomorrow');
+    expect(regimenStatus(r, [], at(2026, 10, 27, 12)).text).toBe('Starts tomorrow');
+  });
+
+  it('shows the year when the start is in another one', () => {
+    expect(regimenStatus(reg({ start: '2062-10-30' }), [], NOW).text).toContain('2062');
+  });
+
+  it('never brings a dose forward', () => {
+    expect(regimenStatus(reg({ start: '2026-10-30' }), [dose(at(2026, 10, 26))], NOW).due?.getDate()).toBe(2);
+  });
+});
+
+it('ignores a dose dated in the future, so a wrong year cannot hide what is due', () => {
+  const doses = [dose(at(2027, 10, 19)), dose(at(2026, 10, 19))];
+  expect(regimenStatus(reg(), doses, NOW)).toMatchObject({ s: 'due', text: 'Due today' });
+  expect(regimenStatus(reg({ freq: 'days', weekdays: [1] }), doses, NOW)).toMatchObject({ s: 'due', text: 'Due today' });
+  // A few minutes ahead is a clock that runs slow, not a wrong date.
+  const ahead = (min: number) => dose(new Date(NOW.getTime() + min * 6e4));
+  expect(regimenStatus(reg(), [ahead(4)], NOW).s).toBe('ok');
+  expect(regimenStatus(reg(), [ahead(6), dose(at(2026, 10, 19))], NOW).s).toBe('due');
+});
+
+describe('calendar days', () => {
+  /** Logs a dose each day one is due, at 8 pm, for `days` days, and returns the days it landed on. */
+  const follow = (freq: string, start: Date, days: number) => {
+    const doses: DoseEntry[] = [], on: number[] = [];
+    for (let i = 0; i < days; i++) {
+      const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i, 20);
+      const st = regimenStatus(reg({ freq, start: '' }), doses, d);
+      if (st.s === 'ok') continue;
+      doses.push(dose(d));
+      on.push(d.getDay());
+    }
+    return on;
+  };
+  it('keeps twice and 3 times a week on the same days', () => {
+    expect(follow('2w', at(2026, 10, 5), 28)).toEqual([1, 4, 1, 4, 1, 4, 1, 4]);
+    expect(follow('3w', at(2026, 10, 5), 28)).toEqual([1, 3, 5, 1, 3, 5, 1, 3, 5, 1, 3, 5]);
+  });
+  it('never fits an extra dose into 7 days after a late one', () => {
+    // Mon, then Thursday's taken on Friday: the next is Monday, not Sunday.
+    const doses = [dose(at(2026, 10, 19)), dose(at(2026, 10, 23))];
+    expect(regimenStatus(reg({ freq: '2w' }), doses, at(2026, 10, 24)).due?.getDate()).toBe(26);
+  });
+  it('keeps the clock time when the clocks change', () => {
+    // US clocks go back on Nov 1, 2026: seven times 24 hours after 12:15 am Friday is still Thursday.
+    const due = regimenStatus(reg(), [dose(new Date(2026, 9, 30, 0, 15))], at(2026, 10, 31)).due!;
+    expect([due.getMonth(), due.getDate(), due.getHours(), due.getMinutes()]).toEqual([10, 6, 0, 15]);
   });
 });

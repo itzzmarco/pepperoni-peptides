@@ -118,4 +118,6 @@ it('flags two different GLP-1 medicines tracked at once', () => {
   expect(glp1Overlap([sema, tirz])).toHaveLength(2);
   expect(glp1Overlap([sema, { ...tirz, paused: true }])).toHaveLength(0);
   expect(glp1Overlap([sema, { ...sema, id: 'c' }])).toHaveLength(0);
+  // Glemway is cagrilintide with semaglutide in one pen.
+  expect(glp1Overlap([tirz, { ...sema, id: 'd', compoundId: 'cagrilintide' }])).toHaveLength(2);
 });

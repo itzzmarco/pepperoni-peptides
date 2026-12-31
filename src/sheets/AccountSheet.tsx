@@ -348,7 +348,7 @@ function SignedIn({ acct, onClose }: { acct: AccountState; onClose: () => void }
 
       <section className="tile" aria-label="Password">
         {changing ? <NewPassword recovering={false} onDone={() => setChanging(false)} onClose={onClose} /> : (
-          <div className="spread mid">
+          <div className="spread mid-y">
             <h3>Password</h3>
             <button className="btn quiet sm" onClick={() => setChanging(true)}>Change password</button>
           </div>
@@ -365,7 +365,7 @@ function SignedIn({ acct, onClose }: { acct: AccountState; onClose: () => void }
           </div>
         </div>
       ) : (
-        <div className="spread mid nowrap px-1">
+        <div className="spread mid-y nowrap px-1">
           <span className="xsmall muted">Signing out removes your log from this device. It stays safe in your account.</span>
           <button className="btn ghost" disabled={busy} onClick={() => out()}>{busy ? 'Signing out…' : 'Sign out'}</button>
         </div>

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Checkin } from '../lib/types';
 import { store, useLedger } from '../lib/store';
-import { newId, toLocalInput } from '../lib/format';
+import { SOON, newId, toLocalInput } from '../lib/format';
 import { EFFECTS, RED_FLAGS, SCALES } from '../data/options';
 import { Sheet } from '../components/Sheet';
 import { useToast } from '../components/Toast';
@@ -29,7 +29,7 @@ export function CheckinSheet({ onClose, onBackfill }: { onClose: () => void; onB
     e.preventDefault();
     const at = when ? new Date(when) : new Date();
     if (isNaN(at.getTime())) { fail('c-at', 'Enter a valid date and time.'); return; }
-    if (at.getTime() > Date.now() + 5 * 60e3) { fail('c-at', "That's in the future. Pick today or an earlier day."); return; }
+    if (at.getTime() > Date.now() + SOON) { fail('c-at', "That's in the future. Pick today or an earlier day."); return; }
     const entry: Checkin = { id: newId(), at: at.toISOString(), effects, flags, notes: notes.trim(), ...vals };
     if (weight.trim() && !(Number(weight) > 0)) { fail('c-weight', 'Enter a weight above 0, or leave it blank.'); return; }
     if (Number(weight) > 0) { entry.weight = Number(weight); entry.weightUnit = wUnit; }

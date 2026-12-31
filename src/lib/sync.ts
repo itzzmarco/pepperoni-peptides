@@ -14,7 +14,7 @@ export interface Remote {
 export type SyncStatus = 'idle' | 'syncing' | 'synced' | 'offline' | 'error';
 
 interface Saved {
-  /** Item keys with changes not yet sent, each with a counter so an edit made mid-send isn't dropped. */
+  /** Item keys with changes not yet sent, each with a number that goes up on every edit, so one made mid-send isn't dropped. */
   pending: Record<string, number>;
   /** Newest server time already pulled. */
   cursor: string | null;
@@ -25,36 +25,60 @@ interface Saved {
 const OVERLAP_MS = 2 * 60_000;
 const BATCH = 500;
 
+/** How long to wait for another tab to finish syncing. One that has hung, or been put to sleep, shouldn't hold up this one. */
+const TURN_MS = 15_000;
+
+/**
+ * Runs `fn` while no other tab is doing the same. Two tabs share one queue, so without this a slow send from one could
+ * land after a newer change the other already sent, and put the old version back.
+ * ponytail: past TURN_MS, or in a browser without Web Locks, it runs anyway; a version check on the server would close that gap.
+ */
+async function inTurn(name: string, fn: () => Promise<void>) {
+  let started = false;
+  try {
+    await navigator.locks.request(name, { signal: AbortSignal.timeout(TURN_MS) }, () => { started = true; return fn(); });
+  } catch (e) {
+    if (started) throw e;
+    await fn();
+  }
+}
+
 export const syncStateKey = (uid: string) => `peptide-ledger:sync:${uid}`;
 
 /**
  * Keeps one account's log on this device in step with the server. Changes made here are queued
  * and sent first, then anything newer on the server is pulled in. The latest save of an item wins.
+ * Every open tab runs one of these over the same stored queue, so each reads it again before changing it.
  */
 export class Sync {
   status: SyncStatus = 'idle';
   error = '';
-  private saved: Saved;
-  private gen = 0;
+  private saved: Saved = { pending: {}, cursor: null, lastSynced: null };
+  private stored = true;
   private running: Promise<void> | null = null;
   private again = false;
   private stopped = false;
   private listeners = new Set<() => void>();
 
   constructor(private store: LedgerStore, private kv: KV | null, private remote: Remote, private uid: string) {
-    this.saved = this.load();
-    this.gen = Math.max(0, ...Object.values(this.saved.pending));
+    this.refresh();
   }
 
-  private load(): Saved {
+  /** Takes in what another tab queued, sent or pulled. Once a save has failed, only this tab's memory has the full queue. */
+  private refresh() {
+    if (!this.stored) return;
     try {
       const raw = JSON.parse(this.kv?.getItem(syncStateKey(this.uid)) ?? 'null');
-      if (raw && typeof raw === 'object') return { pending: raw.pending ?? {}, cursor: raw.cursor ?? null, lastSynced: raw.lastSynced ?? null };
-    } catch { /* start fresh */ }
-    return { pending: {}, cursor: null, lastSynced: null };
+      if (raw && typeof raw === 'object') this.saved = { pending: raw.pending ?? {}, cursor: raw.cursor ?? null, lastSynced: raw.lastSynced ?? null };
+    } catch { /* keep what is in memory */ }
+  }
+  /** The same for the log itself, so an entry another tab just added isn't taken for a deleted one. */
+  private refreshAll() {
+    this.refresh();
+    if (this.store.persistent) this.store.reload();
   }
   private save() {
-    try { this.kv?.setItem(syncStateKey(this.uid), JSON.stringify(this.saved)); } catch { /* kept in memory */ }
+    try { this.kv?.setItem(syncStateKey(this.uid), JSON.stringify(this.saved)); this.stored = true; } catch { this.stored = false; }
   }
   private set(status: SyncStatus, error = '') {
     this.status = status;
@@ -66,12 +90,13 @@ export class Sync {
     this.listeners.add(fn);
     return () => this.listeners.delete(fn);
   };
-  get pendingCount() { return Object.keys(this.saved.pending).length; }
+  get pendingCount() { this.refresh(); return Object.keys(this.saved.pending).length; }
   get lastSynced() { return this.saved.lastSynced; }
 
   /** Queues items changed on this device. */
   mark(keys: string[]) {
-    for (const k of keys) this.saved.pending[k] = ++this.gen;
+    this.refresh();
+    for (const k of keys) this.saved.pending[k] = Math.max(Date.now(), (this.saved.pending[k] ?? 0) + 1);
     this.save();
     // A change during a sync gets sent by one more pass of that sync.
     if (this.running) this.again = true;
@@ -90,11 +115,16 @@ export class Sync {
         this.again = false;
         this.set('syncing');
         try {
-          await this.pushOnce();
-          await this.pullOnce();
+          await inTurn(syncStateKey(this.uid), async () => {
+            if (this.stopped) return;
+            await this.pushOnce();
+            if (this.stopped) return;
+            await this.pullOnce();
+            if (this.stopped) return;
+            this.saved.lastSynced = new Date().toISOString();
+            this.save();
+          });
           if (this.stopped) return;
-          this.saved.lastSynced = new Date().toISOString();
-          this.save();
           this.set('synced');
         } catch (e) {
           if (this.stopped) return;
@@ -112,6 +142,7 @@ export class Sync {
   }
 
   private async pushOnce() {
+    this.refreshAll();
     const batch = Object.entries(this.saved.pending);
     for (let i = 0; i < batch.length; i += BATCH) {
       const part = batch.slice(i, i + BATCH);
@@ -121,7 +152,8 @@ export class Sync {
         return item ? { kind, id, data: item, deleted: false } : { kind, id, data: {}, deleted: true };
       }));
       if (this.stopped) return;
-      // Clear only what was sent. An item edited again while this was sending stays queued.
+      // Clear only what was sent. An item edited again while this was sending, here or in another tab, stays queued.
+      this.refresh();
       for (const [key, g] of part) if (this.saved.pending[key] === g) delete this.saved.pending[key];
       this.save();
     }
@@ -132,6 +164,7 @@ export class Sync {
     const since = c ? new Date(Date.parse(c) - OVERLAP_MS).toISOString() : null;
     const rows = await this.remote.pull(since);
     if (this.stopped) return;
+    this.refreshAll();
     this.store.applyRemote(rows, key => key in this.saved.pending);
     for (const r of rows) {
       if (!this.saved.cursor || Date.parse(r.updated_at) > Date.parse(this.saved.cursor)) this.saved.cursor = r.updated_at;

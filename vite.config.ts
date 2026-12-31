@@ -10,5 +10,7 @@ export default defineConfig({
   build: { chunkSizeWarningLimit: 700 },
   test: {
     environment: 'node',
+    // styles.test.ts reads the stylesheet; without this Vitest hands it over empty.
+    css: { include: /styles\.css/ },
   },
 });

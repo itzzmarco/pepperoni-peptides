@@ -1,4 +1,6 @@
 export const DAY = 864e5;
+/** How far ahead of the clock an entry may be dated before it counts as a mistake. */
+export const SOON = 5 * 6e4;
 
 const pad = (n: number) => String(n).padStart(2, '0');
 

@@ -3,7 +3,7 @@ import type { Peptide, Regimen } from '../lib/types';
 import { samePeptide, store, useLedger } from '../lib/store';
 import { DAY_SHORT, FREQS, WEEK, freqText, weekdaysOf } from '../lib/schedule';
 import { configured, useAccount } from '../lib/account';
-import { SYRINGE_UNITS, drugAmount, isVolumeUnit } from '../lib/doseMath';
+import { SYRINGE_UNITS, drugAmount, isVolumeUnit, tinyDraw } from '../lib/doseMath';
 import { checkDose } from '../lib/vial';
 import { dayKey, fmtNum, newId } from '../lib/format';
 import { PEP, PEPTIDES } from '../data/peptides';
@@ -113,6 +113,7 @@ export function RegimenSheet({ initial, isNew, onClose, onSaved, onLog, onSignIn
   const p = PEP[pick];
   const set = <K extends keyof Regimen>(k: K) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => setR({ ...r, [k]: e.target.value });
   const { math, checks } = checkDose({ ...r, compoundId: p ? pick : '' }, r.dose, r.unit);
+  const tiny = tinyDraw(math, r.dose, r.unit);
   const volume = isVolumeUnit(r.unit);
   // Changing the unit of a regimen that has history: offer to relabel the doses logged in the old unit.
   const oldUnitDoses = isNew || r.unit === initial.unit ? [] : doses.filter(x => x.rid === r.id && x.unit === initial.unit);
@@ -269,6 +270,7 @@ export function RegimenSheet({ initial, isNew, onClose, onSaved, onLog, onSignIn
                 : 'Enter the dose in mcg or mg plus the vial details.'}
             </p>
           </details>
+          {tiny && <div className="alert warn mt-2"><b>{tiny.title}</b><span>{tiny.body}</span></div>}
         </div>
         {oldUnitDoses.length > 0 && (
           <div className="checks block"><label><input type="checkbox" id="r-relabel" checked={relabel} onChange={e => setRelabel(e.target.checked)} /> Also change the {oldUnitDoses.length === 1 ? 'dose' : `${oldUnitDoses.length} doses`} you logged in {initial.unit} to {r.unit}. Only if they were saved in the wrong unit; the amounts stay the same.</label></div>

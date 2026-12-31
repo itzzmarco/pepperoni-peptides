@@ -74,7 +74,7 @@ export function DoseSheet({ r: initial, edit, onClose, onFix }: { r: Regimen; ed
   const clock = view === 'clock' && !!plan?.belly;
   const siteFits = !d.site || !plan || plan.sites.includes(d.site) || (plan.belly && !!bellyHour(d.site));
   const { math, checks } = checkDose(r, d.amount, d.unit);
-  const tiny = tinyDraw(math);
+  const tiny = tinyDraw(math, d.amount, d.unit);
   // A logged dose can outlive the regimen it belonged to; then there is no prescribed dose to show.
   const tracked = !edit || regimens.some(x => x.id === r.id);
   const hour = bellyHour(d.site);
@@ -140,10 +140,10 @@ export function DoseSheet({ r: initial, edit, onClose, onFix }: { r: Regimen; ed
                 ? <p className="small">That's <b className="mono" style={{ color: 'var(--lilac-ink)' }}>{drugAmount(math.doseMg, PEP[r.compoundId]?.defaultUnit)}</b> ({fmtNum(math.vol, 2)} mL) from a vial with {fmtNum(Number(r.vialMg))} mg in {fmtNum(Number(r.diluentMl))} mL.</p>
                 : <p className="small">Draw to <b className="mono" style={{ color: 'var(--lilac-ink)' }}>{fmtNum(math.units, 1)} units</b> ({fmtNum(math.vol, 2)} mL) on a U-100 syringe. {fmtNum(Number(r.vialMg))} mg vial + {fmtNum(Number(r.diluentMl))} mL water.</p>}
               <div className="syringe-wrap"><Syringe units={math.units} cap={math.units > 50 ? 100 : 50} /></div>
-              {tiny && <div className="alert warn"><b>{tiny.title}</b><span>{tiny.body}</span></div>}
               <a className="small" href="#calculator">How this is calculated</a>
             </div>
           )}
+          {tiny && injectable && <div className="alert warn"><b>{tiny.title}</b><span>{tiny.body}</span></div>}
           {checks.length > 0 && injectable && (
             <div className="alert danger" role="alert">
               <b>These numbers don't add up, so there's no draw to show.</b>

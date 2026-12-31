@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { LedgerStore, STORAGE_KEY, itemKey, type RemoteItem } from '../store';
 import { Sync, syncStateKey, type PulledItem, type Remote } from '../sync';
 import { MemoryKV, check, dose, reg } from './helpers';
@@ -36,6 +36,8 @@ function device(server: FakeServer, kv = new MemoryKV()) {
   store.onLocalChange = keys => sync.mark(keys);
   return { store, sync, kv };
 }
+
+afterEach(() => vi.unstubAllGlobals());
 
 describe('Sync', () => {
   it('sends changes and brings them to the other device', async () => {
@@ -194,6 +196,56 @@ describe('Sync', () => {
     // Tab b is closed; whichever tab opens next finds the edit still queued, if it hasn't been sent already.
     await device(server, kv).sync.run();
     expect(server.rows.get('regimen:r1')?.data).toMatchObject({ dose: '9' });
+  });
+
+  it('keeps an edit another tab makes while this one is pulling', async () => {
+    const server = new FakeServer();
+    const kv = new MemoryKV();
+    const a = device(server, kv);
+    a.store.saveRegimen(reg('r1'));
+    await a.sync.run();
+    const b = device(server, kv);
+    const remote = server.remote();
+    const slow = new Sync(a.store, kv, { ...remote, pull: async since => { const rows = await remote.pull(since); b.store.saveRegimen({ ...reg('r1'), dose: '9' }); return rows; } }, 'u1');
+    await slow.run();
+    expect(a.store.find('regimen:r1')).toMatchObject({ dose: '9' });
+  });
+
+  it('two tabs send in turn, so a slow send can’t bring back what the other tab just deleted', async () => {
+    let turn: Promise<unknown> = Promise.resolve();
+    vi.stubGlobal('navigator', { onLine: true, locks: { request: (_name: string, _opts: unknown, fn: () => Promise<void>) => (turn = turn.then(fn, fn)) } });
+    const server = new FakeServer();
+    const kv = new MemoryKV();
+    const a = device(server, kv);
+    a.store.saveRegimen(reg('r1'));
+    a.store.addDose(dose('d1', '2026-10-30T08:00:00Z'));
+    const b = device(server, kv);
+    const remote = server.remote();
+    let arrive = () => {};
+    const late = new Promise<void>(r => { arrive = r; });
+    const slow = new Sync(b.store, kv, { ...remote, push: async items => { await late; await remote.push(items); } }, 'u1');
+    const soon = (p: Promise<void>) => Promise.race([p, new Promise(r => setTimeout(r, 10))]);
+    const sending = slow.run();
+    await soon(a.sync.run());
+    a.store.deleteDose('d1');
+    a.store.saveRegimen({ ...reg('r1'), dose: '9' });
+    await soon(a.sync.run());
+    arrive();
+    await sending;
+    await a.sync.run();
+    expect(server.rows.get('dose:d1')).toMatchObject({ deleted: true });
+    expect(server.rows.get('regimen:r1')?.data).toMatchObject({ dose: '9' });
+    expect(a.store.get().doses).toHaveLength(0);
+  });
+
+  it('syncs anyway when another tab never gives up its turn', async () => {
+    vi.stubGlobal('navigator', { onLine: true, locks: { request: () => Promise.reject(new DOMException('', 'TimeoutError')) } });
+    const server = new FakeServer();
+    const phone = device(server);
+    phone.store.saveRegimen(reg('r1'));
+    await phone.sync.run();
+    expect(phone.sync.status).toBe('synced');
+    expect(server.rows.has('regimen:r1')).toBe(true);
   });
 
   it('keeps unsaved entries in memory when the browser refuses to store them', async () => {

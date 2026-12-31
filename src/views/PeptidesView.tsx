@@ -3,7 +3,7 @@ import { useState } from 'react';
 import type { DoseEntry, Regimen } from '../lib/types';
 import { store, useLedger } from '../lib/store';
 import { configured, useAccount } from '../lib/account';
-import { adherenceDays, freqText, intervalDays, regimenStatus, type RegimenStatus } from '../lib/schedule';
+import { adherenceDays, freqText, intervalDays, leftToday, regimenStatus, upcoming, type RegimenStatus } from '../lib/schedule';
 import { tideOf, tideText } from '../lib/tide';
 import { firstReminder, googleLink, icsFile, rrule, timesPerDay, type Reminder } from '../lib/calendar';
 import { download } from '../lib/download';
@@ -120,7 +120,7 @@ function RegimenCard({ r, doses, actions, example, i = 0 }: { r: Regimen; doses:
   const p = PEP[r.compoundId];
   const st: RegimenStatus = example ? { s: 'due', text: 'Due today' } : regimenStatus(r, doses);
   const { math, checks } = checkRegimen(r);
-  const tiny = tinyDraw(math);
+  const tiny = tinyDraw(math, r.dose, r.unit);
   // Scheduled regimens show their tide; as-needed ones keep the row of days.
   const every = intervalDays(r);
   const mine = doses.filter(d => d.rid === r.id).map(d => new Date(d.at).getTime());
@@ -181,7 +181,7 @@ export function PeptidesView(actions: Actions) {
   const [introHidden, setIntroHidden] = useState(() => lsGet('pl-intro-hidden') === '1');
   const active = regimens.filter(r => !r.paused);
   const paused = regimens.filter(r => r.paused);
-  const due = active.filter(r => ['due', 'late'].includes(regimenStatus(r, doses).s)).length;
+  const due = leftToday(upcoming(regimens, doses));
   const example: Regimen = { id: 'example', compoundId: 'tirzepatide', name: '', dose: '2.5', unit: 'mg', freq: 'weekly', everyDays: '', route: 'Subcutaneous injection', prescriber: 'your clinician', source: '', start: '', vialMg: '', diluentMl: '', notes: '' };
 
   return (

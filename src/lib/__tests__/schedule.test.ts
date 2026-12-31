@@ -178,6 +178,10 @@ it('ignores a dose dated in the future, so a wrong year cannot hide what is due'
   const doses = [dose(at(2027, 10, 19)), dose(at(2026, 10, 19))];
   expect(regimenStatus(reg(), doses, NOW)).toMatchObject({ s: 'due', text: 'Due today' });
   expect(regimenStatus(reg({ freq: 'days', weekdays: [1] }), doses, NOW)).toMatchObject({ s: 'due', text: 'Due today' });
+  // A few minutes ahead is a clock that runs slow, not a wrong date.
+  const ahead = (min: number) => dose(new Date(NOW.getTime() + min * 6e4));
+  expect(regimenStatus(reg(), [ahead(4)], NOW).s).toBe('ok');
+  expect(regimenStatus(reg(), [ahead(6), dose(at(2026, 10, 19))], NOW).s).toBe('due');
 });
 
 describe('calendar days', () => {

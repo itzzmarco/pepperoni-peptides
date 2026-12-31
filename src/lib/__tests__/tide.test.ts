@@ -25,6 +25,12 @@ describe('tideOf', () => {
     expect(tideOf({ freq: 'days', everyDays: '', weekdays: [1, 3, 5] }, { last: ago(1) }, NOW)?.of).toBe(2);
   });
 
+  it('counts to the date really due, not the usual spacing', () => {
+    // A weekly regimen restarting in 3 days, last taken 28 days ago.
+    expect(tideOf(weekly, { last: ago(28), due: ago(-3) }, NOW)).toEqual({ day: 28, of: 31, ebb: 28 / 31 });
+    expect(tideOf({ freq: 'bid', everyDays: '' }, { last: ago(0, 7), due: ago(0, 19) }, NOW)?.of).toBe(1);
+  });
+
   it('has no tide for as-needed regimens or before the first dose', () => {
     expect(tideOf({ freq: 'prn', everyDays: '' }, { last: ago(1) }, NOW)).toBeNull();
     expect(tideOf(weekly, {}, NOW)).toBeNull();

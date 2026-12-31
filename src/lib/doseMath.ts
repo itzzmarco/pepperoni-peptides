@@ -52,10 +52,15 @@ export const mgInUnits = (units: number, conc: number) => (units / 100) * conc;
 
 export type CalcAlert = { tone: 'danger' | 'warn' | 'info'; title: string; body: string };
 
-/** The caution for a draw too small to read well on a syringe, or null. Shown wherever a draw is. */
-export const tinyDraw = (m: DoseMath | null): CalcAlert | null => (m && m.units < 2
-  ? { tone: 'warn', title: 'Under 2 units is hard to measure accurately.', body: 'Small reading errors become big dose errors. A pharmacist can suggest adding more water.' }
-  : null);
+/**
+ * The caution for a draw too small to read well on a syringe, or null. Shown wherever a draw is.
+ * A dose given in syringe units is its own draw, so pass `dose` and `unit` to cover one with no vial details.
+ */
+export function tinyDraw(m: DoseMath | null, dose?: string, unit?: string): CalcAlert | null {
+  const units = m?.units ?? (unit === SYRINGE_UNITS ? Number(dose) : 0);
+  if (!(units > 0 && units < 2)) return null;
+  return { tone: 'warn', title: 'Under 2 units is hard to measure accurately.', body: 'Small reading errors become big dose errors. A pharmacist can suggest adding more water.' };
+}
 
 /** What a draw of `drawn` units means next to the prescribed dose. Only one within 1% is called a match. */
 export function checkDraw(drawn: number, m: DoseMath): { tone: 'good' | 'warn' | 'caution'; text: string } {

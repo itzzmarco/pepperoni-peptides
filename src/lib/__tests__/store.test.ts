@@ -134,6 +134,25 @@ describe('LedgerStore', () => {
     expect(erased).toEqual(['regimen:a', 'dose:2', 'dose:1']);
   });
 
+  it('keeps an entry it couldn’t save when another tab saves', () => {
+    const kv = new MemoryKV();
+    const a = new LedgerStore(kv), b = new LedgerStore(kv);
+    kv.fail = true;
+    a.addDose(dose('2', '2026-10-02T00:00:00Z'));
+    kv.fail = false;
+    b.addDose(dose('3', '2026-10-03T00:00:00Z'));
+    a.reload(); // the browser's storage event
+    expect(a.get().doses.map(d => d.id)).toEqual(['3', '2']);
+    a.addDose(dose('4', '2026-10-04T00:00:00Z'));
+    expect(new LedgerStore(kv).get().doses.map(d => d.id)).toEqual(['4', '3', '2']);
+    // A delete that couldn't be saved isn't undone by the next change.
+    kv.fail = true;
+    a.deleteDose('2');
+    kv.fail = false;
+    a.addDose(dose('5', '2026-10-05T00:00:00Z'));
+    expect(new LedgerStore(kv).get().doses.map(d => d.id)).toEqual(['5', '4', '3']);
+  });
+
   it('imports backups, rejecting invalid files', () => {
     const s = new LedgerStore(new MemoryKV());
     s.saveRegimen(reg('a'));

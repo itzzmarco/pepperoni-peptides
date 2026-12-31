@@ -25,6 +25,24 @@ interface Saved {
 const OVERLAP_MS = 2 * 60_000;
 const BATCH = 500;
 
+/** How long to wait for another tab to finish syncing. One that has hung, or been put to sleep, shouldn't hold up this one. */
+const TURN_MS = 15_000;
+
+/**
+ * Runs `fn` while no other tab is doing the same. Two tabs share one queue, so without this a slow send from one could
+ * land after a newer change the other already sent, and put the old version back.
+ * ponytail: past TURN_MS, or in a browser without Web Locks, it runs anyway; a version check on the server would close that gap.
+ */
+async function inTurn(name: string, fn: () => Promise<void>) {
+  let started = false;
+  try {
+    await navigator.locks.request(name, { signal: AbortSignal.timeout(TURN_MS) }, () => { started = true; return fn(); });
+  } catch (e) {
+    if (started) throw e;
+    await fn();
+  }
+}
+
 export const syncStateKey = (uid: string) => `peptide-ledger:sync:${uid}`;
 
 /**
@@ -97,11 +115,16 @@ export class Sync {
         this.again = false;
         this.set('syncing');
         try {
-          await this.pushOnce();
-          await this.pullOnce();
+          await inTurn(syncStateKey(this.uid), async () => {
+            if (this.stopped) return;
+            await this.pushOnce();
+            if (this.stopped) return;
+            await this.pullOnce();
+            if (this.stopped) return;
+            this.saved.lastSynced = new Date().toISOString();
+            this.save();
+          });
           if (this.stopped) return;
-          this.saved.lastSynced = new Date().toISOString();
-          this.save();
           this.set('synced');
         } catch (e) {
           if (this.stopped) return;

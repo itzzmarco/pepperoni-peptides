@@ -185,11 +185,11 @@ export class LedgerStore {
     if (this.persistent) this.state = this.read() ?? this.state;
   }
 
-  /** Re-read storage, used when another tab changed it. */
+  /** Re-read storage, used when another tab changed it. Entries this tab couldn't save are kept alongside. */
   reload() {
     const fresh = this.read();
     if (fresh) {
-      this.state = fresh;
+      this.state = this.persistent ? fresh : merge(this.state, fresh).ledger;
       this.listeners.forEach(l => l());
     }
   }

@@ -3,7 +3,7 @@ import { flushSync } from 'react-dom';
 import type { DoseEntry, Regimen } from './lib/types';
 import { PEP } from './data/peptides';
 import { AS_OF } from './data/reference';
-import { useLedger } from './lib/store';
+import { store, useLedger } from './lib/store';
 import { upcoming } from './lib/schedule';
 import { TodayView } from './views/TodayView';
 import { TrendsView } from './views/TrendsView';
@@ -40,8 +40,8 @@ function parseHash(): { tab: Route; id: string | null } {
 }
 
 type SheetState =
-  // `back` reopens that regimen's dose sheet when the edit started there.
-  | { kind: 'regimen'; r: Regimen; isNew: boolean; back?: boolean }
+  // `back` reopens that regimen's dose sheet when the edit started there, on the logged dose in `edit` if it was changing one.
+  | { kind: 'regimen'; r: Regimen; isNew: boolean; back?: boolean; edit?: DoseEntry }
   | { kind: 'dose'; r: Regimen; edit?: DoseEntry }
   | { kind: 'checkin' }
   | { kind: 'backfill' }
@@ -103,6 +103,8 @@ export function App() {
     checkin: () => setSheet({ kind: 'checkin' }),
     signIn: () => setSheet({ kind: 'account' }),
   };
+  // Saving the regimen can also change the unit of doses already logged, so the one being edited is read again.
+  const backToDose = (r: Regimen, edit?: DoseEntry) => setSheet({ kind: 'dose', r, edit: edit && (store.get().doses.find(d => d.id === edit.id) ?? edit) });
   // The middle tab-bar button logs whatever is overdue or due first, else the next dose coming up.
   const nextUp = upcoming(regimens, doses)[0];
   const logNext = () => {
@@ -155,9 +157,9 @@ export function App() {
       <div className="app-end" />
       <TabBar current={route.id ? 'learn' : tab} onLog={logNext} due={nextUp?.st.s === 'due' || nextUp?.st.s === 'late'} inert={bg} />
       {sheet?.kind === 'regimen' && (sheet.back
-        ? <RegimenSheet initial={sheet.r} isNew={false} onClose={() => setSheet({ kind: 'dose', r: sheet.r })} onSaved={x => setSheet(x ? { kind: 'dose', r: x } : null)} />
+        ? <RegimenSheet initial={sheet.r} isNew={false} onClose={() => backToDose(sheet.r, sheet.edit)} onSaved={x => (x ? backToDose(x, sheet.edit) : close())} />
         : <RegimenSheet initial={sheet.r} isNew={sheet.isNew} onClose={close} onSaved={goPeptides} onLog={actions.logDose} onSignIn={actions.signIn} />)}
-      {sheet?.kind === 'dose' && <DoseSheet r={sheet.r} edit={sheet.edit} onClose={close} onFix={r => setSheet({ kind: 'regimen', r, isNew: false, back: true })} />}
+      {sheet?.kind === 'dose' && <DoseSheet r={sheet.r} edit={sheet.edit} onClose={close} onFix={r => setSheet({ kind: 'regimen', r, isNew: false, back: true, edit: sheet.edit })} />}
       {sheet?.kind === 'checkin' && <CheckinSheet onClose={close} onBackfill={() => setSheet({ kind: 'backfill' })} />}
       {sheet?.kind === 'backfill' && <BackfillSheet onClose={close} />}
       {sheet?.kind === 'account' && <AccountSheet onClose={close} />}

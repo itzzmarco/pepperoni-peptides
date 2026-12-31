@@ -65,6 +65,11 @@ it('cautions about a draw under 2 units wherever one is shown', () => {
   expect(tinyDraw(doseMath(10, 'mcg', 10, 2))?.title).toMatch(/Under 2 units/);
   expect(tinyDraw(doseMath(500, 'mcg', 10, 2))).toBeNull();
   expect(tinyDraw(null)).toBeNull();
+  // A dose given in syringe units is the draw, vial details or not.
+  expect(tinyDraw(null, '1', 'units (syringe)')?.title).toMatch(/Under 2 units/);
+  expect(tinyDraw(null, '5', 'units (syringe)')).toBeNull();
+  expect(tinyDraw(null, '1', 'mg')).toBeNull();
+  expect(tinyDraw(null, '', 'units (syringe)')).toBeNull();
 });
 
 describe('calcAlerts', () => {

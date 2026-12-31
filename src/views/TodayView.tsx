@@ -6,7 +6,7 @@ import { intervalDays, leftToday, timesToday, upcoming, type RegimenStatus } fro
 import { tideOf } from '../lib/tide';
 import { drugAmount, isVolumeUnit, tinyDraw } from '../lib/doseMath';
 import { checkRegimen } from '../lib/vial';
-import { DAY, dayKey, daysBetween, fmtDay, fmtNum, fmtShort, fmtTime, newId, startOfDay } from '../lib/format';
+import { DAY, SOON, dayKey, daysBetween, fmtDay, fmtNum, fmtShort, fmtTime, newId, startOfDay } from '../lib/format';
 import { adherence, doseDays, topEffects, usualMinutes } from '../lib/insights';
 import { nextSite, siteLabel, type NextSite } from '../lib/sites';
 import { PEP } from '../data/peptides';
@@ -58,7 +58,7 @@ function NextUp({ r, st, actions, doneToday, left, usual, todo, done, now, site,
   onLog: () => void; logged?: DoseEntry; onUndo: () => void;
 }) {
   const { math, checks } = checkRegimen(r);
-  const tiny = tinyDraw(math);
+  const tiny = tinyDraw(math, r.dose, r.unit);
   const total = doneToday + left;
   return (
     <section className="nextup rise" aria-label="Next dose" style={rise(3)}>
@@ -110,8 +110,8 @@ export function TodayView(actions: Actions) {
   const quick = quickId ? doses.find(d => d.id === quickId) : undefined;
   // A tap changes what the button does: "Log now" becomes the next medicine's, or "Tap to undo". The second half of a
   // double tap would land on that, so taps within a second of the last one are let go.
-  const tapped = useRef(0);
-  const twice = () => { const t = Date.now(), soon = t - tapped.current < 1000; if (!soon) tapped.current = t; return soon; };
+  const tapped = useRef(-Infinity);
+  const twice = () => { const t = performance.now(), soon = t - tapped.current < 1000; if (!soon) tapped.current = t; return soon; };
   /**
    * One tap logs the planned dose, at the spot the card shows, when it is due and its numbers add up.
    * A dose that isn't due yet, or whose vial details don't add up, goes through the form instead.
@@ -140,7 +140,9 @@ export function TodayView(actions: Actions) {
   const late = list.filter(x => x.st.s === 'late').length;
   // Every dose still to take today, the evening one of a twice-a-day regimen included.
   const left = leftToday(list, now);
-  const loggedToday = doses.filter(d => dayKey(new Date(d.at)) === today);
+  // A dose dated later than now hasn't been taken yet, so it doesn't count (the schedule leaves it out too).
+  const taken = doses.filter(d => Date.parse(d.at) <= now.getTime() + SOON);
+  const loggedToday = taken.filter(d => dayKey(new Date(d.at)) === today);
   const usualToday = (r: Regimen) => {
     const m = usualMinutes(r.id, doses);
     return m == null ? null : new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, m);
@@ -156,7 +158,7 @@ export function TodayView(actions: Actions) {
   const adh = adherence(regimens, doses, now);
   const pct = useCountUp(adh.pct == null ? 0 : Math.round(adh.pct * 100));
   // The last 28 days, oldest first: four rows of a week each in the field.
-  const logged = doseDays(doses);
+  const logged = doseDays(taken);
   const chain = Array.from({ length: 28 }, (_, i) => {
     const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 27 + i);
     return { d, on: logged.has(dayKey(d)), today: i === 27 };

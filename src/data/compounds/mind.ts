@@ -7,7 +7,7 @@ const SRC = {
   lumalex: { t: 'Lumalex Law: July 2026 PCAC peptide meeting', u: 'https://www.lumalexlaw.com/2026/07/25/the-july-2026-pcac-peptide-meeting/' },
   hk: { t: 'Holland & Knight (Oct 16, 2026)', u: 'https://www.hklaw.com/en/insights/publications/2026/10/peptides-at-a-crossroads-what-wellness-providers-need-to-know' },
   reed: { t: 'Reed Smith (Oct 2024)', u: 'https://www.reedsmith.com/de/perspectives/2024/10/fda-certain-peptide-bulk-drug-substances-category-2-503a-bulks-pcac' },
-  wada: { t: 'WADA 2026 Prohibited List', u: 'https://www.asiarugby.com/wp-content/uploads/2026/06/2026list_en_final_clean_september_2025.pdf' },
+  wada: { t: 'WADA 2027 Prohibited List', u: 'https://aemef.org/wp-content/uploads/2026/09/2027list_en_final_clean_26_august_2026_2.pdf' },
   hhs: { t: 'HHS: final peptide compounding policy and route limits (Dec 23, 2026)', u: 'https://www.hhs.gov/sites/default/files/hhs-enforcement-discretion-policy-regarding-503a-compounding-pharmacies-peptide-drug-substances.pdf' },
   semaxFda: { t: 'FDA PCAC briefing: Semax (Jul 2026)', u: 'https://www.fda.gov/media/193348/download' },
   semaxAddf: { t: 'ADDF Cognitive Vitality: Semax', u: 'https://www.alzdiscovery.org/uploads/cognitive_vitality_media/Semax-Cognitive-Vitality-For-Researchers.pdf' },

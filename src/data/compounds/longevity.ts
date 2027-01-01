@@ -1,6 +1,6 @@
 import type { Peptide } from '../../lib/types';
 
-// Longevity and mitochondria compounds. US status as of December 24, 2026.
+// Longevity and mitochondria compounds. US status as of January 1, 2027.
 // Built only from research notes: longevity_peptides.md and regulation_and_safety.md.
 
 export const LONGEVITY: Peptide[] = [
@@ -205,7 +205,7 @@ export const LONGEVITY: Peptide[] = [
       { t: 'FDA: July 23-24, 2026 Pharmacy Compounding Advisory Committee meeting', u: 'https://www.fda.gov/advisory-committees/advisory-committee-calendar/july-23-24-2026-meeting-pharmacy-compounding-advisory-committee-07232026' },
       { t: 'McDermott: PCAC backs majority of peptides in two-day public meeting', u: 'https://www.mcdermottlaw.com/insights/bulk-list-bound-pcac-backs-majority-of-peptides-in-two-day-public-meeting/' },
       { t: 'FDA Law Blog: FDA\'s peptide rally (Apr 21, 2026)', u: 'https://www.thefdalawblog.com/2026/04/fdas-peptide-rally-what-compounders-and-industry-need-to-know-post-1-of-2/' },
-      { t: 'WADA 2026 Prohibited List', u: 'https://www.segas.gr/wp-content/uploads/2025/11/2026list_en_final_clean_september_2025.pdf' },
+      { t: 'WADA 2027 Prohibited List', u: 'https://aemef.org/wp-content/uploads/2026/09/2027list_en_final_clean_26_august_2026_2.pdf' },
       { t: 'CohBar: Phase 1a/1b results for CB4211, a MOTS-c analog (Aug 10, 2021)', u: 'https://www.biospace.com/cohbar-announces-positive-topline-results-from-the-phase-1a-1b-study-of-cb4211-under-development-for-nash-and-obesity' },
     ],
   },

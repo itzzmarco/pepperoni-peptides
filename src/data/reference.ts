@@ -1,7 +1,7 @@
 import type { FamilyKey, LegalKey, SafetyCard, Source, Tier, TimelineEvent } from '../lib/types';
 
-export const AS_OF = 'December 28, 2026';
-export const AS_OF_SHORT = 'Dec 2026';
+export const AS_OF = 'January 1, 2027';
+export const AS_OF_SHORT = 'Jan 2027';
 
 export const TIERS: Record<Tier, { label: string; long: string }> = {
   1: { label: 'Approved', long: 'FDA-approved for a specific condition, backed by controlled trials' },
@@ -71,8 +71,9 @@ const S = {
   arnold: { t: 'Arnold & Porter: HHS draft peptide policy (Nov 2, 2026)', u: 'https://www.arnoldporter.com/en/perspectives/advisories/2026/11/hhs-announces-draft-enforcement-discretion-policy-paving-way-for-pharmacies' },
   pcacNotice27: { t: 'FDA: PCAC meeting notice for Feb 17 to 18, 2027 (Federal Register, Dec 28, 2026)', u: 'https://www.federalregister.gov/documents/2026/12/28/2026-26316/pharmacy-compounding-advisory-committee-notice-of-meeting-establishment-of-a-public-docket-request' },
   pcacPage: { t: 'FDA PCAC meeting page', u: 'https://www.fda.gov/advisory-committees/pharmacy-compounding-advisory-committee/meeting-pharmacy-compounding-advisory-committee' },
-  wada: { t: 'WADA 2026 Prohibited List', u: 'https://www.segas.gr/wp-content/uploads/2025/11/2026list_en_final_clean_september_2025.pdf' },
+  wada: { t: 'WADA 2027 Prohibited List', u: 'https://aemef.org/wp-content/uploads/2026/09/2027list_en_final_clean_26_august_2026_2.pdf' },
   usada: { t: 'USADA on BPC-157', u: 'https://www.usada.org/spirit-of-sport/bpc-157-peptide-prohibited/' },
+  wadaNote27: { t: 'WADA 2027 List: summary of changes (copy hosted by AEMEF)', u: 'https://aemef.org/wp-content/uploads/2026/09/2027_list_explanatory_note_en_final_17_august_2026_1.pdf' },
   wada27: { t: 'World Rugby: 2027 List published', u: 'https://www.world.rugby/keep-rugby-clean/news/1048285/wada-publishes-2027-prohibited-list' },
   bulksRule26: { t: 'Federal Register: FDA proposed rule on the 503A bulks list (Dec 15, 2026)', u: 'https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound' },
   telehealthLetter: { t: 'FDA warning letter to Harbor (Nov 24, 2026), one of the 28 telehealth letters', u: 'https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/harbor-736498-11242026' },
@@ -115,7 +116,7 @@ export const TIMELINE: TimelineEvent[] = [
   { date: 'Dec 15, 2026', k: 'tighten', title: 'FDA proposes to formally keep six off the compounding list', body: 'Following its advisers\' 2024 votes, FDA proposed not adding AOD-9604, CJC-1295, ipamorelin, MK-677, kisspeptin-10 or thymosin alpha-1 to the list of ingredients pharmacies may use. None of them could be legally compounded before this either. Comments close Feb 16, 2027. The proposal does not cover the six peptides in the HHS policy.' },
   { date: 'Dec 17, 2026', k: '', title: 'FDA approves Glemway, the first amylin combination for weight', body: 'Glemway pairs cagrilintide with semaglutide in one weekly pen (it was called CagriSema in trials). It carries the same boxed thyroid warning as other semaglutide products. Cagrilintide by itself is still not an approved drug, and vials sold online are not Glemway.' },
   { date: 'Dec 23, 2026', k: '', title: 'HHS makes its six-peptide policy final, for pharmacies only', body: 'The same six peptides and routes stay covered: BPC-157, TB-500, KPV, MOTS-c, Semax and Epitalon. Only state-licensed pharmacies are covered now, not doctors who compound in their own practice. Pharmacies must report serious side effects and quality problems to FDA within 15 days, report what they make twice a year (naming any telehealth seller), and label each product with its maker, lot number and the words "This is a compounded drug product. Not for resale." It is still not FDA approval, and it lasts until FDA rules on each peptide. State rules still apply: Kentucky\'s pharmacy board said in November 2026 that it will not follow the policy, so these six cannot be compounded in or shipped into Kentucky.' },
-  { date: 'Jan 1, 2027', k: 'next', title: 'WADA 2027 Prohibited List takes effect', body: 'Peptides stay banned at all times for tested athletes. The status of GLP-1 drugs is unchanged.' },
+  { date: 'Jan 1, 2027', k: '', title: 'WADA 2027 Prohibited List took effect', body: 'Peptides stay banned at all times for tested athletes, and the catch-all for unapproved substances (S0) now names peptides as a group. Semaglutide and tirzepatide are still allowed and still monitored.' },
   { date: 'Feb 17–18, 2027', k: 'next', title: 'Second advisory committee meeting', body: 'FDA\'s compounding advisers will review PEG-MGF, GHK-Cu and dihexa on Feb 17, and Melanotan II and LL-37 (listed as ropocamptide) on Feb 18. The notice does not say which forms of GHK-Cu; the injectable form is the one not yet allowed. Public comments are open until Feb 10, 2027. The votes are not binding.' },
 ];
 
@@ -193,8 +194,8 @@ export const SAFETY: { cards: SafetyCard[]; legalIntro: string; questions: strin
     },
     {
       title: 'For tested athletes and service members',
-      body: 'Under the WADA 2026 list, these are banned at all times: BPC-157 (S0); growth hormone releasers such as CJC-1295, sermorelin, tesamorelin, ipamorelin, MK-677, GHRP-2 and GHRP-6, plus AOD-9604 and kisspeptin (S2.2); TB-500, IGF-1 and its analogs, and MGF (S2.3); and MOTS-c (S4.4). Most other unapproved peptides likely fall under the S0 catch-all. Ask USADA before using anything. BPC-157 is also on the US military\'s prohibited ingredient list. The 2027 list takes effect January 1, 2027.',
-      sources: [S.wada, S.usada, S.wada27],
+      body: 'Under the WADA 2027 list, in effect since January 1, 2027, these are banned at all times: BPC-157 (S0); growth hormone releasers such as CJC-1295, sermorelin, tesamorelin, ipamorelin, MK-677, GHRP-2 and GHRP-6, plus AOD-9604 and kisspeptin (S2.2); TB-500, IGF-1 and its analogs, and MGF (S2.3); and MOTS-c (S4.4). Most other unapproved peptides likely fall under the S0 catch-all, which now names peptides as a group. Ask USADA before using anything. BPC-157 is also on the US military\'s prohibited ingredient list.',
+      sources: [S.wada, S.wadaNote27, S.usada, S.wada27],
     },
   ],
   legalIntro: "A licensed US pharmacy can compound a drug for one person's prescription only from an ingredient that has an official USP standard, is part of an FDA-approved drug, or is on FDA's 503A list. While that list is being built, FDA sorts nominated ingredients into Category 1 (compounding tolerated), Category 2 (significant safety risks, not allowed) and Category 3 (not enough information). Coming off Category 2 does not make an ingredient legal to compound. Separately, an HHS policy (a draft from October 28, 2026, final since December 23, 2026) lets state-licensed pharmacies compound six peptides (BPC-157, TB-500, KPV, MOTS-c, Semax and Epitalon) for a prescription, with limits on routes and ingredient sources. And none of the research peptides here is FDA-approved: when sold online for people to use, they are unapproved drugs whatever the label says.",

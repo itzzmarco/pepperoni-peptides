@@ -1,7 +1,7 @@
 import type { Peptide } from '../../lib/types';
 
 /**
- * Weight and metabolic compounds, plus lipotropic shots. US status as of December 28, 2026.
+ * Weight and metabolic compounds, plus lipotropic shots. US status as of January 1, 2027.
  * Built from research_notes/metabolic_peptides.md and regulation_and_safety.md. See AUTHORING.md.
  */
 export const METABOLIC: Peptide[] = [
@@ -77,7 +77,7 @@ export const METABOLIC: Peptide[] = [
       { t: 'HCPLive: Wegovy 7.2 mg approval and STEP UP trial', u: 'https://www.hcplive.com/view/fda-approves-higher-dose-semaglutide-wegovy-hd-injection-7-2-mg-for-obesity' },
       { t: 'Healio: Wegovy pill approval and OASIS 4 trial', u: 'https://www.healio.com/news/endocrinology/20260213/fda-approves-wegovy-pill-the-first-oral-glp1-to-treat-obesity' },
       { t: 'FDA Drug Safety Communication: NAION warning for GLP-1 drugs (Nov 9, 2026)', u: 'https://www.fda.gov/drugs/drug-safety-communications/fda-requires-safety-labeling-changes-glucagon-peptide-1-receptor-agonists-glp-1-ras-due-potential' },
-      { t: 'WADA 2026 Monitoring Program', u: 'https://www.tennisireland.ie/wp-content/uploads/2025/11/2026-Monitoring-Programme.pdf' },
+      { t: 'WADA 2027 Monitoring Program (French copy)', u: 'https://aemef.org/wp-content/uploads/2026/09/2027list_final_monitoring_program_fr_clean_24_august_2026.pdf' },
     ],
   },
   {
@@ -153,7 +153,7 @@ export const METABOLIC: Peptide[] = [
       { t: 'Clinical Trials Arena: REDEFINE 4 results', u: 'https://www.clinicaltrialsarena.com/news/novo-nordisks-cagrisema-bested-by-lillys-zepbound-in-head-to-head-trial/' },
       { t: 'Lilly: TRIUMPH-5, retatrutide vs Zepbound topline (Dec 7, 2026)', u: 'https://investor.lilly.com/news-releases/news-release-details/lillys-retatrutide-first-therapy-deliver-superior-weight-loss-vs' },
       { t: 'Mendias & Awan preprint (Apr 2026)', u: 'https://www.preprints.org/manuscript/202604.1748' },
-      { t: 'WADA 2026 Monitoring Program', u: 'https://www.tennisireland.ie/wp-content/uploads/2025/11/2026-Monitoring-Programme.pdf' },
+      { t: 'WADA 2027 Monitoring Program (French copy)', u: 'https://aemef.org/wp-content/uploads/2026/09/2027list_final_monitoring_program_fr_clean_24_august_2026.pdf' },
     ],
   },
   {
@@ -229,7 +229,7 @@ export const METABOLIC: Peptide[] = [
       { t: 'Giles et al., retatrutide toxicity from online purchases (16 cases), Clin Toxicol 2026', u: 'https://doi.org/10.1080/15563650.2026.2766523' },
       { t: 'Lucas et al., liver injury after grey-market retatrutide in Victoria, Australia, J Hepatol 2026', u: 'https://doi.org/10.1016/j.jhep.2026.12.005' },
       { t: 'Pharmacy Times: retatrutide TRIUMPH-1 results', u: 'https://www.pharmacytimes.com/view/what-pharmacists-need-to-know-about-retatrutide-s-triumph-1-phase-3-results' },
-      { t: 'WADA 2026 Prohibited List', u: 'https://www.segas.gr/wp-content/uploads/2025/11/2026list_en_final_clean_september_2025.pdf' },
+      { t: 'WADA 2027 Prohibited List', u: 'https://aemef.org/wp-content/uploads/2026/09/2027list_en_final_clean_26_august_2026_2.pdf' },
     ],
   },
   {
@@ -305,7 +305,7 @@ export const METABOLIC: Peptide[] = [
       { t: 'FDA: concerns with unapproved GLP-1 drugs', u: 'https://www.fda.gov/drugs/drug-alerts-and-statements/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss' },
       { t: 'Drug Topics: how amylin agonists work', u: 'https://www.drugtopics.com/view/eloratzp-shows-greater-weight-loss-a1c-reduction-than-tirzepatide' },
       { t: 'FDA Drug Safety Communication: NAION warning for GLP-1 drugs (Nov 9, 2026)', u: 'https://www.fda.gov/drugs/drug-safety-communications/fda-requires-safety-labeling-changes-glucagon-peptide-1-receptor-agonists-glp-1-ras-due-potential' },
-      { t: 'WADA 2026 Prohibited List', u: 'https://www.segas.gr/wp-content/uploads/2025/11/2026list_en_final_clean_september_2025.pdf' },
+      { t: 'WADA 2027 Prohibited List', u: 'https://aemef.org/wp-content/uploads/2026/09/2027list_en_final_clean_26_august_2026_2.pdf' },
     ],
   },
   {
@@ -367,7 +367,7 @@ export const METABOLIC: Peptide[] = [
       { t: 'FDA: concerns with unapproved GLP-1 drugs', u: 'https://www.fda.gov/drugs/drug-alerts-and-statements/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss' },
       { t: 'Zepbound prescribing information (Lilly, rev. 08/2026)', u: 'https://uspl.lilly.com/zepbound/zepbound.html' },
       { t: 'FDA Drug Safety Communication: NAION warning for GLP-1 drugs (Nov 9, 2026)', u: 'https://www.fda.gov/drugs/drug-safety-communications/fda-requires-safety-labeling-changes-glucagon-peptide-1-receptor-agonists-glp-1-ras-due-potential' },
-      { t: 'WADA 2026 Prohibited List', u: 'https://www.segas.gr/wp-content/uploads/2025/11/2026list_en_final_clean_september_2025.pdf' },
+      { t: 'WADA 2027 Prohibited List', u: 'https://aemef.org/wp-content/uploads/2026/09/2027list_en_final_clean_26_august_2026_2.pdf' },
     ],
   },
   {
@@ -415,7 +415,7 @@ export const METABOLIC: Peptide[] = [
       { t: 'Antag Therapeutics: Phase 1 results at ADA (June 7, 2026)', u: 'https://www.globenewswire.com/news-release/2026/06/07/3307739/0/en/antag-therapeutics-presents-positive-phase-1-results-at-the-2026-scientific-sessions-of-the-american-diabetes-association-for-at7687-a-first-in-class-gipr-antagonist.html' },
       { t: 'Antag Therapeutics: January 2026 release', u: 'https://finance.yahoo.com/news/antag-therapeutics-demonstrates-compelling-potential-120000363.html' },
       { t: 'Antag Therapeutics: Phase 1 results (company site)', u: 'https://antagtx.com/antag-therapeutics-presents-positive-phase-1-results-at-the-2026-scientific-sessions-of-the-american-diabetes-association-for-at7687-a-first-in-class-gipr-antagonist/' },
-      { t: 'WADA 2026 Prohibited List', u: 'https://www.segas.gr/wp-content/uploads/2025/11/2026list_en_final_clean_september_2025.pdf' },
+      { t: 'WADA 2027 Prohibited List', u: 'https://aemef.org/wp-content/uploads/2026/09/2027list_en_final_clean_26_august_2026_2.pdf' },
     ],
   },
   {
@@ -471,7 +471,7 @@ export const METABOLIC: Peptide[] = [
       { t: 'Heffernan et al., Endocrinology 2001', u: 'https://pubmed.ncbi.nlm.nih.gov/11713213/' },
       { t: 'Stier et al., J Endocrinol Metab 2013 (pooled safety)', u: 'https://jofem.org/index.php/jofem/article/view/157' },
       { t: 'Wikipedia: AOD9604 (with primary references)', u: 'https://en.wikipedia.org/wiki/AOD9604' },
-      { t: 'WADA 2026 Prohibited List', u: 'https://www.segas.gr/wp-content/uploads/2025/11/2026list_en_final_clean_september_2025.pdf' },
+      { t: 'WADA 2027 Prohibited List', u: 'https://aemef.org/wp-content/uploads/2026/09/2027list_en_final_clean_26_august_2026_2.pdf' },
     ],
   },
   {
@@ -521,7 +521,7 @@ export const METABOLIC: Peptide[] = [
       { t: 'Superpower: AOD-9604 and hGH fragment guide (secondary)', u: 'https://superpower.com/guides/aod-9604' },
       { t: 'Wikipedia: AOD9604 (with primary references)', u: 'https://en.wikipedia.org/wiki/AOD9604' },
       { t: 'FDA: bulk substances that may present significant safety risks', u: 'https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks' },
-      { t: 'WADA 2026 Prohibited List', u: 'https://www.segas.gr/wp-content/uploads/2025/11/2026list_en_final_clean_september_2025.pdf' },
+      { t: 'WADA 2027 Prohibited List', u: 'https://aemef.org/wp-content/uploads/2026/09/2027list_en_final_clean_26_august_2026_2.pdf' },
     ],
   },
   {
@@ -532,7 +532,7 @@ export const METABOLIC: Peptide[] = [
     tier: 4,
     legal: 'unapproved',
     status: 'Not FDA-approved and not available by prescription. A secondary source says compounding pharmacies are not an option. It is a small molecule, not a peptide.',
-    wada: 'Not named on the 2026 list',
+    wada: 'Not named on the 2027 list',
     isPeptide: false,
     summary: 'A small synthetic molecule, not a peptide, sold in peptide catalogs for fat loss. It blocks the enzyme NNMT and has been tested only in mice and cells.',
     mechanism: 'It blocks NNMT (nicotinamide N-methyltransferase), an enzyme in fat cells. In cell studies, blocking NNMT raised NAD+ and SAM levels and reduced fat production in fat cells.',
@@ -571,7 +571,7 @@ export const METABOLIC: Peptide[] = [
     sources: [
       { t: 'Neelakantan et al., Biochem Pharmacol 2018', u: 'https://researchexperts.utmb.edu/en/publications/selective-and-membrane-permeable-small-molecule-inhibitors-of-nic/' },
       { t: 'Superpower: 5-Amino-1MQ guide (secondary)', u: 'https://superpower.com/guides/5-amino-1mq' },
-      { t: 'WADA 2026 Prohibited List', u: 'https://www.segas.gr/wp-content/uploads/2025/11/2026list_en_final_clean_september_2025.pdf' },
+      { t: 'WADA 2027 Prohibited List', u: 'https://aemef.org/wp-content/uploads/2026/09/2027list_en_final_clean_26_august_2026_2.pdf' },
     ],
   },
   {
@@ -629,7 +629,7 @@ export const METABOLIC: Peptide[] = [
       { t: 'NIH Office of Dietary Supplements: carnitine', u: 'https://ods.od.nih.gov/factsheets/carnitine-healthprofessional' },
       { t: 'Meta-analysis, Obesity Reviews 2016 (PMID 27335245)', u: 'https://pubmed.ncbi.nlm.nih.gov/27335245/' },
       { t: 'Meta-analysis of 43 RCTs (PMID 31743774)', u: 'https://pubmed.ncbi.nlm.nih.gov/31743774/' },
-      { t: 'WADA 2026 Prohibited List', u: 'https://www.segas.gr/wp-content/uploads/2025/11/2026list_en_final_clean_september_2025.pdf' },
+      { t: 'WADA 2027 Prohibited List', u: 'https://aemef.org/wp-content/uploads/2026/09/2027list_en_final_clean_26_august_2026_2.pdf' },
     ],
   },
   {
@@ -684,7 +684,7 @@ export const METABOLIC: Peptide[] = [
       { t: 'NIH Office of Dietary Supplements: vitamin B12 (consumer)', u: 'https://ods.od.nih.gov/pdf/factsheets/vitaminb12-consumer.pdf' },
       { t: 'Loyola Medicine via Newswise (2014)', u: 'https://www.newswise.com/articles/b12-injection-not-proven-to-increase-energy-and-metabolism' },
       { t: 'FDA: 503A nominations list (May 14, 2026)', u: 'https://www.fda.gov/media/94155/download' },
-      { t: 'WADA 2026 Prohibited List', u: 'https://www.segas.gr/wp-content/uploads/2025/11/2026list_en_final_clean_september_2025.pdf' },
+      { t: 'WADA 2027 Prohibited List', u: 'https://aemef.org/wp-content/uploads/2026/09/2027list_en_final_clean_26_august_2026_2.pdf' },
     ],
   },
 ];

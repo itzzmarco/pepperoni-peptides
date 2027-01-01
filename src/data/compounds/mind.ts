@@ -7,7 +7,7 @@ const SRC = {
   lumalex: { t: 'Lumalex Law: July 2026 PCAC peptide meeting', u: 'https://www.lumalexlaw.com/2026/07/25/the-july-2026-pcac-peptide-meeting/' },
   hk: { t: 'Holland & Knight (Oct 16, 2026)', u: 'https://www.hklaw.com/en/insights/publications/2026/10/peptides-at-a-crossroads-what-wellness-providers-need-to-know' },
   reed: { t: 'Reed Smith (Oct 2024)', u: 'https://www.reedsmith.com/de/perspectives/2024/10/fda-certain-peptide-bulk-drug-substances-category-2-503a-bulks-pcac' },
-  wada: { t: 'WADA 2026 Prohibited List', u: 'https://www.asiarugby.com/wp-content/uploads/2026/06/2026list_en_final_clean_september_2025.pdf' },
+  wada: { t: 'WADA 2027 Prohibited List', u: 'https://aemef.org/wp-content/uploads/2026/09/2027list_en_final_clean_26_august_2026_2.pdf' },
   hhs: { t: 'HHS: final peptide compounding policy and route limits (Dec 23, 2026)', u: 'https://www.hhs.gov/sites/default/files/hhs-enforcement-discretion-policy-regarding-503a-compounding-pharmacies-peptide-drug-substances.pdf' },
   semaxFda: { t: 'FDA PCAC briefing: Semax (Jul 2026)', u: 'https://www.fda.gov/media/193348/download' },
   semaxAddf: { t: 'ADDF Cognitive Vitality: Semax', u: 'https://www.alzdiscovery.org/uploads/cognitive_vitality_media/Semax-Cognitive-Vitality-For-Researchers.pdf' },
@@ -27,6 +27,7 @@ const SRC = {
   bes1992: { t: 'Bes et al. 1992, Neuropsychobiology', u: 'https://karger.com/nps/article-abstract/26/4/193/231036' },
   dick1983: { t: 'Dick et al. 1983, Neuropsychobiology', u: 'https://karger.com/nps/article-abstract/10/4/205/230313/Successful-Treatment-of-Withdrawal-Symptoms-with' },
   sh1987: { t: 'Schneider-Helmert 1987, European Neurology', u: 'https://karger.com/ene/article/27/2/120/121697' },
+  cortexinStroke: { t: 'Shchukin et al. 2026, Cortexin in acute ischemic stroke, Zh Nevrol Psikhiatr Im S S Korsakova (PubMed)', u: 'https://pubmed.ncbi.nlm.nih.gov/43257516/' },
   cortexinVci: { t: 'Shirmanova et al. 2026, Cortexin in vascular cognitive impairment, Zh Nevrol Psikhiatr Im S S Korsakova (PubMed)', u: 'https://pubmed.ncbi.nlm.nih.gov/43147178/' },
   cochraneAis: { t: 'Cochrane 2023: Cerebrolysin for acute ischaemic stroke', u: 'https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD007026.pub7/media/CDSR/CD007026/CD007026.pdf' },
   cochraneAisPls: { t: 'Cochrane plain-language summary: acute ischaemic stroke', u: 'https://www.cochrane.org/CD007026/STROKE_cerebrolysin-acute-ischaemic-stroke' },
@@ -369,9 +370,10 @@ export const MIND: Peptide[] = [
     status: 'Not FDA-approved and not on any FDA compounding list. Used in Russian trials; foreign registration was not verified.',
     summary: 'A peptide mixture made from animal brain tissue, similar to Cerebrolysin, and marketed as a cheaper Russian alternative. Little reliable information about it was found.',
     claim: 'Marketed as a cheaper Russian version of Cerebrolysin for brain repair, focus, and mood.',
-    shows: 'One randomized trial (272 people with acute stroke) was pooled with Cerebrolysin trials in a 2023 Cochrane review: no fewer deaths and a possible rise in non-fatal serious adverse events. A 2026 Russian trial in vascular memory problems reported better test scores. No trials in healthy people were found.',
+    shows: 'A 2026 Russian trial (680 people with acute stroke) reported more people with little or no disability at 30 days (52% vs 36% on placebo); 7 vs 3 died. An earlier stroke trial in a 2023 Cochrane review showed no fewer deaths. A 2026 trial in vascular memory problems reported better scores. No trials in healthy people.',
     evidence: [
-      'One RCT of 272 people with acute ischemic stroke, added to the Cochrane review in 2023.',
+      'Russian double-blind RCT (680 adults with acute ischemic stroke, two 10-day courses of 10 mg shots twice a day, 2026): 52% vs 36% on placebo had little or no disability at day 30. Deaths: 7 vs 3, not significant.',
+      'An earlier RCT of 272 people with acute ischemic stroke was added to the Cochrane review in 2023.',
       'Its risk of bias was low for missing outcome data and unclear in every other area.',
       'Pooled with Cerebrolysin trials: no effect on death and a possible increase in non-fatal serious adverse events.',
       'Russian double-blind RCT (201 adults with mild vascular cognitive impairment or dementia, 10 days of shots, followed 60 days, 2026): memory scores (MoCA, MMSE) beat placebo at 20 mg/day. No effect sizes reported.',
@@ -380,6 +382,7 @@ export const MIND: Peptide[] = [
     sideEffects: [
       'Its labeled side effects were not found in this research',
       'In stroke trials pooled with Cerebrolysin, non-fatal serious adverse events were more common',
+      'In a 2026 stroke trial (680 people), side effects were about as common as on placebo (72 vs 69 people). 7 vs 3 died, a gap that could be chance',
     ],
     redFlags: [
       INJECTION_FLAG,
@@ -398,7 +401,7 @@ export const MIND: Peptide[] = [
     goals: ['brain injury', 'stroke', 'focus', 'cognition'],
     defaultRoute: 'Other',
     defaultUnit: 'mg',
-    sources: [SRC.cochraneAis, SRC.cochraneAisPls, SRC.cortexinVci, SRC.cat2],
+    sources: [SRC.cochraneAis, SRC.cochraneAisPls, SRC.cortexinStroke, SRC.cortexinVci, SRC.cat2],
   },
   {
     id: 'p21',

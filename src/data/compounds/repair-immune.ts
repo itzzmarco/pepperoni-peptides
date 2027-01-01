@@ -1,11 +1,11 @@
 import type { Peptide } from '../../lib/types';
 
-// Repair and immune peptides. US status as of December 25, 2026.
+// Repair and immune peptides. US status as of January 1, 2027.
 // Sources: research notes "repair_immune_peptides.md" and "regulation_and_safety.md".
 
 const WADA_LIST = {
-  t: 'WADA 2026 Prohibited List (copy hosted by SEGAS)',
-  u: 'https://www.segas.gr/wp-content/uploads/2025/11/2026list_en_final_clean_september_2025.pdf',
+  t: 'WADA 2027 Prohibited List (copy hosted by AEMEF)',
+  u: 'https://aemef.org/wp-content/uploads/2026/09/2027list_en_final_clean_26_august_2026_2.pdf',
 };
 const FDA_BULKS_RISK_PAGE = {
   t: 'FDA: Bulk drug substances that may present significant safety risks (Category 2 page)',

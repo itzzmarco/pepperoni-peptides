@@ -1,13 +1,13 @@
 import type { Peptide } from '../../lib/types';
 
 /*
- * Growth hormone axis compounds. US status as of December 15, 2026.
+ * Growth hormone axis compounds. US status as of January 1, 2027.
  * Built only from the research notes in "Trending peptides evidence and safety"
  * (growth_hormone_peptides.md, regulation_and_safety.md). See AUTHORING.md.
  * Sequences are omitted: the notes do not give them.
  */
 
-const WADA_LIST = { t: 'WADA 2026 Prohibited List', u: 'https://www.segas.gr/wp-content/uploads/2025/11/2026list_en_final_clean_september_2025.pdf' };
+const WADA_LIST = { t: 'WADA 2027 Prohibited List', u: 'https://aemef.org/wp-content/uploads/2026/09/2027list_en_final_clean_26_august_2026_2.pdf' };
 const FDA_CAT2 = { t: 'FDA: Bulk drug substances that may present significant safety risks (Category 2 page)', u: 'https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks' };
 const FDA_503A_LIST = { t: 'FDA: Bulk drug substances nominated under section 503A (May 14, 2026)', u: 'https://www.fda.gov/media/94155/download' };
 const PCAC_OCT_2024 = { t: 'FDA PCAC final summary minutes, Oct 29, 2024', u: 'https://www.fda.gov/media/185412/download' };

@@ -1,13 +1,13 @@
 import type { Peptide } from '../../lib/types';
 
-// Skin, hair, tan and sexual-health compounds. US status as of December 25, 2026.
+// Skin, hair, tan and sexual-health compounds. US status as of January 1, 2027.
 // Source notes: research_notes/Trending peptides evidence and safety/skin_tan_sexual_peptides.md
 // and regulation_and_safety.md. No forum or vendor dosing.
 
 const FDA_CAT2 = 'https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks';
 const FDA_503A_LIST = 'https://www.fda.gov/media/94155/download';
 const FDA_PCAC_NOTICE = 'https://www.federalregister.gov/documents/2026/12/28/2026-26316/pharmacy-compounding-advisory-committee-notice-of-meeting-establishment-of-a-public-docket-request';
-const WADA_2026 = 'https://www.segas.gr/wp-content/uploads/2025/11/2026list_en_final_clean_september_2025.pdf';
+const WADA_2027 = 'https://aemef.org/wp-content/uploads/2026/09/2027list_en_final_clean_26_august_2026_2.pdf';
 const HOLT_LAW = 'https://djholtlaw.com/regulatory-alert-fdas-april-2026-update-on-bpc-157-and-ghk-cu/';
 const FRIER_LEVITT_APR = 'https://www.frierlevitt.com/articles/fda-peptides-do-not-compound-list-update-2026/';
 const MCDERMOTT_PCAC = 'https://www.mcdermottlaw.com/insights/bulk-list-bound-pcac-backs-majority-of-peptides-in-two-day-public-meeting/';
@@ -77,7 +77,7 @@ export const SKIN_SEXUAL: Peptide[] = [
       { t: 'Mokhtar et al. 2026, GHK-Cu systematic review, Aesthetic Surgery Journal (record)', u: 'https://www.citedrive.com/en/discovery/the-regenerative-potential-of-ghk-cu-in-aesthetic-medicine/' },
       { t: 'FDA, 503A bulk drug substance categories list (updated May 14, 2026)', u: FDA_503A_LIST },
       { t: 'Holt Law, FDA April 2026 update on BPC-157 and GHK-Cu', u: HOLT_LAW },
-      { t: 'WADA 2026 Prohibited List', u: WADA_2026 },
+      { t: 'WADA 2027 Prohibited List', u: WADA_2027 },
     ],
   },
   {
@@ -141,7 +141,7 @@ export const SKIN_SEXUAL: Peptide[] = [
     tier: 4,
     legal: 'cosmetic',
     status: 'Sold in topical hair serums. Not FDA-approved and not on FDA\'s 503A compounding categories list.',
-    wada: 'Not named on the 2026 List',
+    wada: 'Not named on the 2027 List',
     seq: ['A', 'H', 'K', 'Cu'],
     seqNote: '3 amino acids (Ala-His-Lys) bound to a copper ion',
     summary: 'A copper peptide closely related to GHK-Cu, sold in serums for hair growth. Its only evidence is one 2007 lab study on isolated human hair follicles and cells.',
@@ -182,7 +182,7 @@ export const SKIN_SEXUAL: Peptide[] = [
       { t: 'Pyo et al. 2007, tripeptide-copper complex and human hair growth in vitro (AGRIS record)', u: 'https://agris.fao.org/search/fr/records/65de423b63b8185d9ca7d5b9' },
       { t: 'Pyo et al. 2007 (ResearchGate listing)', u: 'https://www.researchgate.net/publication/6135527_The_effect_of_tripeptide-copper_complex_on_human_hair_growth_in_vitro' },
       { t: 'FDA, 503A bulk drug substance categories list (updated May 14, 2026)', u: FDA_503A_LIST },
-      { t: 'WADA 2026 Prohibited List', u: WADA_2026 },
+      { t: 'WADA 2027 Prohibited List', u: WADA_2027 },
     ],
   },
   {
@@ -193,7 +193,7 @@ export const SKIN_SEXUAL: Peptide[] = [
     tier: 3,
     legal: 'cosmetic',
     status: 'Sold as a topical cosmetic ingredient. Not an FDA-approved drug and not on FDA\'s 503A compounding categories list.',
-    wada: 'Not named on the 2026 List',
+    wada: 'Not named on the 2027 List',
     summary: 'A cosmetic peptide, a longer version of Argireline, marketed as "topical Botox" for expression lines. Human evidence is one small, company-linked patch study with three active ingredients.',
     mechanism: 'Marketed as an Argireline-like peptide that interferes with the SNARE protein complex nerve endings use to release signals to muscle, which would soften expression lines. This mechanism comes from the manufacturer and was not confirmed in a peer-reviewed source.',
     claim: 'Topical Botox that cuts wrinkle depth by up to 63%.',
@@ -231,7 +231,7 @@ export const SKIN_SEXUAL: Peptide[] = [
       { t: 'Shin et al. 2024, dissolving microneedle patch study, Annals of Dermatology', u: 'https://anndermatol.org/DOIx.php?id=10.5021%2Fad.23.136' },
       { t: 'Personal Care Magazine 2016, SNAP-8 manufacturer claims (trade press)', u: 'https://www.personalcaremagazine.com/story/15385/snap-8tm-peptide-an-octapeptide-to-express-yourself-at-ease' },
       { t: 'FDA, 503A bulk drug substance categories list (updated May 14, 2026)', u: FDA_503A_LIST },
-      { t: 'WADA 2026 Prohibited List', u: WADA_2026 },
+      { t: 'WADA 2027 Prohibited List', u: WADA_2027 },
     ],
   },
   {
@@ -311,7 +311,7 @@ export const SKIN_SEXUAL: Peptide[] = [
     tier: 1,
     legal: 'approved',
     status: 'FDA-approved Oct 8, 2019 as the Scenesse implant, only for adults with erythropoietic protoporphyria (EPP). Not approved for cosmetic tanning.',
-    wada: 'Not named on the 2026 List',
+    wada: 'Not named on the 2027 List',
     summary: 'An approved implant form of Melanotan I that darkens skin to protect adults with erythropoietic protoporphyria (EPP), a rare light-sensitivity disease. It is not approved for cosmetic tanning.',
     mechanism: 'A lab-made alpha-MSH analog that binds mainly to MC1R on pigment cells. This raises eumelanin, the brown-black skin pigment, without sun or UV exposure. It is more focused on MC1R than Melanotan II.',
     claim: 'Melanotan I is the safe, FDA-approved tanning peptide.',
@@ -355,7 +355,7 @@ export const SKIN_SEXUAL: Peptide[] = [
       { t: 'ACCP, FDA approves SCENESSE implant for EPP', u: 'https://accp1.org/Members/ACCP1/5Publications_and_News/FDA-Approves-SCENESSE-Implant-Erythropoietic-Protoporphyria.aspx' },
       { t: 'Hueso-Gabriel et al. 2012, review of Melanotan case reports (Actas Dermo-Sifiliograficas)', u: HUESO_2012 },
       { t: 'KQED, "My body, my peptides" (Oct 2026)', u: 'https://www.kqed.org/news/12103258/my-body-my-peptides' },
-      { t: 'WADA 2026 Prohibited List', u: WADA_2026 },
+      { t: 'WADA 2027 Prohibited List', u: WADA_2027 },
     ],
   },
   {
@@ -407,7 +407,7 @@ export const SKIN_SEXUAL: Peptide[] = [
       { t: 'Frier Levitt, FDA removes 12 peptides from Category 2 (Apr 16, 2026)', u: FRIER_LEVITT_APR },
       { t: 'McDermott, summary of the July 2026 PCAC votes', u: MCDERMOTT_PCAC },
       { t: 'Holland & Knight, peptides at a crossroads (Oct 2026)', u: HK_OCT_2026 },
-      { t: 'WADA 2026 Prohibited List', u: WADA_2026 },
+      { t: 'WADA 2027 Prohibited List', u: WADA_2027 },
       { t: 'Superpower, GLOW peptide guide (secondary source)', u: SUPERPOWER_GLOW },
     ],
   },
@@ -419,7 +419,7 @@ export const SKIN_SEXUAL: Peptide[] = [
     tier: 1,
     legal: 'approved',
     status: 'FDA-approved (Vyleesi, Jun 21, 2019) only for premenopausal women with acquired, generalized HSDD. Not approved for men, postmenopausal women or sexual performance.',
-    wada: 'Not named on the 2026 List',
+    wada: 'Not named on the 2027 List',
     summary: 'An injectable drug, approved as Vyleesi, for low sexual desire that causes distress (HSDD) in premenopausal women. Online it is promoted as a libido or erection shot for anyone.',
     mechanism: 'Acts on melanocortin receptors in the brain, mainly MC3R and MC4R, which are involved in sexual desire. It was developed from Melanotan II and is one of its breakdown products.',
     claim: 'A libido and erection shot that works for anyone, men included.',
@@ -475,7 +475,7 @@ export const SKIN_SEXUAL: Peptide[] = [
       { t: 'Vyleesi prescribing information with the Oct 2026 lactation update (Drugs.com)', u: 'https://www.drugs.com/pro/vyleesi-injection.html' },
       { t: 'Wikipedia, Vyleesi (history and mechanism)', u: 'https://en.wikipedia.org/wiki/Vyleesi' },
       { t: 'FDA, 503A bulk drug substance categories list (updated May 14, 2026)', u: FDA_503A_LIST },
-      { t: 'WADA 2026 Prohibited List', u: WADA_2026 },
+      { t: 'WADA 2027 Prohibited List', u: WADA_2027 },
     ],
   },
   {
@@ -532,7 +532,7 @@ export const SKIN_SEXUAL: Peptide[] = [
       { t: 'FDA, bulk drug substances that may present significant safety risks (Category 2 page)', u: FDA_CAT2 },
       { t: 'FDA PCAC final summary minutes, Oct 29, 2024', u: 'https://www.fda.gov/media/185412/download' },
       { t: 'Federal Register: FDA proposed rule on the 503A bulks list (Dec 15, 2026)', u: 'https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound' },
-      { t: 'WADA 2026 Prohibited List', u: WADA_2026 },
+      { t: 'WADA 2027 Prohibited List', u: WADA_2027 },
     ],
   },
 ];
